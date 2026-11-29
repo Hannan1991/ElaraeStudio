@@ -1,7 +1,67 @@
 window.ELARAE_PROJECTS = [
   {
-    "id": "aureon-construct",
+    "id": "elarae-property",
     "number": "01",
+    "name": "ELARAE PROPERTY",
+    "sector": "Product Design · UX/UI · Digitale woonervaring",
+    "description": "Conceptontwikkeling voor een digitale woonervaring waarin woningontdekking, kandidaatopvolging en een werkruimte voor vastgoedprofessionals samenkomen. Het project werd ontwikkeld als productconcept en UX-case binnen Elarae Studio.",
+    "caseUrl": "portfolio.html#elarae-property",
+    "tone": "#eaf5ff",
+    "media": [
+      {
+        "type": "video",
+        "src": "assets/cases/property/elarae-property-showcase.mp4",
+        "poster": "assets/cases/property/home.webp",
+        "caption": "Digitale woonervaring voor verhuur en verkoop · eigen productconcept",
+        "alt": "ELARAE PROPERTY · stille showcase van 58 seconden"
+      },
+      {
+        "type": "image",
+        "src": "assets/cases/property/home.webp",
+        "caption": "Woningen ontdekken",
+        "alt": "ELARAE PROPERTY · Woningen ontdekken",
+        "layout": "single"
+      },
+      {
+        "type": "image",
+        "src": "assets/cases/property/kandidaatdossier.webp",
+        "caption": "Persoonlijke kandidaatopvolging",
+        "alt": "ELARAE PROPERTY · Persoonlijke kandidaatopvolging",
+        "layout": "single"
+      },
+      {
+        "type": "image",
+        "src": "assets/cases/property/toewijzen.webp",
+        "caption": "De medewerker bepaalt de volgende stap",
+        "alt": "ELARAE PROPERTY · De medewerker bepaalt de volgende stap",
+        "layout": "single"
+      },
+      {
+        "type": "image",
+        "src": "assets/cases/property/actie-vereist.webp",
+        "caption": "Dagelijkse werkhulp",
+        "alt": "ELARAE PROPERTY · Dagelijkse werkhulp",
+        "layout": "single"
+      },
+      {
+        "type": "image",
+        "src": "assets/cases/property/mobile-home.webp",
+        "alt": "ELARAE PROPERTY · De mobiele woonervaring",
+        "caption": "De mobiele woonervaring",
+        "layout": "single"
+      },
+      {
+        "type": "image",
+        "src": "assets/cases/property/mobile-dossier.webp",
+        "alt": "ELARAE PROPERTY · Het mobiele kandidaatdossier",
+        "caption": "Het mobiele kandidaatdossier",
+        "layout": "single"
+      }
+    ]
+  },
+  {
+    "id": "aureon-construct",
+    "number": "02",
     "name": "Aureon Construct",
     "sector": "Website Design · UX/UI · Development · Motion Design",
     "description": "Werkbeelden tonen de uitvoering; de voor-en-na-vergelijking maakt verandering zichtbaar. Diensten en projectverhalen begeleiden de bezoeker naar een gericht gesprek.",
@@ -77,7 +137,7 @@ window.ELARAE_PROJECTS = [
   },
   {
     "id": "elyra-gloss",
-    "number": "02",
+    "number": "03",
     "name": "ELYRA GLOSS",
     "sector": "Beauty & 3D webdesign",
     "description": "Bewegende producten trekken de aandacht; informatie en winkelacties blijven binnen dezelfde ervaring. Zo versterken merkpresentatie en bediening elkaar.",
@@ -139,7 +199,7 @@ window.ELARAE_PROJECTS = [
   },
   {
     "id": "elyra-shop",
-    "number": "03",
+    "number": "04",
     "name": "Elyra Shop",
     "sector": "E-commerce & UX",
     "description": "Model- en kleurkeuze blijven verbonden met beeld en productinformatie. Bezoekers herkennen hun selectie tijdens het vergelijken en verdiepen.",
@@ -229,7 +289,7 @@ window.ELARAE_PROJECTS = [
   },
   {
     "id": "elan",
-    "number": "04",
+    "number": "05",
     "name": "Élan Nail Studio",
     "sector": "Beauty & wellness",
     "description": "Behandelingen en afspraakmogelijkheden krijgen een duidelijke plek. Dezelfde visuele signatuur verbindt de website met sociale content en drukwerk.",
@@ -284,7 +344,7 @@ window.ELARAE_PROJECTS = [
   },
   {
     "id": "urban",
-    "number": "05",
+    "number": "06",
     "name": "Urban Bites",
     "sector": "Food & hospitality",
     "description": "Een scanbaar menu brengt het aanbod snel in beeld. Productfotografie en duidelijke categorieën ondersteunen de keuze.",
@@ -330,7 +390,7 @@ window.ELARAE_PROJECTS = [
   },
   {
     "id": "lumora",
-    "number": "06",
+    "number": "07",
     "name": "Lumora Coaching",
     "sector": "Coaching & wellbeing",
     "description": "Aanbod, begeleiding en kennismaking volgen een heldere volgorde. Een rustige vormgeving geeft de inhoud ruimte en maakt de volgende stap herkenbaar.",
