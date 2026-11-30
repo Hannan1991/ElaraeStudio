@@ -1,3 +1,8 @@
+/* Keep this lossless screen capture separate from the previous cached export. */
+document.querySelectorAll('img[src$="assets/cases/property/kandidaatstelling.webp"]').forEach(image => {
+ image.src = 'assets/cases/property/kandidaatstelling.webp?v=quality-20261130';
+});
+
 /* Progressive enhancement: each screenshot link remains usable without JavaScript. */
 (() => {
  const links = [...document.querySelectorAll('a.screen-expand')];
