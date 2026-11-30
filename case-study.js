@@ -3,6 +3,20 @@ document.querySelectorAll('img[src$="assets/cases/property/kandidaatstelling.web
  image.src = 'assets/cases/property/kandidaatstelling.webp?v=quality-20261130';
 });
 
+/* ELARAE PROPERTY — showcasecopy, kept separate from the shared case layout. */
+if (document.body.classList.contains('case-property')) {
+ const showcase = document.querySelector('#showcase');
+ if (showcase) {
+  const copy = showcase.querySelector('.section-copy');
+  const heading = copy?.querySelector('h2');
+  const intro = copy?.querySelector('p');
+  const caption = showcase.querySelector('.video-stage figcaption');
+  if (heading) heading.innerHTML = 'Niet gebouwd rond functies.<br>Gebouwd rond mensen.';
+  if (intro) intro.textContent = 'Elarae Property werd ontworpen als één doorlopende ervaring. Van het eerste moment van ontdekking tot de opvolging achter de schermen. Eén verhaal waarin woningen, bezoekers en medewerkers elkaar op een natuurlijke manier ontmoeten.';
+  if (caption) caption.innerHTML = '<strong>Van eerste indruk tot persoonlijke opvolging.</strong><p>Een digitale ervaring waarin ontdekken, begeleiden en opvolgen één geheel vormen. Rust in de zoektocht. Overzicht in de opvolging.</p>';
+ }
+}
+
 /* Progressive enhancement: each screenshot link remains usable without JavaScript. */
 (() => {
  const links = [...document.querySelectorAll('a.screen-expand')];
