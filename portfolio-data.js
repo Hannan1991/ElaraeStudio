@@ -4,14 +4,14 @@ window.ELARAE_PROJECTS = [
     "number": "01",
     "name": "ELARAE PROPERTY",
     "sector": "Product Design · UX/UI · Digitale woonervaring",
-    "description": "Conceptontwikkeling voor een digitale woonervaring waarin woningontdekking, kandidaatopvolging en een werkruimte voor vastgoedprofessionals samenkomen. Het project werd ontwikkeld als productconcept en UX-case binnen Elarae Studio.",
+    "description": "Van woningen ontdekken tot kandidaten opvolgen. Eén samenhangend productconcept.",
     "caseUrl": "elarae-property.html",
     "tone": "#eaf5ff",
     "media": [
       {
         "type": "video",
         "src": "assets/cases/property/elarae-property-showcase.mp4?v=polish-20261130",
-        "poster": "assets/cases/property/home.webp",
+        "poster": "assets/cases/property/showcase-cover.webp",
         "caption": "Digitale woonervaring voor verhuur en verkoop · eigen productconcept",
         "alt": "ELARAE PROPERTY · stille showcase van 58 seconden"
       },
@@ -52,9 +52,9 @@ window.ELARAE_PROJECTS = [
       },
       {
         "type": "image",
-        "src": "assets/cases/property/mobile-dossier.webp",
-        "alt": "ELARAE PROPERTY · Het mobiele kandidaatdossier",
-        "caption": "Het mobiele kandidaatdossier",
+        "src": "assets/cases/property/binnenkijken.webp",
+        "alt": "ELARAE PROPERTY · Digitaal binnenkijken",
+        "caption": "Digitaal binnenkijken",
         "layout": "single"
       }
     ]
