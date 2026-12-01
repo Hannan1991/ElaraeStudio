@@ -10,7 +10,7 @@ window.ELARAE_PROJECTS = [
     "media": [
       {
         "type": "video",
-        "src": "assets/cases/property/elarae-property-showcase.mp4?v=polish-20261130",
+        "src": "assets/cases/property/showcase-v3-kader.mp4",
         "poster": "assets/cases/property/showcase-cover.webp",
         "caption": "Digitale woonervaring voor verhuur en verkoop · eigen productconcept",
         "alt": "ELARAE PROPERTY · stille showcase van 58 seconden"
@@ -20,6 +20,13 @@ window.ELARAE_PROJECTS = [
         "src": "assets/cases/property/home.webp",
         "caption": "Woningen ontdekken",
         "alt": "ELARAE PROPERTY · Woningen ontdekken",
+        "layout": "single"
+      },
+      {
+        "type": "image",
+        "src": "assets/cases/property/dashboard-v3.png",
+        "caption": "Dashboard V3 · inzichten en opvolging",
+        "alt": "ELARAE PROPERTY · Dashboard met voorbeeldinzichten",
         "layout": "single"
       },
       {

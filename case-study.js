@@ -5,8 +5,16 @@ document.querySelectorAll('img[src$="assets/cases/property/kandidaatstelling.web
 
 /* ELARAE PROPERTY — showcasecopy, kept separate from the shared case layout. */
 if (document.body.classList.contains('case-property')) {
+ const workspaceSection = document.querySelector('#werkruimte');
+ const workspaceScreens = workspaceSection?.querySelector('.split-screens');
+ if (workspaceScreens) {
+  workspaceScreens.insertAdjacentHTML('beforebegin', '<figure class="screen property-dashboard-v3"><img src="assets/cases/property/dashboard-v3.png" width="1196" height="650" alt="Dashboard V3 met kandidaatgroei en voorbeeldgegevens" loading="lazy" decoding="async"><figcaption>Dashboard V3 brengt kandidaatgroei en dagelijkse opvolging samen in de werkruimte.</figcaption></figure>');
+ }
  const showcase = document.querySelector('#showcase');
  if (showcase) {
+  const video = showcase.querySelector('video');
+  const source = video?.querySelector('source');
+  if (source) { source.src = 'assets/cases/property/showcase-v3-kader.mp4'; video.load(); }
   const copy = showcase.querySelector('.section-copy');
   const heading = copy?.querySelector('h2');
   const intro = copy?.querySelector('p');
