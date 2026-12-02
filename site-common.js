@@ -103,6 +103,7 @@
     prefs = { analytics: !!next.analytics, external: !!next.external, version: settings.consentVersion, time: Date.now() };
     try { localStorage.setItem(key, JSON.stringify(prefs)); } catch (_) { /* The current-page choice still applies. */ }
     choice = prefs; banner.hidden = true;
+    window.dispatchEvent(new Event('elarae-privacy-choice'));
     if (dialog.open) dialog.close();
     applyChoice();
     // Unloading previously consented tags also removes their timers and listeners.
@@ -129,7 +130,7 @@
   dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
   document.querySelectorAll('[data-privacy-settings]').forEach(button => button.onclick = () => openPreferences(button));
   document.querySelectorAll('[data-enable-map]').forEach(button => button.onclick = () => openPreferences(button));
-  window.ElaraePrivacy = { open: openPreferences, get: () => ({ analytics: !!prefs.analytics, external: !!prefs.external }) };
+  window.ElaraePrivacy = { open: openPreferences, get: () => ({ analytics: !!prefs.analytics, external: !!prefs.external }), hasChoice: () => !!choice };
   window.addEventListener('storage', e => { if (e.key === key) location.reload(); });
   applyChoice();
   observeMedia();
@@ -158,3 +159,6 @@
     });
   }
 })();
+
+/* Sofia is loaded locally; no external AI service is connected. */
+{ const script = document.createElement('script'); script.src = 'sofia-widget.js'; script.defer = true; document.head.append(script); }
