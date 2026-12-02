@@ -11,55 +11,55 @@ window.ELARAE_PROJECTS = [
       {
         "type": "video",
         "src": "assets/cases/property/showcase-v3-kader.mp4",
-        "poster": "assets/cases/property/showcase-cover.webp",
+        "poster": "assets/cases/property/showcase-cover-v6.jpg",
         "caption": "Digitale woonervaring voor verhuur en verkoop · eigen productconcept",
         "alt": "ELARAE PROPERTY · stille showcase van 58 seconden"
       },
       {
         "type": "image",
-        "src": "assets/cases/property/home.webp",
+        "src": "assets/cases/property/portfolio-thumbnail-v6.jpg",
         "caption": "Woningen ontdekken",
         "alt": "ELARAE PROPERTY · Woningen ontdekken",
         "layout": "single"
       },
       {
         "type": "image",
-        "src": "assets/cases/property/dashboard-v3.png",
+        "src": "assets/cases/property/dashboard-focus-v5.jpg",
         "caption": "Dashboard V3 · inzichten en opvolging",
         "alt": "ELARAE PROPERTY · Dashboard met voorbeeldinzichten",
         "layout": "single"
       },
       {
         "type": "image",
-        "src": "assets/cases/property/kandidaatdossier.webp",
+        "src": "assets/cases/property/kandidaatdossier-final.jpg",
         "caption": "Persoonlijke kandidaatopvolging",
         "alt": "ELARAE PROPERTY · Persoonlijke kandidaatopvolging",
         "layout": "single"
       },
       {
         "type": "image",
-        "src": "assets/cases/property/toewijzen.webp",
+        "src": "assets/cases/property/woning-toewijzen-final.jpg",
         "caption": "De medewerker bepaalt de volgende stap",
         "alt": "ELARAE PROPERTY · De medewerker bepaalt de volgende stap",
         "layout": "single"
       },
       {
         "type": "image",
-        "src": "assets/cases/property/actie-vereist.webp",
+        "src": "assets/cases/property/actie-vereist-final.jpg",
         "caption": "Dagelijkse werkhulp",
         "alt": "ELARAE PROPERTY · Dagelijkse werkhulp",
         "layout": "single"
       },
       {
         "type": "image",
-        "src": "assets/cases/property/mobile-home.webp",
+        "src": "assets/cases/property/mobile-home-v5.jpg",
         "alt": "ELARAE PROPERTY · De mobiele woonervaring",
         "caption": "De mobiele woonervaring",
         "layout": "single"
       },
       {
         "type": "image",
-        "src": "assets/cases/property/binnenkijken.webp",
+        "src": "assets/cases/property/woonkamer-a402-preview.webp",
         "alt": "ELARAE PROPERTY · Digitaal binnenkijken",
         "caption": "Digitaal binnenkijken",
         "layout": "single"
