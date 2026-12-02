@@ -4,7 +4,7 @@ window.ELARAE_PROJECTS = [
     "number": "01",
     "name": "ELARAE PROPERTY",
     "sector": "Product Design · UX/UI · Digitale woonervaring",
-    "description": "Van woningen ontdekken tot kandidaten opvolgen. Eén samenhangend productconcept.",
+    "description": "Eén digitale ervaring voor woningontdekking en opvolging.",
     "caseUrl": "elarae-property.html",
     "tone": "#eaf5ff",
     "media": [
