@@ -8,8 +8,6 @@ if (document.body.classList.contains('case-property')) {
  if (noaCopy) noaCopy.textContent = 'Noa is de digitale woonbegeleider binnen het concept. Ze helpt bezoekers de woninginformatie te begrijpen en een volgende stap te vinden.';
  const contactCopy = document.querySelector('#contact .section-copy p');
  if (contactCopy) contactCopy.textContent = 'Werk je als makelaar, projectontwikkelaar of vastgoedorganisatie? Laten we bekijken hoe woningontdekking, kandidaatopvolging en digitale beleving kunnen samenkomen in één ervaring.';
- const projectDisclosure = document.querySelector('#over-project .property-disclosure');
- if (projectDisclosure) projectDisclosure.textContent = 'Dit is een zelfstandig concept, geen klantenproject, actueel vastgoedaanbod of operationeel vastgoedplatform. De plattegronden zijn illustratief. Noa gebruikt voorbereide voorbeeldantwoorden; er is geen live AI-dienst of centrale kandidaatverwerking. De case toont geen volledige Street View-dekking of gemeten klantresultaten.';
  document.querySelector('#werkruimte .property-disclosure')?.remove();
  const attributeReplacements = new Map([
   ['ELARAE PROPERTY: de bestaande homepage met exterieur en woonintroductie', 'ELARAE PROPERTY: homepage met exterieur en woonintroductie'],

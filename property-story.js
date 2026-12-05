@@ -59,8 +59,12 @@
       status.textContent = `${String(active+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')} · ${names[active]}`;
       if (!initial) {
         const selected = buttons[active];
-        if (selected.offsetLeft < choices.scrollLeft) choices.scrollTo({left:selected.offsetLeft,behavior:reduced.matches?'auto':'smooth'});
-        else if (selected.offsetLeft + selected.offsetWidth > choices.scrollLeft + choices.clientWidth) choices.scrollTo({left:selected.offsetLeft + selected.offsetWidth - choices.clientWidth,behavior:reduced.matches?'auto':'smooth'});
+        const behavior=reduced.matches?'auto':'smooth';
+        if (getComputedStyle(choices).flexDirection==='column') {
+          if (selected.offsetTop < choices.scrollTop) choices.scrollTo({top:selected.offsetTop,behavior});
+          else if (selected.offsetTop + selected.offsetHeight > choices.scrollTop + choices.clientHeight) choices.scrollTo({top:selected.offsetTop + selected.offsetHeight - choices.clientHeight,behavior});
+        } else if (selected.offsetLeft < choices.scrollLeft) choices.scrollTo({left:selected.offsetLeft,behavior});
+        else if (selected.offsetLeft + selected.offsetWidth > choices.scrollLeft + choices.clientWidth) choices.scrollTo({left:selected.offsetLeft + selected.offsetWidth - choices.clientWidth,behavior});
         if (!reduced.matches && old !== active) slides[active].animate([{opacity:0,transform:`translateX(${index>old?18:-18}px)`},{opacity:1,transform:'translateX(0)'}],{duration:380,easing:'cubic-bezier(.22,.7,.25,1)'});
       }
     }
