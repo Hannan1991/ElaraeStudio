@@ -1,16 +1,9 @@
-/* Keep this lossless screen capture separate from the previous cached export. */
-document.querySelectorAll('img[src$="assets/cases/property/kandidaatstelling.webp"]').forEach(image => {
- image.src = 'assets/cases/property/kandidaatstelling.webp?v=quality-20261130';
-});
-
 /* ELARAE PROPERTY — showcasecopy, kept separate from the shared case layout. */
 if (document.body.classList.contains('case-property')) {
  const heroDescription = document.querySelector('.hero-summary > div > p:not(.lead)');
  if (heroDescription) heroDescription.textContent = 'Eén digitale ervaring voor woningontdekking en opvolging.';
  const livingCopy = document.querySelector('#woonervaring .section-copy p');
  if (livingCopy) livingCopy.textContent = 'Het exterieur geeft de eerste context. Woonoppervlakte, prijs en buitenruimte helpen vergelijken. Via kamerkeuzes ontdekt de bezoeker vervolgens de leefruimte, keuken, slaapkamer en het terras.';
- const livingCaption = document.querySelector('#woonervaring > figure.screen figcaption');
- if (livingCaption) livingCaption.textContent = 'Kamer voor kamer ontdekken, via een heldere plattegrond.';
  const noaCopy = document.querySelector('#noa .section-copy p');
  if (noaCopy) noaCopy.textContent = 'Noa is de digitale woonbegeleider binnen het concept. Ze helpt bezoekers de woninginformatie te begrijpen en een volgende stap te vinden.';
  const contactCopy = document.querySelector('#contact .section-copy p');
@@ -36,16 +29,11 @@ if (document.body.classList.contains('case-property')) {
  if (designSection && !document.querySelector('#rol-en-uitvoering')) {
   designSection.insertAdjacentHTML('afterend', '<section class="case-section" id="rol-en-uitvoering"><div class="section-intro"><span class="section-index">ELARAE STUDIO</span><div class="section-copy"><h2>Rol en uitvoering.</h2><p>Conceptontwikkeling · UX/UI Design · Product Design · Storytelling · Motion Design</p><p>Tools: Codex</p></div></div></section>');
  }
- const workspaceSection = document.querySelector('#werkruimte');
- const workspaceScreens = workspaceSection?.querySelector('.split-screens');
- if (workspaceScreens) {
-  workspaceScreens.insertAdjacentHTML('beforebegin', '<figure class="screen property-dashboard-v3"><img src="assets/cases/property/dashboard-v3.png" width="1196" height="650" alt="Dashboard V3 met kandidaatgroei en voorbeeldgegevens" loading="lazy" decoding="async"><figcaption>Dashboard V3 brengt kandidaatgroei en dagelijkse opvolging samen in de werkruimte.</figcaption></figure>');
- }
  const showcase = document.querySelector('#showcase');
  if (showcase) {
   const video = showcase.querySelector('video');
   const source = video?.querySelector('source');
-  if (source) { source.src = 'assets/cases/property/showcase-v3-kader.mp4'; video.load(); }
+  if (source) { source.src = 'assets/cases/property/final-showcase.mp4?v=dm-sans-20261205'; video.load(); }
   const copy = showcase.querySelector('.section-copy');
   const heading = copy?.querySelector('h2');
   const intro = copy?.querySelector('p');
@@ -53,8 +41,15 @@ if (document.body.classList.contains('case-property')) {
   if (heading) heading.innerHTML = 'Niet gebouwd rond functies.<br>Gebouwd rond mensen.';
   if (intro) intro.textContent = 'Elarae Property werd ontworpen als één doorlopende ervaring. Van het eerste moment van ontdekking tot de opvolging achter de schermen. Eén verhaal waarin woningen, bezoekers en medewerkers elkaar op een natuurlijke manier ontmoeten.';
   if (intro && !copy.querySelector('.property-film-context')) intro.insertAdjacentHTML('afterend', '<p class="property-film-context">Een stille showcase van 58 seconden die toont hoe woningontdekking, kandidaatopvolging en werkruimte samenkomen in één productconcept.</p>');
-  if (caption) caption.innerHTML = '<strong>Van eerste indruk tot persoonlijke opvolging.</strong><p>Een digitale ervaring waarin ontdekken, begeleiden en opvolgen één geheel vormen. Rust in de zoektocht. Overzicht in de opvolging.</p>';
+  if (caption) caption.innerHTML = '<strong>Van eerste indruk tot persoonlijke opvolging.</strong><p>Architectuur, interieur en indeling vormen het vertrekpunt. De digitale bezichtiging en werkruimte ondersteunen het verhaal.</p>';
  }
+ // Preserve the original pixels on every viewport: tap or click any image to enlarge it.
+ document.querySelectorAll('figure.screen img, .property-cover img, .property-room img, .property-space-visual img, .mobile-stage img').forEach(image=>{
+  if(image.closest('a'))return;
+  const link=document.createElement('a');link.className='screen-expand';link.href=image.getAttribute('src');link.setAttribute('aria-label','Vergroot '+image.alt);
+  const label=document.createElement('span');label.className='expand-label';label.textContent='Vergroot ↗';
+  image.before(link);link.append(image,label);
+ });
 }
 
 /* Progressive enhancement: each screenshot link remains usable without JavaScript. */

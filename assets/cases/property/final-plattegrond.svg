@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="660" viewBox="0 0 900 660" role="img" aria-labelledby="t d">
+  <title id="t">Illustratieve plattegrond woning B2.04</title><desc id="d">Twee slaapkamers, inkom en berging, leefruimte met open keuken, badkamer, wc en terras. Niet op schaal.</desc>
+  <rect width="900" height="660" rx="25" fill="#f7fafb"/>
+  <g font-family="Arial,sans-serif" fill="#17283d"><text x="45" y="46" font-size="15" letter-spacing="3">SCHOTEN / B2.04</text><text x="45" y="77" font-size="24">Woningindeling · 112 m² woonruimte</text></g>
+  <g fill="white" stroke="#9db2c4" stroke-width="4"><rect x="46" y="112" width="808" height="416"/><path d="M306 112V317M520 112V528M46 317H854M686 317V528"/></g>
+  <rect x="46" y="528" width="808" height="82" fill="#e2f0f8" stroke="#9db2c4" stroke-width="4"/>
+  <g font-family="Arial,sans-serif" font-size="22" fill="#17283d" text-anchor="middle"><text x="176" y="220">Slaapkamer 1</text><text x="413" y="210">Inkom +</text><text x="413" y="236">berging</text><text x="686" y="220">Slaapkamer 2</text><text x="283" y="420">Leefruimte +</text><text x="283" y="450">open keuken</text><text x="603" y="424">Badkamer</text><text x="770" y="412">Inkom</text><text x="770" y="440" font-size="18">WC / berging</text><text x="450" y="578">Terras · 26 m²</text></g>
+  <text x="45" y="640" font-family="Arial,sans-serif" font-size="13" fill="#607789">Illustratieve indeling ter oriëntatie · niet op schaal · geen technisch bouwplan</text>
+</svg>

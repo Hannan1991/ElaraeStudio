@@ -4,64 +4,141 @@ window.ELARAE_PROJECTS = [
     "number": "01",
     "name": "ELARAE PROPERTY",
     "sector": "Product Design · UX/UI · Digitale woonervaring",
-    "description": "Eén digitale ervaring voor woningontdekking en opvolging.",
+    "description": "Een woninggerichte digitale ervaring, van architectuur en interieur naar persoonlijke opvolging.",
     "caseUrl": "elarae-property.html",
     "tone": "#eaf5ff",
     "media": [
       {
+        "type": "image",
+        "src": "assets/cases/property/final-exterieur.webp",
+        "caption": "Schoten · architectuur en groen",
+        "alt": "Exterieur van voorbeeldwoning B2.04",
+        "layout": "single"
+      },
+      {
+        "type": "image",
+        "src": "assets/cases/property/final-leefruimte.webp",
+        "caption": "Leefruimte · licht en rust",
+        "alt": "Leefruimte · licht en rust",
+        "layout": "single"
+      },
+      {
         "type": "video",
-        "src": "assets/cases/property/showcase-v3-kader.mp4",
-        "poster": "assets/cases/property/showcase-cover-v6.jpg",
-        "caption": "Digitale woonervaring voor verhuur en verkoop · eigen productconcept",
-        "alt": "ELARAE PROPERTY · stille showcase van 58 seconden"
+        "src": "assets/cases/property/final-showcase.mp4?v=dm-sans-20261205",
+        "poster": "assets/cases/property/final-exterieur.webp",
+        "caption": "Showcasefilm · van woningbeleving naar persoonlijke opvolging",
+        "alt": "Stille showcase van 58 seconden"
       },
       {
         "type": "image",
-        "src": "assets/cases/property/portfolio-thumbnail-v6.jpg",
-        "caption": "Woningen ontdekken",
-        "alt": "ELARAE PROPERTY · Woningen ontdekken",
+        "src": "assets/cases/property/final-keuken.webp",
+        "caption": "Open keuken",
+        "alt": "Open keuken",
         "layout": "single"
       },
       {
         "type": "image",
-        "src": "assets/cases/property/dashboard-focus-v5.jpg",
-        "caption": "Dashboard V3 · inzichten en opvolging",
-        "alt": "ELARAE PROPERTY · Dashboard met voorbeeldinzichten",
+        "src": "assets/cases/property/final-slaapkamer.webp",
+        "caption": "Slaapkamer",
+        "alt": "Slaapkamer",
         "layout": "single"
       },
       {
         "type": "image",
-        "src": "assets/cases/property/kandidaatdossier-final.jpg",
-        "caption": "Persoonlijke kandidaatopvolging",
-        "alt": "ELARAE PROPERTY · Persoonlijke kandidaatopvolging",
+        "src": "assets/cases/property/final-tweede-slaapkamer.webp",
+        "caption": "Tweede slaapkamer",
+        "alt": "Tweede slaapkamer",
         "layout": "single"
       },
       {
         "type": "image",
-        "src": "assets/cases/property/woning-toewijzen-final.jpg",
-        "caption": "De medewerker bepaalt de volgende stap",
-        "alt": "ELARAE PROPERTY · De medewerker bepaalt de volgende stap",
+        "src": "assets/cases/property/final-badkamer.webp",
+        "caption": "Badkamer",
+        "alt": "Badkamer",
         "layout": "single"
       },
       {
         "type": "image",
-        "src": "assets/cases/property/actie-vereist-final.jpg",
-        "caption": "Dagelijkse werkhulp",
-        "alt": "ELARAE PROPERTY · Dagelijkse werkhulp",
+        "src": "assets/cases/property/final-terras.webp",
+        "caption": "Terras",
+        "alt": "Terras",
         "layout": "single"
       },
       {
         "type": "image",
-        "src": "assets/cases/property/mobile-home-v5.jpg",
-        "alt": "ELARAE PROPERTY · De mobiele woonervaring",
-        "caption": "De mobiele woonervaring",
+        "src": "assets/cases/property/final-uitzicht.webp",
+        "caption": "Uitzicht op groen",
+        "alt": "Uitzicht op groen",
         "layout": "single"
       },
       {
         "type": "image",
-        "src": "assets/cases/property/woonkamer-a402-preview.webp",
-        "alt": "ELARAE PROPERTY · Digitaal binnenkijken",
+        "src": "assets/cases/property/final-plattegrond.svg",
+        "caption": "Plattegrond · illustratief, niet op schaal",
+        "alt": "Plattegrond · illustratief, niet op schaal",
+        "layout": "single"
+      },
+      {
+        "type": "image",
+        "src": "assets/cases/property/final-ruimte-indeling.svg",
+        "caption": "Ruimte-indeling · dagzone, nachtzone en buiten",
+        "alt": "Ruimte-indeling · dagzone, nachtzone en buiten",
+        "layout": "single"
+      },
+      {
+        "type": "image",
+        "src": "assets/cases/property/final-woningdetail.jpg",
+        "caption": "Woningdetail · volledige voorbeeldpagina",
+        "alt": "Woningdetail · volledige voorbeeldpagina",
+        "layout": "single"
+      },
+      {
+        "type": "image",
+        "src": "assets/cases/property/final-interieur.jpg",
+        "caption": "Interieur en plattegrond · volledige voorbeeldpagina",
+        "alt": "Interieur en plattegrond · volledige voorbeeldpagina",
+        "layout": "single"
+      },
+      {
+        "type": "image",
+        "src": "assets/cases/property/final-d102-woningbeelden.jpg",
+        "caption": "D1.02 · Schoten · acht woningbeelden",
+        "alt": "Voorbeeldwoning D1.02 in Schoten met exterieur, leefruimte, keuken, slaapkamers, badkamer, terras en uitzicht",
+        "layout": "single"
+      },
+      {
+        "type": "image",
+        "src": "assets/cases/property/final-home-refined.png",
+        "caption": "Woonervaring · digitale homepage",
+        "alt": "Woonervaring · digitale homepage",
+        "layout": "single"
+      },
+      {
+        "type": "image",
+        "src": "assets/cases/property/final-binnenkijken.png",
         "caption": "Digitaal binnenkijken",
+        "alt": "Digitaal binnenkijken",
+        "layout": "single"
+      },
+      {
+        "type": "image",
+        "src": "assets/cases/property/final-mobile-home.png",
+        "caption": "Woonervaring op mobiel",
+        "alt": "Woonervaring op mobiel",
+        "layout": "single"
+      },
+      {
+        "type": "image",
+        "src": "assets/cases/property/final-dashboard-volledig.jpg",
+        "caption": "Dashboard V3 · ondersteunend bewijs",
+        "alt": "Dashboard V3 · ondersteunend bewijs",
+        "layout": "single"
+      },
+      {
+        "type": "image",
+        "src": "assets/cases/property/final-login.jpg",
+        "caption": "Kantoorlogin · ondersteunende software",
+        "alt": "Kantoorlogin · ondersteunende software",
         "layout": "single"
       }
     ]
