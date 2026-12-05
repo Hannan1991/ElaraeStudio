@@ -9,20 +9,6 @@ window.ELARAE_PROJECTS = [
     "tone": "#eaf5ff",
     "media": [
       {
-        "type": "image",
-        "src": "assets/cases/property/final-exterieur.webp",
-        "caption": "Schoten · architectuur en groen",
-        "alt": "Exterieur van voorbeeldwoning B2.04",
-        "layout": "single"
-      },
-      {
-        "type": "image",
-        "src": "assets/cases/property/final-leefruimte.webp",
-        "caption": "Leefruimte · licht en rust",
-        "alt": "Leefruimte · licht en rust",
-        "layout": "single"
-      },
-      {
         "type": "video",
         "src": "assets/cases/property/final-showcase.mp4?v=dm-sans-20261205",
         "poster": "assets/cases/property/final-exterieur.webp",
@@ -31,30 +17,9 @@ window.ELARAE_PROJECTS = [
       },
       {
         "type": "image",
-        "src": "assets/cases/property/final-keuken.webp",
-        "caption": "Open keuken",
-        "alt": "Open keuken",
-        "layout": "single"
-      },
-      {
-        "type": "image",
-        "src": "assets/cases/property/final-slaapkamer.webp",
-        "caption": "Slaapkamer",
-        "alt": "Slaapkamer",
-        "layout": "single"
-      },
-      {
-        "type": "image",
-        "src": "assets/cases/property/final-tweede-slaapkamer.webp",
-        "caption": "Tweede slaapkamer",
-        "alt": "Tweede slaapkamer",
-        "layout": "single"
-      },
-      {
-        "type": "image",
-        "src": "assets/cases/property/final-badkamer.webp",
-        "caption": "Badkamer",
-        "alt": "Badkamer",
+        "src": "assets/cases/property/final-exterieur.webp",
+        "caption": "Schoten · architectuur en groen",
+        "alt": "Exterieur van voorbeeldwoning B2.04",
         "layout": "single"
       },
       {
@@ -73,37 +38,9 @@ window.ELARAE_PROJECTS = [
       },
       {
         "type": "image",
-        "src": "assets/cases/property/final-plattegrond.svg",
-        "caption": "Plattegrond · illustratief, niet op schaal",
-        "alt": "Plattegrond · illustratief, niet op schaal",
-        "layout": "single"
-      },
-      {
-        "type": "image",
-        "src": "assets/cases/property/final-ruimte-indeling.svg",
-        "caption": "Ruimte-indeling · dagzone, nachtzone en buiten",
-        "alt": "Ruimte-indeling · dagzone, nachtzone en buiten",
-        "layout": "single"
-      },
-      {
-        "type": "image",
         "src": "assets/cases/property/final-woningdetail.jpg",
         "caption": "Woningdetail · volledige voorbeeldpagina",
         "alt": "Woningdetail · volledige voorbeeldpagina",
-        "layout": "single"
-      },
-      {
-        "type": "image",
-        "src": "assets/cases/property/final-interieur.jpg",
-        "caption": "Interieur en plattegrond · volledige voorbeeldpagina",
-        "alt": "Interieur en plattegrond · volledige voorbeeldpagina",
-        "layout": "single"
-      },
-      {
-        "type": "image",
-        "src": "assets/cases/property/final-d102-woningbeelden.jpg",
-        "caption": "D1.02 · Schoten · acht woningbeelden",
-        "alt": "Voorbeeldwoning D1.02 in Schoten met exterieur, leefruimte, keuken, slaapkamers, badkamer, terras en uitzicht",
         "layout": "single"
       },
       {

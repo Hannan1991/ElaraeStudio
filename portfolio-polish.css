@@ -41,3 +41,9 @@
 #portfolio [data-project="elarae-property"] .pf-caption{max-width:70ch;line-height:1.55;padding:4px 2px}
 @media(max-width:650px){#portfolio [data-project="elarae-property"] .pf-gallery{padding:10px!important;border-radius:14px!important}#portfolio [data-project="elarae-property"] .pf-surface{aspect-ratio:4/3;border-radius:11px}#portfolio [data-project="elarae-property"] .pf-media{padding:24px 32px}#portfolio [data-project="elarae-property"] .pf-arrow,#portfolio [data-project="elarae-property"] .pf-expand{width:32px;height:32px;min-width:32px;padding:0;font-size:17px}#portfolio [data-project="elarae-property"] .pf-caption{font-size:12px;min-height:0}#portfolio [data-project="elarae-property"] .pf-thumbs{padding-bottom:10px}}
 @media(max-width:650px){#portfolio [data-project="elarae-property"] .pf-arrow,#portfolio [data-project="elarae-property"] .pf-expand{height:36px;width:36px;min-height:36px;min-width:36px}#portfolio [data-project="elarae-property"] .pf-case-link{font-size:12px;min-height:44px}#portfolio [data-project="elarae-property"] .pf-counts{font-size:11px}}
+/* More space for the curated Property gallery, without stretching or cropping. */
+#portfolio [data-project="elarae-property"] .pf-surface{height:clamp(340px,43vw,610px);max-width:1020px}
+#portfolio [data-project="elarae-property"] .pf-media{padding:18px 46px}
+@media(min-width:1000px){#portfolio .portfolio-project[data-project="elarae-property"]{grid-template-columns:minmax(0,.48fr) minmax(0,1.52fr);gap:3vw}}
+@media(max-width:900px){#portfolio [data-project="elarae-property"] .pf-media{padding:12px 42px}}
+@media(max-width:650px){#portfolio [data-project="elarae-property"] .pf-surface{height:clamp(260px,76vw,380px)}#portfolio [data-project="elarae-property"] .pf-media{padding:12px 20px}}
