@@ -33,7 +33,7 @@ if (document.body.classList.contains('case-property')) {
  if (showcase) {
   const video = showcase.querySelector('video');
   const source = video?.querySelector('source');
-  if (source) { source.src = 'assets/cases/property/final-showcase.mp4?v=dm-sans-20261205'; video.load(); }
+  if (source) { source.src = 'assets/cases/property/final-showcase.mp4?v=kandidaten-20261205'; video.load(); }
   const copy = showcase.querySelector('.section-copy');
   const heading = copy?.querySelector('h2');
   const intro = copy?.querySelector('p');

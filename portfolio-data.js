@@ -10,7 +10,7 @@ window.ELARAE_PROJECTS = [
     "media": [
       {
         "type": "video",
-        "src": "assets/cases/property/final-showcase.mp4?v=dm-sans-20261205",
+        "src": "assets/cases/property/final-showcase.mp4?v=kandidaten-20261205",
         "poster": "assets/cases/property/final-exterieur.webp",
         "caption": "Showcasefilm · van woningbeleving naar persoonlijke opvolging",
         "alt": "Stille showcase van 58 seconden"
@@ -20,20 +20,6 @@ window.ELARAE_PROJECTS = [
         "src": "assets/cases/property/final-exterieur.webp",
         "caption": "Schoten · architectuur en groen",
         "alt": "Exterieur van voorbeeldwoning B2.04",
-        "layout": "single"
-      },
-      {
-        "type": "image",
-        "src": "assets/cases/property/final-terras.webp",
-        "caption": "Terras",
-        "alt": "Terras",
-        "layout": "single"
-      },
-      {
-        "type": "image",
-        "src": "assets/cases/property/final-uitzicht.webp",
-        "caption": "Uitzicht op groen",
-        "alt": "Uitzicht op groen",
         "layout": "single"
       },
       {
@@ -69,6 +55,13 @@ window.ELARAE_PROJECTS = [
         "src": "assets/cases/property/final-dashboard-volledig.jpg",
         "caption": "Dashboard V3 · ondersteunend bewijs",
         "alt": "Dashboard V3 · ondersteunend bewijs",
+        "layout": "single"
+      },
+      {
+        "type": "image",
+        "src": "assets/cases/property/final-kandidatenlimiet.png",
+        "caption": "Kandidaatstelling gesloten · maximum van 30 bevestigde kandidaten bereikt",
+        "alt": "Beschikbaarheid van woning D1.02: 30 van 30 actieve, bevestigde kandidaten",
         "layout": "single"
       },
       {
