@@ -32,8 +32,13 @@ for(const t of tests){
 }
 const guide=createGuide(kb);
 assert.equal(guide.greeting().choices.length,6);
-assert.deepEqual(guide.greeting().choices.map(x=>x.label),['Website laten maken','Merk versterken','Meer klanten aantrekken','Portfolio bekijken','Projectprijs','Idee bespreken']);
-assert.deepEqual(guide.greeting().choices.map(x=>x.icon),['monitor','palette','trending-up','gallery','wallet','message']);
+assert.deepEqual(guide.greeting().choices.map(x=>x.label),['Website','Branding','Groei','Portfolio','Tarieven','Kennismaken']);
+assert(guide.greeting().choices.every(x=>!('icon' in x)));
+for(const action of guide.greeting().choices){
+ const typed=createGuide(kb).reply(action.label);
+ const clicked=createGuide(kb).reply(action.value);
+ assert.deepEqual(typed,clicked,'typed short label routes like its chip: '+action.label);
+}
 assert(!/[\p{Extended_Pictographic}\p{Regional_Indicator}]/u.test(JSON.stringify(guide.greeting().choices)));
 assert.equal(guide.knowledgeCount,228);
 for(const q of kb.questions){

@@ -13,12 +13,12 @@
   const ambassador = {label:'Ontdek uw merkambassadeur',href:'sofia.html'};
   const portfolio = {label:'Bekijk het portfolio',href:'portfolio.html'};
   const startActions = [
-    {label:'Website laten maken',value:'Ik wil een website',icon:'monitor'},
-    {label:'Merk versterken',value:'Ik wil mijn merk versterken',icon:'palette'},
-    {label:'Meer klanten aantrekken',value:'Ik wil meer klanten aantrekken',icon:'trending-up'},
-    {label:'Portfolio bekijken',value:'Ik wil voorbeelden bekijken',icon:'gallery'},
-    {label:'Projectprijs',value:'Wat kost een project?',icon:'wallet'},
-    {label:'Idee bespreken',value:'Ik wil mijn idee bespreken',icon:'message'}
+    {label:'Website',value:'Ik wil een website'},
+    {label:'Branding',value:'Ik wil mijn merk versterken'},
+    {label:'Groei',value:'Ik wil meer klanten aantrekken'},
+    {label:'Portfolio',value:'Ik wil voorbeelden bekijken'},
+    {label:'Tarieven',value:'Wat kost een project?'},
+    {label:'Kennismaken',value:'Ik wil mijn idee bespreken'}
   ];
   const cases = [
     {id:'property',name:'Elarae Property',test:/\b(vastgoed(makelaar|kantoor|bedrijf)?|makelaar(s|skantoor)?|immobilien|woning(en)?|immo|verhuur)\b/,href:'elarae-property.html',image:'assets/cases/property/home.webp',description:'Woningontdekking, digitale begeleiding en persoonlijke kantooropvolging in één UX-concept.'},
@@ -42,7 +42,7 @@
     sell:'producten online verkopen', appointments:'meer afspraken voorbereiden', trust:'vertrouwen opbouwen',
     find:'beter gevonden worden', clients:'meer gerichte aanvragen ontvangen', professional:'professioneler overkomen', guide:'bezoekers beter begeleiden'
   };
-  const chips = vals => vals.map(value=>({label:({'Ik wil mijn idee bespreken':'Idee bespreken','Bekijk de mogelijkheden':'Mogelijkheden bekijken','Ik wil een website':'Website laten maken','Ik wil mijn merk versterken':'Merk versterken'}[value]||value),value}));
+  const chips = vals => vals.map(value=>({label:({'Ik wil mijn idee bespreken':'Kennismaken','Bekijk de mogelijkheden':'Mogelijkheden bekijken','Ik wil een website':'Website','Ik wil mijn merk versterken':'Branding'}[value]||value),value}));
   const goalChoices = chips(['Meer klanten aantrekken','Professioneler overkomen','Beter gevonden worden','Producten verkopen','Afspraken genereren','Meer vertrouwen opbouwen','Bezoekers begeleiden']);
   const stop = new Set('de het een van voor met op aan in ik mijn uw u jullie je jouw is zijn kan kunt kunnen wat hoe waar welke welk er ook mee of en om te dat die dit daar wel niet meer graag wil wil ik jullie wordt worden bij nog al'.split(' '));
   const tokens = s => [...new Set(words(s).filter(x=> !stop.has(x) && x.length>2))];
@@ -147,7 +147,8 @@
       return response(entry.answer,{questionId:entry.id,choices:chips(next),links:link?[link]:[],card:entry.intent?.label==='bewijs'?cardFor(true):null});
     }
     function reply(value) {
-      const text=String(value||'').trim(), n=normalize(text);
+      const given=String(value||'').trim();
+      const text=startActions.find(action=>normalize(action.label)===normalize(given))?.value||given, n=normalize(text);
       if(!n) return response('Stel gerust uw vraag of kies een onderwerp.');
       if(sensitiveCheck(text)) return response('Deel hier liever geen persoonlijke gegevens, wachtwoorden of betalingsinformatie. U kunt uw projectidee zonder gevoelige gegevens bespreken.',{links:[{label:'Privacyverklaring',href:'privacy.html'}]});
       if(/^(bedankt|dank u|dankuwel|dank je|merci|nee bedankt|ik kijk alleen|ik wil nog niet)$/.test(n)) return response('Graag gedaan. Neem rustig de tijd om de mogelijkheden te verkennen.',{links:[portfolio]});

@@ -6,7 +6,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const root=path.resolve(__dirname,'..');
-const startLabels=['Website laten maken','Merk versterken','Meer klanten aantrekken','Portfolio bekijken','Projectprijs','Idee bespreken'];
+const startLabels=['Website','Branding','Groei','Portfolio','Tarieven','Kennismaken'];
 const utilityLabels=['Nieuwe vraag stellen','Portfolio bekijken','Projectprijs bekijken','Opnieuw beginnen'];
 const mime={'.js':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2','.woff':'font/woff'};
 const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/style.css"><body style="background:#f4efe8"><main><h1>Elarae Studio</h1></main><script>window.ElaraePrivacy={hasChoice:()=>true}</script><script src="/sofia-widget.js"></script></body></html>';
@@ -28,16 +28,19 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
    });
    await page.goto('https://sofia.test/');
    await activate(page.getByRole('button',{name:'Open Sofia, digitale gids'}),{timeout:15000});
-   await page.getByRole('button',{name:'Website laten maken',exact:true}).waitFor();
+   await page.getByRole('button',{name:'Website',exact:true}).waitFor();
    const start=page.locator('.sofia-widget-options button');
    assert.deepEqual(await start.allTextContents(),startLabels);
-   assert.equal(await start.locator('svg').count(),6);
-   assert.equal(await start.locator('svg[fill="none"][stroke="currentColor"][aria-hidden="true"]').count(),6);
+   assert.equal(await page.locator('.sofia-widget svg').count(),0);
+   assert.equal(await page.locator('.sofia-widget-launch img, .sofia-widget-panel header img').count(),0);
+   assert.equal(await page.locator('.sofia-widget-intro-title').textContent(),'Welkom bij Elarae Studio.');
    const bounds=await page.locator('.sofia-widget-panel').evaluate(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom}});
    assert(bounds.x>=0&&bounds.y>=0&&bounds.right<=viewport.width+1&&bounds.bottom<=viewport.height+1,'panel fits viewport');
-   const cardSizes=await start.evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect();return {height:r.height,scroll:e.scrollWidth,client:e.clientWidth}}));
-   assert(cardSizes.every(x=>x.height>=44&&x.scroll<=x.client+1),'cards meet touch size and avoid horizontal overflow');
-   assert(Math.max(...cardSizes.map(x=>x.height))-Math.min(...cardSizes.map(x=>x.height))<2,'equal card height');
+   const chipSizes=await start.evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect(),pill=e.querySelector('span').getBoundingClientRect();return {height:r.height,pillHeight:pill.height,width:r.width,scroll:e.scrollWidth,client:e.clientWidth}}));
+   assert(chipSizes.every(x=>x.height>=(mobile?44:30)&&x.pillHeight<36&&x.scroll<=x.client+1),'compact visible chips and accessible touch targets');
+   assert(new Set(chipSizes.map(x=>Math.round(x.width))).size>2,'typographic labels have natural, varying widths');
+   const hierarchy=await page.locator('.sofia-widget-panel').evaluate(el=>({title:parseFloat(getComputedStyle(el.querySelector('.sofia-widget-intro-title')).fontSize),body:parseFloat(getComputedStyle(el.querySelector('.sofia-widget-intro-copy')).fontSize),chip:parseFloat(getComputedStyle(el.querySelector('.sofia-widget-choice')).fontSize)}));
+   assert(hierarchy.title>hierarchy.body&&hierarchy.body>hierarchy.chip,'introduction has typographic priority');
    assert.equal(await page.getByRole('button',{name:'Nieuw gesprek',exact:true}).getAttribute('title'),'Start een nieuw gesprek');
    assert.equal(await page.getByText('Sofia helpt u bij het verkennen van de mogelijkheden van Elarae Studio.',{exact:true}).count(),1);
    assert.equal(await page.getByRole('link',{name:'Privacy & gegevens',exact:true}).count(),1);
@@ -46,12 +49,13 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
     await page.evaluate(()=>document.fonts.ready);
     await page.locator('.sofia-widget-panel').screenshot({path:path.join(process.env.SOFIA_SCREENSHOTS,'sofia-'+viewport.width+'-start.png')});
    }
-   await activate(page.getByRole('button',{name:'Website laten maken',exact:true}));
+   await activate(page.getByRole('button',{name:'Website',exact:true}));
    await activate(page.getByRole('button',{name:'Nieuwe onderneming',exact:true}));
    await activate(page.getByRole('button',{name:'Nee, nog niet',exact:true}));
    await activate(page.getByRole('button',{name:'Professioneler overkomen',exact:true}));
    await page.getByText('Ik help u graag verder indien u nog andere vragen heeft.',{exact:true}).waitFor();
    assert.deepEqual(await page.locator('.sofia-widget-utility button').allTextContents(),utilityLabels);
+   assert.equal(await page.locator('.sofia-widget svg').count(),0);
    assert(await page.locator('.sofia-widget-utility').isVisible());
    assert((await page.locator('.sofia-widget-log').innerText()).includes('Elarae Start'));
    if(process.env.SOFIA_SCREENSHOTS&&(viewport.width===1440||viewport.width===390)){
@@ -72,7 +76,7 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
    await activate(page.getByRole('button',{name:'Nieuw gesprek',exact:true}));
    assert.equal(await page.locator('.sofia-widget-log .sofia-widget-message').count(),1);
    assert.deepEqual(errors,[]);
-   console.log('PASS browser',viewport.width+'×'+viewport.height,mobile?'touch/mobile':'mouse/desktop','six icons, equal cards, end advice, four actions, portfolio, price, new conversation, footer');
+   console.log('PASS browser',viewport.width+'×'+viewport.height,mobile?'touch/mobile':'mouse/desktop','six compact text chips, no icons, typographic hierarchy, end advice, four actions, portfolio, price, new conversation, footer');
    await page.close();
   }
  }finally{await browser.close()}
