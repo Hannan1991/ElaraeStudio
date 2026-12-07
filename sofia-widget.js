@@ -2,8 +2,8 @@
   'use strict';
   if (/\/(privacy|cookiebeleid|voorwaarden)\.html$/i.test(location.pathname)) return;
   const asset = name => new URL(name, document.currentScript?.src || location.href).href;
-  const engineUrl=asset('sofia-guide.js?v=type-5'), kbUrl=asset('sofia-kennisbank.json?v=guide-1');
-  const style=document.createElement('link');style.rel='stylesheet';style.href=asset('sofia-widget.css?v=type-5');document.head.append(style);
+  const engineUrl=asset('sofia-guide.js?v=type-6'), kbUrl=asset('sofia-kennisbank.json?v=guide-1');
+  const style=document.createElement('link');style.rel='stylesheet';style.href=asset('sofia-widget.css?v=type-6');document.head.append(style);
   const root=document.createElement('aside');
   root.className='sofia-widget';root.setAttribute('aria-label','Sofia, digitale gids');root.hidden=true;
   root.innerHTML=`
@@ -18,7 +18,7 @@
       <form><label class="sofia-widget-sr" for="sofia-widget-input">Uw vraag aan Sofia</label><input id="sofia-widget-input" maxlength="600" placeholder="Stel uw vraag" autocomplete="off"><button type="submit">Verstuur</button></form>
       <div class="sofia-widget-options" aria-label="Voorgestelde vervolgstappen"></div>
       <nav class="sofia-widget-utility" aria-label="Verder met Sofia" hidden></nav>
-      <div class="sofia-widget-note"><p>Sofia helpt u bij het verkennen van de mogelijkheden van Elarae Studio.</p><a href="privacy.html#sofia-privacy">Privacy &amp; gegevens</a></div>
+      <div class="sofia-widget-note"><a href="privacy.html#sofia-privacy">Privacy &amp; gegevens</a></div>
     </section>`;
   document.body.append(root);
   const launch=root.querySelector('.sofia-widget-launch'),panel=root.querySelector('.sofia-widget-panel'),close=root.querySelector('.sofia-widget-close'),reset=root.querySelector('.sofia-widget-reset'),log=root.querySelector('.sofia-widget-log'),options=root.querySelector('.sofia-widget-options'),utility=root.querySelector('.sofia-widget-utility'),input=root.querySelector('input'),send=root.querySelector('form button');
@@ -30,11 +30,7 @@
     const message=node('div','sofia-widget-message'+(user?' is-user':'')+(intro?' is-intro-message':''),null,log);
     node('span','sofia-widget-sr',user?'U: ':'Sofia: ',message);
     const copy=cleanText(text);
-    const end=copy.indexOf('. ');
-    if(intro&&end!==-1){
-      node('p','sofia-widget-intro-title',copy.slice(0,end+1),message);
-      node('p','sofia-widget-intro-copy',copy.slice(end+2),message);
-    }else node('p','',copy,message);
+    node('p',intro?'sofia-widget-intro-title':'',copy,message);
     return message;
   }
   function card(parent,c){
@@ -59,10 +55,10 @@
     guide.reset();options.replaceChildren();options.classList.remove('is-start');
     input.value='';input.focus({preventScroll:true});
   }
-  control(utility,'sofia-widget-utility-button','Nieuwe vraag stellen',newQuestion);
+  control(utility,'sofia-widget-utility-button','Nog een vraag stellen',newQuestion);
   control(utility,'sofia-widget-utility-button','Portfolio bekijken',event=>submit('Ik wil voorbeelden bekijken',true,'Portfolio bekijken',event.detail===0));
-  control(utility,'sofia-widget-utility-button','Projectprijs bekijken',event=>submit('Wat kost een project?',true,'Projectprijs bekijken',event.detail===0));
-  control(utility,'sofia-widget-utility-button','Opnieuw beginnen',newConversation);
+  control(utility,'sofia-widget-utility-button','Tarieven bekijken',event=>submit('Wat kost een project?',true,'Tarieven bekijken',event.detail===0));
+  control(utility,'sofia-widget-utility-button','Nieuw gesprek',newConversation);
   function render(reply,initial=false){
     panel.classList.toggle('is-intro',initial);
     const m=add(reply.text,false,initial);
