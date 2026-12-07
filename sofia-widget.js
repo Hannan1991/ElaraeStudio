@@ -2,8 +2,8 @@
   'use strict';
   if (/\/(privacy|cookiebeleid|voorwaarden)\.html$/i.test(location.pathname)) return;
   const asset = name => new URL(name, document.currentScript?.src || location.href).href;
-  const engineUrl=asset('sofia-guide.js?v=final-8'), kbUrl=asset('sofia-kennisbank.json?v=guide-1');
-  const style=document.createElement('link');style.rel='stylesheet';style.href=asset('sofia-widget.css?v=final-8');document.head.append(style);
+  const engineUrl=asset('sofia-guide.js?v=welcome-9'), kbUrl=asset('sofia-kennisbank.json?v=guide-1');
+  const style=document.createElement('link');style.rel='stylesheet';style.href=asset('sofia-widget.css?v=welcome-9');document.head.append(style);
   const root=document.createElement('aside');
   root.className='sofia-widget';root.setAttribute('aria-label','Sofia, digitale gids');root.hidden=true;
   root.innerHTML=`
@@ -22,7 +22,7 @@
     </section>`;
   document.body.append(root);
   const launch=root.querySelector('.sofia-widget-launch'),panel=root.querySelector('.sofia-widget-panel'),close=root.querySelector('.sofia-widget-close'),reset=root.querySelector('.sofia-widget-reset'),log=root.querySelector('.sofia-widget-log'),options=root.querySelector('.sofia-widget-options'),utility=root.querySelector('.sofia-widget-utility'),input=root.querySelector('input'),send=root.querySelector('form button');
-  let guide=null,loading=null,ready=false,open=false,inDemo=false,timer=null,visibleReady=false;
+  let guide=null,loading=null,ready=false,open=false,inDemo=false,timer=null,visibleReady=false,pendingChoice=null;
   function node(tag,cls,text,parent){const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;if(parent)parent.append(n);return n;}
   function link(parent,info,cls='sofia-widget-link'){const a=node('a',cls,null,parent);a.href=info.href;node('span','',info.label,a);return a;}
   const cleanText=text=>String(text||'').replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u200D\u20E3\u{1F3FB}-\u{1F3FF}]/gu,'').trim();
@@ -49,19 +49,42 @@
     const b=node('button',cls,null,parent);b.type='button';
     node('span','',cleanText(label),b);b.addEventListener('click',action);return b;
   }
+  function clearSelection(){
+    if(!pendingChoice)return;
+    clearTimeout(pendingChoice.timer);
+    pendingChoice.button.removeAttribute('data-selected');
+    pendingChoice.button.removeAttribute('aria-busy');
+    pendingChoice=null;
+  }
+  function selectChoice(event,value,label){
+    if(!guide||!ready||pendingChoice)return;
+    const selection={button:event.currentTarget,timer:null};
+    pendingChoice=selection;
+    selection.button.dataset.selected='true';
+    selection.button.setAttribute('aria-busy','true');
+    const keyboard=event.detail===0;
+    // Let the selected treatment be visible briefly before rendering the local reply.
+    selection.timer=setTimeout(()=>{
+      if(pendingChoice!==selection)return;
+      clearSelection();
+      submit(value,true,label,keyboard);
+    },240);
+  }
   function newConversation(){
     if(!guide){initialize();return}
+    clearSelection();
     guide.reset();log.replaceChildren();options.replaceChildren();utility.hidden=true;
     render(guide.greeting(),true);input.value='';options.querySelector('button')?.focus({preventScroll:true});
   }
   function newQuestion(){
     if(!guide||!ready)return;
+    clearSelection();
     guide.reset();options.replaceChildren();options.classList.remove('is-start');
     input.value='';input.focus({preventScroll:true});
   }
   control(utility,'sofia-widget-utility-button','Nog een vraag stellen',newQuestion);
-  control(utility,'sofia-widget-utility-button','Portfolio bekijken',event=>submit('Ik wil voorbeelden bekijken',true,'Portfolio bekijken',event.detail===0));
-  control(utility,'sofia-widget-utility-button','Tarieven bekijken',event=>submit('Wat kost een project?',true,'Tarieven bekijken',event.detail===0));
+  control(utility,'sofia-widget-utility-button','Portfolio bekijken',event=>selectChoice(event,'Ik wil voorbeelden bekijken','Portfolio bekijken'));
+  control(utility,'sofia-widget-utility-button','Tarieven bekijken',event=>selectChoice(event,'Wat kost een project?','Tarieven bekijken'));
   control(utility,'sofia-widget-utility-button','Nieuw gesprek',newConversation);
   function render(reply,initial=false){
     panel.classList.toggle('is-intro',initial);
@@ -73,7 +96,7 @@
     if(reply.choices?.length){
       options.classList.toggle('is-start',initial);
       for(const choice of reply.choices){
-        control(options,'sofia-widget-choice',choice.label,event=>submit(choice.value,true,choice.label,event.detail===0));
+        control(options,'sofia-widget-choice',choice.label,event=>selectChoice(event,choice.value,choice.label));
       }
     }else options.classList.remove('is-start');
     requestAnimationFrame(()=>{log.scrollTop=initial?0:log.scrollHeight});
@@ -94,7 +117,7 @@
     catch(_){log.replaceChildren();render({text:'Ik kan de informatie momenteel niet laden. U kunt de mogelijkheden rechtstreeks bekijken of uw vraag later opnieuw stellen.',links:[{label:'Bekijk de pakketten',href:'index.html#pakketten'},{label:'Contactformulier',href:'index.html#contact'}]});}
   }
   function submit(value,fromChoice=false,displayLabel='',keyboard=false){
-    const q=String(value||'').trim();if(!q||!guide||!ready)return;
+    const q=String(value||'').trim();if(!q||!guide||!ready||pendingChoice)return;
     options.replaceChildren();const sensitive=/\b(iban|rijksregisternummer|creditcard|wachtwoord|paswoord|password)\b/i.test(q)||/\S+@\S+\.\S+/.test(q);
     add(sensitive?'[Persoonlijke gegevens niet getoond]':(displayLabel||q),true);
     render(guide.reply(q));input.value='';

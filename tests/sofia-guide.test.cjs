@@ -32,7 +32,7 @@ for(const t of tests){
 }
 const guide=createGuide(kb);
 assert.equal(guide.greeting().choices.length,6);
-assert.equal(guide.greeting().text,'Welkom bij Elarae Studio.\nWat wilt u vandaag bereiken?');
+assert.equal(guide.greeting().text,'Welkom bij Elarae Studio.\nVertel me wat u wilt bereiken.\nIk help u graag de juiste richting te vinden.');
 assert.deepEqual(guide.greeting().choices.map(x=>x.label),['Website','Branding','Groei','Portfolio','Tarieven','Kennismaken']);
 assert(guide.greeting().choices.every(x=>!('icon' in x)));
 for(const action of guide.greeting().choices){

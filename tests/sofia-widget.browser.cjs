@@ -17,7 +17,8 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
 (async()=>{
  const browser=await chromium.launch({headless:true,chromiumSandbox:true,...(process.env.SOFIA_BROWSER?{executablePath:process.env.SOFIA_BROWSER}:{})});
  try{
-  for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:360,height:800},{width:320,height:568},{width:844,height:390}]){
+  const widths=process.env.SOFIA_TEST_VIEWPORTS?.split(',').map(Number);
+  for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:360,height:800},{width:320,height:568},{width:844,height:390}].filter(v=>!widths||widths.includes(v.width))){
    const mobile=viewport.width<650||viewport.height<500;
    const page=await browser.newPage({viewport,isMobile:mobile,hasTouch:mobile,deviceScaleFactor:mobile?2:1});
    const activate=(locator,options)=>mobile?locator.tap(options):locator.click(options);
@@ -42,7 +43,8 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
    assert.equal(await page.locator('.sofia-widget-launch small').textContent(),'Digitale gids · Elarae Studio');
    const headerSpacing=await page.locator('.sofia-widget-panel header').evaluate(e=>parseFloat(getComputedStyle(e).paddingTop));
    assert(headerSpacing>=(viewport.height<500?9:mobile?20:25),'generous header spacing for each viewport');
-   assert.equal(await page.locator('.sofia-widget-intro-title').textContent(),'Wat wilt u vandaag bereiken?');
+   assert.equal(await page.locator('.sofia-widget-intro-title').textContent(),'Vertel me wat u wilt bereiken.\nIk help u graag de juiste richting te vinden.');
+   assert.equal(await page.locator('.sofia-widget-intro-title').evaluate(e=>getComputedStyle(e).whiteSpace),'pre-line');
    assert.equal(await page.locator('.sofia-widget-intro-welcome').textContent(),'Welkom bij Elarae Studio.');
    assert.equal(await page.locator('.sofia-widget-log .sofia-widget-message p').count(),2);
    const bounds=await page.locator('.sofia-widget-panel').evaluate(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom}});
@@ -55,7 +57,7 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
    assert(hierarchy.name>hierarchy.title&&hierarchy.title>hierarchy.input&&hierarchy.input>hierarchy.chip&&hierarchy.welcome<hierarchy.title&&hierarchy.formTop<hierarchy.chipTop,'brand and primary question lead, welcome remains secondary');
    const introBounds=await page.locator('.sofia-widget-log').evaluate(el=>({top:el.getBoundingClientRect().top,bottom:el.getBoundingClientRect().bottom,welcome:el.querySelector('.sofia-widget-intro-welcome').getBoundingClientRect().top,title:el.querySelector('.sofia-widget-intro-title').getBoundingClientRect().top,titleBottom:el.querySelector('.sofia-widget-intro-title').getBoundingClientRect().bottom}));
    assert(introBounds.welcome-introBounds.top>=(viewport.height<500?10:17)&&introBounds.titleBottom<=introBounds.bottom+1,'welcome and question have breathing room without clipped text');
-   assert(hierarchy.formTop-introBounds.titleBottom>=(viewport.height<500?6:15),'the question and composer have distinct breathing space');
+   assert(hierarchy.formTop-introBounds.titleBottom>=(viewport.height<500?6:15),'the introduction and composer have distinct breathing space: '+(hierarchy.formTop-introBounds.titleBottom));
    assert.equal(await page.getByRole('button',{name:'Nieuw gesprek',exact:true}).getAttribute('title'),'Start een nieuw gesprek');
    assert.equal((await page.locator('.sofia-widget-note').innerText()).trim(),'Privacy & gegevens');
    assert.equal(await page.getByRole('link',{name:'Privacy & gegevens',exact:true}).count(),1);
@@ -86,7 +88,31 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
    assert(await start.first().evaluate(e=>e===document.activeElement));
    const chipFocus=await start.first().locator('span').evaluate(e=>{const s=getComputedStyle(e);return {color:s.outlineColor,width:parseFloat(s.outlineWidth),style:s.outlineStyle}});
    assert(chipFocus.width>=2&&chipFocus.style==='solid'&&contrast(rgb(chipFocus.color),bg)>=3,'visible contrasting keyboard focus for chips');
+   await page.evaluate(()=>{
+    window.__sofiaSelectionAudit=[];
+    const root=document.querySelector('.sofia-widget'),log=root.querySelector('.sofia-widget-log');
+    const observer=new MutationObserver(records=>{
+      for(const record of records){
+        if(record.type==='attributes'&&record.target.dataset.selected==='true'){
+          const button=record.target;
+          const entry={label:button.innerText,busy:button.getAttribute('aria-busy'),messages:log.querySelectorAll('.sofia-widget-message').length};
+          window.__sofiaSelectionAudit.push(entry);
+          setTimeout(()=>{
+            if(button.dataset.selected==='true')entry.background=getComputedStyle(button.querySelector('span')).backgroundColor;
+          },120);
+        }
+      }
+    });
+    observer.observe(root,{subtree:true,attributes:true,attributeFilter:['data-selected']});
+   });
    await activate(page.getByRole('button',{name:'Website',exact:true}));
+   await page.getByRole('button',{name:'Nieuwe onderneming',exact:true}).waitFor();
+   const firstSelection=await page.evaluate(()=>window.__sofiaSelectionAudit[0]);
+   assert.equal(firstSelection.label,'Website');
+   assert.equal(firstSelection.busy,'true');
+   assert.equal(firstSelection.messages,1,'chip acknowledges selection while the old conversation is still visible');
+   assert(firstSelection.background&&firstSelection.background!=='rgba(0, 0, 0, 0)','selected chip obtains a visible warm background before responding');
+   assert.equal(await page.locator('.sofia-widget [data-selected="true"]').count(),0,'selection clears when the response arrives');
    await activate(page.getByRole('button',{name:'Nieuwe onderneming',exact:true}));
    await activate(page.getByRole('button',{name:'Nee, nog niet',exact:true}));
    await activate(page.getByRole('button',{name:'Professioneler overkomen',exact:true}));
@@ -115,12 +141,23 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
    assert.equal(await page.locator('.sofia-widget-case strong').last().textContent(),'Elarae Property');
    assert.equal(await page.locator('.sofia-widget-case a').last().getAttribute('href'),'elarae-property.html');
    await activate(page.getByRole('button',{name:'Tarieven bekijken',exact:true}));
+   await page.getByRole('button',{name:'Website',exact:true}).waitFor();
    assert((await page.locator('.sofia-widget-log').innerText()).includes('€99'));
+   const auditedLabels=await page.evaluate(()=>window.__sofiaSelectionAudit.map(entry=>entry.label));
+   assert(auditedLabels.includes('Portfolio bekijken')&&auditedLabels.includes('Tarieven bekijken'),'follow-up chips use the same pending selection feedback');
    await activate(page.locator('.sofia-widget-utility').getByRole('button',{name:'Nieuw gesprek',exact:true}));
    assert.deepEqual(await start.allTextContents(),startLabels);
    assert.equal(await page.locator('.sofia-widget-log .sofia-widget-message').count(),1);
    await activate(page.getByRole('button',{name:'Nieuw gesprek',exact:true}));
    assert.equal(await page.locator('.sofia-widget-log .sofia-widget-message').count(),1);
+   await page.evaluate(()=>{const b=document.querySelector('.sofia-widget-options button');b.click();b.click()});
+   await page.getByRole('button',{name:'Nieuwe onderneming',exact:true}).waitFor();
+   assert.equal(await page.locator('.sofia-widget-log .is-user').count(),1,'rapid repeated taps cannot produce duplicate replies');
+   await activate(page.locator('.sofia-widget-panel header').getByRole('button',{name:'Nieuw gesprek',exact:true}));
+   await page.evaluate(()=>{document.querySelector('.sofia-widget-options button').click();document.querySelector('.sofia-widget-reset').click()});
+   await page.waitForTimeout(300);
+   assert.equal(await page.locator('.sofia-widget-log .sofia-widget-message').count(),1,'reset cancels a pending selected response');
+   assert.equal(await page.locator('.sofia-widget [data-selected="true"]').count(),0);
    assert.deepEqual(errors,[]);
    console.log('PASS browser',viewport.width+'×'+viewport.height,mobile?'touch/mobile':'mouse/desktop','welcome, chip and subtitle contrast',subtitleContrast.toFixed(2),chipContrast.toFixed(2),'keyboard, focus, end advice, four actions and footer');
    await page.close();
