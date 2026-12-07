@@ -13,8 +13,10 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
 (async()=>{
  const browser=await chromium.launch({headless:true,chromiumSandbox:true,...(process.env.SOFIA_BROWSER?{executablePath:process.env.SOFIA_BROWSER}:{})});
  try{
-  for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:320,height:568},{width:844,height:390}]){
-   const page=await browser.newPage({viewport});
+  for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:360,height:800},{width:320,height:568},{width:844,height:390}]){
+   const mobile=viewport.width<650||viewport.height<500;
+   const page=await browser.newPage({viewport,isMobile:mobile,hasTouch:mobile,deviceScaleFactor:mobile?2:1});
+   const activate=(locator,options)=>mobile?locator.tap(options):locator.click(options);
    const errors=[];page.on('pageerror',err=>errors.push(err.message));
    await page.route('**/*',async route=>{
     const url=new URL(route.request().url());
@@ -25,7 +27,7 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
     return route.fulfill({contentType:mime[path.extname(target)]||'application/octet-stream',body:fs.readFileSync(target)});
    });
    await page.goto('https://sofia.test/');
-   await page.getByRole('button',{name:'Open Sofia, digitale gids'}).click({timeout:15000});
+   await activate(page.getByRole('button',{name:'Open Sofia, digitale gids'}),{timeout:15000});
    await page.getByRole('button',{name:'Website laten maken',exact:true}).waitFor();
    const start=page.locator('.sofia-widget-options button');
    assert.deepEqual(await start.allTextContents(),startLabels);
@@ -44,10 +46,10 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
     await page.evaluate(()=>document.fonts.ready);
     await page.locator('.sofia-widget-panel').screenshot({path:path.join(process.env.SOFIA_SCREENSHOTS,'sofia-'+viewport.width+'-start.png')});
    }
-   await page.getByRole('button',{name:'Website laten maken',exact:true}).click();
-   await page.getByRole('button',{name:'Nieuwe onderneming',exact:true}).click();
-   await page.getByRole('button',{name:'Nee, nog niet',exact:true}).click();
-   await page.getByRole('button',{name:'Professioneler overkomen',exact:true}).click();
+   await activate(page.getByRole('button',{name:'Website laten maken',exact:true}));
+   await activate(page.getByRole('button',{name:'Nieuwe onderneming',exact:true}));
+   await activate(page.getByRole('button',{name:'Nee, nog niet',exact:true}));
+   await activate(page.getByRole('button',{name:'Professioneler overkomen',exact:true}));
    await page.getByText('Ik help u graag verder indien u nog andere vragen heeft.',{exact:true}).waitFor();
    assert.deepEqual(await page.locator('.sofia-widget-utility button').allTextContents(),utilityLabels);
    assert(await page.locator('.sofia-widget-utility').isVisible());
@@ -55,22 +57,22 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
    if(process.env.SOFIA_SCREENSHOTS&&(viewport.width===1440||viewport.width===390)){
     await page.locator('.sofia-widget-panel').screenshot({path:path.join(process.env.SOFIA_SCREENSHOTS,'sofia-'+viewport.width+'-advies.png')});
    }
-   await page.getByRole('button',{name:'Nieuwe vraag stellen',exact:true}).click();
+   await activate(page.getByRole('button',{name:'Nieuwe vraag stellen',exact:true}));
    assert(await page.locator('#sofia-widget-input').evaluate(e=>e===document.activeElement));
    assert((await page.locator('.sofia-widget-log').innerText()).includes('Elarae Start'));
-   await page.getByRole('button',{name:'Portfolio bekijken',exact:true}).click();
-   await page.getByRole('button',{name:'Vastgoed',exact:true}).click();
+   await activate(page.getByRole('button',{name:'Portfolio bekijken',exact:true}));
+   await activate(page.getByRole('button',{name:'Vastgoed',exact:true}));
    assert.equal(await page.locator('.sofia-widget-case strong').last().textContent(),'Elarae Property');
    assert.equal(await page.locator('.sofia-widget-case a').last().getAttribute('href'),'elarae-property.html');
-   await page.getByRole('button',{name:'Projectprijs bekijken',exact:true}).click();
+   await activate(page.getByRole('button',{name:'Projectprijs bekijken',exact:true}));
    assert((await page.locator('.sofia-widget-log').innerText()).includes('€99'));
-   await page.getByRole('button',{name:'Opnieuw beginnen',exact:true}).click();
+   await activate(page.getByRole('button',{name:'Opnieuw beginnen',exact:true}));
    assert.deepEqual(await start.allTextContents(),startLabels);
    assert.equal(await page.locator('.sofia-widget-log .sofia-widget-message').count(),1);
-   await page.getByRole('button',{name:'Nieuw gesprek',exact:true}).click();
+   await activate(page.getByRole('button',{name:'Nieuw gesprek',exact:true}));
    assert.equal(await page.locator('.sofia-widget-log .sofia-widget-message').count(),1);
    assert.deepEqual(errors,[]);
-   console.log('PASS browser',viewport.width+'×'+viewport.height,'six icons, equal cards, end advice, four actions, portfolio, price, new conversation, footer');
+   console.log('PASS browser',viewport.width+'×'+viewport.height,mobile?'touch/mobile':'mouse/desktop','six icons, equal cards, end advice, four actions, portfolio, price, new conversation, footer');
    await page.close();
   }
  }finally{await browser.close()}
