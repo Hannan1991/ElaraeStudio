@@ -3,7 +3,7 @@
   if (/\/(privacy|cookiebeleid|voorwaarden)\.html$/i.test(location.pathname)) return;
   const asset = name => new URL(name, document.currentScript?.src || location.href).href;
   const engineUrl=asset('sofia-guide.js?v=type-6'), kbUrl=asset('sofia-kennisbank.json?v=guide-1');
-  const style=document.createElement('link');style.rel='stylesheet';style.href=asset('sofia-widget.css?v=type-6');document.head.append(style);
+  const style=document.createElement('link');style.rel='stylesheet';style.href=asset('sofia-widget.css?v=polish-7');document.head.append(style);
   const root=document.createElement('aside');
   root.className='sofia-widget';root.setAttribute('aria-label','Sofia, digitale gids');root.hidden=true;
   root.innerHTML=`
@@ -24,7 +24,7 @@
   const launch=root.querySelector('.sofia-widget-launch'),panel=root.querySelector('.sofia-widget-panel'),close=root.querySelector('.sofia-widget-close'),reset=root.querySelector('.sofia-widget-reset'),log=root.querySelector('.sofia-widget-log'),options=root.querySelector('.sofia-widget-options'),utility=root.querySelector('.sofia-widget-utility'),input=root.querySelector('input'),send=root.querySelector('form button');
   let guide=null,loading=null,ready=false,open=false,inDemo=false,timer=null,visibleReady=false;
   function node(tag,cls,text,parent){const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;if(parent)parent.append(n);return n;}
-  function link(parent,info,cls='sofia-widget-link'){const a=node('a',cls,info.label,parent);a.href=info.href;return a;}
+  function link(parent,info,cls='sofia-widget-link'){const a=node('a',cls,null,parent);a.href=info.href;node('span','',info.label,a);return a;}
   const cleanText=text=>String(text||'').replace(/[\p{Extended_Pictographic}\p{Regional_Indicator}\uFE0F\u200D\u20E3\u{1F3FB}-\u{1F3FF}]/gu,'').trim();
   function add(text,user=false,intro=false){
     const message=node('div','sofia-widget-message'+(user?' is-user':'')+(intro?' is-intro-message':''),null,log);

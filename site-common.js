@@ -161,4 +161,4 @@
 })();
 
 /* Sofia is loaded locally; no external AI service is connected. */
-{ const script = document.createElement('script'); script.src = 'sofia-widget.js?v=type-6'; script.defer = true; document.head.append(script); }
+{ const script = document.createElement('script'); script.src = 'sofia-widget.js?v=polish-7'; script.defer = true; document.head.append(script); }

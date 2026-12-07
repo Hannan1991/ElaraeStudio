@@ -65,6 +65,15 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
    await activate(page.getByRole('button',{name:'Professioneler overkomen',exact:true}));
    await page.getByText('Ik help u graag verder indien u nog andere vragen heeft.',{exact:true}).waitFor();
    assert.deepEqual(await page.locator('.sofia-widget-utility button').allTextContents(),utilityLabels);
+   const sharedChipAppearance=await page.locator('.sofia-widget-panel').evaluate(panel=>{
+    const get=el=>{
+      const span=el.querySelector('span'),style=getComputedStyle(span),outer=getComputedStyle(el);
+      return {font:style.fontSize,weight:style.fontWeight,border:style.borderColor,radius:style.borderRadius,padding:style.padding,background:style.backgroundColor,decoration:outer.textDecorationLine};
+    };
+    const base=get(panel.querySelector('.sofia-widget-choice'));
+    return [...panel.querySelectorAll('.sofia-widget-utility-button,.sofia-widget-link')].map(get).every(s=>Object.keys(base).every(k=>s[k]===base[k]));
+   });
+   assert(sharedChipAppearance,'suggestions, follow-up actions and answer links share the exact same chip styling');
    assert.equal(await page.locator('.sofia-widget svg').count(),0);
    assert(await page.locator('.sofia-widget-utility').isVisible());
    assert((await page.locator('.sofia-widget-log').innerText()).includes('Elarae Start'));
