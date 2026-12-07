@@ -1,20 +1,91 @@
 (() => {
- 'use strict';
- if (/\/(privacy|cookiebeleid|voorwaarden)\.html$/i.test(location.pathname)) return;
- let dismissed=false, timer;
- try { dismissed=sessionStorage.getItem('elarae-sofia-closed')==='1'; } catch (_) {}
- if(dismissed) return;
- const style=document.createElement('link');style.rel='stylesheet';style.href='sofia-widget.css';document.head.append(style);
- const root=document.createElement('aside');root.className='sofia-widget';root.setAttribute('aria-label','Sofia, digitaal adviseur');root.hidden=true;
- root.innerHTML='<button class="sofia-widget-launch" type="button" aria-label="Open Sofia, digitaal adviseur"><img src="assets/sofia/sofia-portrait-20261123-160.webp" alt=""><span><strong>Sofia</strong><small>Digitaal adviseur</small></span></button><section class="sofia-widget-panel" aria-label="Gesprek met Sofia" hidden><header><div><strong>Sofia</strong><small>Digitaal adviseur van Elarae Studio</small></div><button type="button" class="sofia-widget-close" aria-label="Sluit Sofia">×</button></header><div class="sofia-widget-log" role="log" aria-live="polite"></div><form><label class="sofia-widget-sr" for="sofia-widget-input">Uw vraag aan Sofia</label><input id="sofia-widget-input" maxlength="600" placeholder="Stel uw vraag" autocomplete="off"><button type="submit">Verstuur</button></form><p class="sofia-widget-note">Sofia is een digitale adviseur en gebruikt voorbereide antwoorden. Uw gesprek wordt niet verzonden of opgeslagen.</p></section>';
- document.body.append(root);
- const launch=root.querySelector('.sofia-widget-launch'),panel=root.querySelector('.sofia-widget-panel'),close=root.querySelector('.sofia-widget-close'),log=root.querySelector('.sofia-widget-log'),input=root.querySelector('input');
- const pathname=location.pathname.toLowerCase(); let greeting=pathname.includes('portfolio')?'Heeft u een project gezien dat u aanspreekt? Ik vertel u graag meer.':pathname.includes('elarae-property')?'Wilt u ontdekken wat deze woonervaring voor uw organisatie kan betekenen?':/aureon|elyra|lumora|urban|elan/.test(pathname)?'Dit is een conceptproject. Wilt u weten wat zoiets voor uw onderneming kan betekenen?':'Welkom bij Elarae Studio. Hoe kan ik u helpen?';
- const items=[{keys:['prijs','kost','kosten','bedrag','investering'],answer:'Ik kan geen algemeen bedrag bevestigen. Werkzaamheden en investering worden besproken en vastgelegd in een voorstel.'},{keys:['duurt','duur','planning','doorlooptijd'],answer:'Ik kan geen algemene doorlooptijd bevestigen. De planning wordt voor uw project besproken.'},{keys:['mens','menselijk','artific',' ai','kunstmatige'],answer:'Ik ben Sofia, de digitale merkambassadeur van Elarae Studio. Ik gebruik hier voorbereide antwoorden; er is geen live AI gekoppeld.'},{keys:['property','vastgoed','woning'],answer:'Elarae Property is een zelfstandig conceptproject over woningontdekking en opvolging voor verhuur en verkoop.',link:['Bekijk de case','elarae-property.html']},{keys:['aureon','renovatie'],answer:'Aureon Construct is een conceptcase rond renovatie en afwerking, met werkbeelden en een voor-en-na-vergelijking.',link:['Bekijk de case','aureon-construct.html']},{keys:['webshop','winkel'],answer:'Elarae Studio ontwikkelt webshops. Elyra Shop toont een concept waarin beeld, productinformatie en keuze samenkomen.',link:['Bekijk Elyra Shop','elyra-shop.html']},{keys:['merkambassadeur','sofia'],answer:'Een digitale merkambassadeur is een aanspreekpunt dat bezoekers kan ontvangen, vragen beantwoorden en een volgende stap helpen vinden.',link:['Ontdek de merkambassadeur','sofia.html']},{keys:['portfolio','project','case','voorbeelden'],answer:'Het portfolio toont zelfstandige conceptprojecten waarin merk, beeld en interactie samenkomen.',link:['Bekijk het portfolio','portfolio.html']},{keys:['dienst','aanbod','branding','website','doet elarae','waarmee helpen'],answer:'Elarae Studio ontwikkelt branding, websites, webshops en digitale merkervaringen, afgestemd op uw onderneming.',link:['Bekijk de diensten','index.html#pakketten']},{keys:['contact','kennismak','gesprek','afspraak','offerte'],answer:'Vertel ons gerust over uw onderneming en plannen. Via het contactformulier kunt u een kennismaking bespreken.',link:['Naar het contactformulier','index.html#contact']},{keys:['waar','locatie','antwerpen'],answer:'Elarae Studio werkt vanuit de regio Antwerpen. Opdrachten op locatie zijn mogelijk in overleg.'},{keys:['hoe werkt','werkwijze','samenwerking'],answer:'Tijdens een kennismaking bespreken we uw doelen, wat daarbij past en welke volgende stap zinvol is.'}];
- function add(text,user,link){const p=document.createElement('p');p.className='sofia-widget-message'+(user?' is-user':'');p.textContent=text;if(link){p.append(document.createElement('br'));let a=document.createElement('a');a.textContent=link[0];a.href=link[1];p.append(a)}log.append(p);log.scrollTop=log.scrollHeight}
- function reply(q){log.querySelector('.sofia-widget-chips')?.remove();add(q,true);const s=(' '+q).toLocaleLowerCase('nl');const item=items.find(x=>x.keys.some(k=>s.includes(k)));if(item)add(item.answer,false,item.link);else add('Dat kan ik niet met zekerheid beantwoorden. Via contact bespreekt u dit rechtstreeks met Elarae Studio.',false,['Contact opnemen','index.html#contact'])}
- add(greeting);let chips=document.createElement('div');chips.className='sofia-widget-chips';[['Onze diensten','Welke diensten bieden jullie aan?'],['Contact opnemen','Hoe kan ik contact opnemen?']].forEach(([label,q])=>{let b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',()=>reply(q));chips.append(b)});log.append(chips);
- launch.addEventListener('click',()=>{launch.hidden=true;panel.hidden=false;close.focus()});close.addEventListener('click',()=>{panel.hidden=true;root.hidden=true;try{sessionStorage.setItem('elarae-sofia-closed','1')}catch(_){};});root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)close.click()});root.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(q){reply(q);input.value=''}});
- function maybeShow(){if(timer||!window.ElaraePrivacy?.hasChoice())return;timer=setTimeout(()=>{if(!dismissed)root.hidden=false},6000)}
- window.addEventListener('elarae-privacy-choice',maybeShow);maybeShow();
+  'use strict';
+  if (/\/(privacy|cookiebeleid|voorwaarden)\.html$/i.test(location.pathname)) return;
+  const asset = name => new URL(name, document.currentScript?.src || location.href).href;
+  const engineUrl=asset('sofia-guide.js?v=guide-1'), kbUrl=asset('sofia-kennisbank.json?v=guide-1');
+  const style=document.createElement('link');style.rel='stylesheet';style.href=asset('sofia-widget.css?v=guide-1');document.head.append(style);
+  const root=document.createElement('aside');
+  root.className='sofia-widget';root.setAttribute('aria-label','Sofia, digitale gids');root.hidden=true;
+  root.innerHTML=`
+    <button class="sofia-widget-launch" type="button" aria-label="Open Sofia, digitale gids" aria-expanded="false" aria-controls="sofia-widget-panel">
+      <img src="assets/sofia/sofia-portrait-20261123-160.webp" alt=""><span><strong>Sofia</strong><small>Uw digitale gids</small></span>
+    </button>
+    <section class="sofia-widget-panel" id="sofia-widget-panel" aria-label="Gesprek met Sofia" hidden>
+      <header><img src="assets/sofia/sofia-portrait-20261123-160.webp" alt=""><div><strong>Sofia</strong><small>Digitale gids · Elarae Studio</small></div>
+        <button type="button" class="sofia-widget-reset" aria-label="Begin opnieuw" title="Begin opnieuw">↻</button>
+        <button type="button" class="sofia-widget-close" aria-label="Sluit Sofia" title="Sluit Sofia">×</button></header>
+      <div class="sofia-widget-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Gespreksverloop" tabindex="0"></div>
+      <div class="sofia-widget-options" aria-label="Voorgestelde vervolgstappen"></div>
+      <form><label class="sofia-widget-sr" for="sofia-widget-input">Uw vraag aan Sofia</label><input id="sofia-widget-input" maxlength="600" placeholder="Stel uw vraag" autocomplete="off"><button type="submit">Verstuur</button></form>
+      <p class="sofia-widget-note"><span>Sofia helpt u de mogelijkheden van Elarae Studio te ontdekken.</span> <a href="privacy.html#sofia-privacy">Over uw gegevens</a></p>
+    </section>`;
+  document.body.append(root);
+  const launch=root.querySelector('.sofia-widget-launch'),panel=root.querySelector('.sofia-widget-panel'),close=root.querySelector('.sofia-widget-close'),reset=root.querySelector('.sofia-widget-reset'),log=root.querySelector('.sofia-widget-log'),options=root.querySelector('.sofia-widget-options'),input=root.querySelector('input'),send=root.querySelector('form button');
+  let guide=null,loading=null,ready=false,open=false,inDemo=false,timer=null,visibleReady=false;
+  function node(tag,cls,text,parent){const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;if(parent)parent.append(n);return n;}
+  function link(parent,info,cls='sofia-widget-link'){const a=node('a',cls,info.label,parent);a.href=info.href;return a;}
+  function add(text,user=false){const message=node('div','sofia-widget-message'+(user?' is-user':''),null,log);node('span','sofia-widget-sr',user?'U: ':'Sofia: ',message);node('p','',text,message);return message;}
+  function card(parent,c){
+    const article=node('article','sofia-widget-case',null,parent);
+    const image=node('img','',null,article);image.src=c.image;image.alt='Conceptbeeld van '+c.name;image.loading='lazy';image.decoding='async';image.addEventListener('error',()=>image.remove(),{once:true});
+    const content=node('div','sofia-widget-case-content',null,article);
+    node('small','sofia-widget-case-label','PORTFOLIO · ZELFSTANDIG CONCEPT',content);
+    node('strong','',c.name,content);node('p','',c.description,content);
+    link(content,{label:'Bekijk de case ↗',href:c.href});
+  }
+  function render(reply,initial=false){
+    const m=add(reply.text);
+    if(reply.card)card(m,reply.card);
+    for(const l of reply.links||[])link(m,l);
+    options.replaceChildren();
+    if(reply.choices?.length){
+      options.classList.toggle('is-start',initial);
+      for(const choice of reply.choices){
+        const b=node('button','sofia-widget-choice',choice.label,options);b.type='button';
+        b.addEventListener('click',()=>submit(choice.value,true));
+      }
+    }else options.classList.remove('is-start');
+    requestAnimationFrame(()=>{log.scrollTop=log.scrollHeight});
+  }
+  async function load(){
+    if(guide)return guide;
+    if(!loading)loading=Promise.all([
+      new Promise((resolve,reject)=>{if(window.ElaraeSofiaGuide){resolve();return}const s=document.createElement('script');s.src=engineUrl;s.onload=resolve;s.onerror=reject;document.head.append(s)}),
+      fetch(kbUrl,{credentials:'same-origin'}).then(r=>{if(!r.ok)throw new Error('Kennisbank niet beschikbaar');return r.json()})
+    ]).then(([,kb])=>{guide=window.ElaraeSofiaGuide.createGuide(kb);return guide}).catch(error=>{loading=null;throw error});
+    return loading;
+  }
+  async function initialize(){
+    if(ready)return;
+    input.disabled=send.disabled=true;
+    log.replaceChildren();add('Sofia maakt zich klaar om u te helpen.');
+    try {const g=await load();log.replaceChildren();render(g.greeting(),true);input.disabled=send.disabled=false;ready=true;}
+    catch(_){log.replaceChildren();render({text:'Ik kan de informatie momenteel niet laden. U kunt de mogelijkheden rechtstreeks bekijken of uw vraag later opnieuw stellen.',links:[{label:'Bekijk de pakketten',href:'index.html#pakketten'},{label:'Contactformulier',href:'index.html#contact'}]});}
+  }
+  function submit(value,fromChoice=false){
+    const q=String(value||'').trim();if(!q||!guide||!ready)return;
+    options.replaceChildren();const sensitive=/\b(iban|rijksregisternummer|creditcard|wachtwoord|paswoord|password)\b/i.test(q)||/\S+@\S+\.\S+/.test(q);
+    add(sensitive?'[Persoonlijke gegevens niet getoond]':q,true);
+    render(guide.reply(q));input.value='';
+    if(fromChoice&&document.activeElement===document.body)input.focus({preventScroll:true});
+  }
+  function showPanel(){
+    open=true;panel.hidden=false;launch.hidden=true;launch.setAttribute('aria-expanded','true');close.focus({preventScroll:true});initialize();
+  }
+  function hidePanel(){
+    open=false;panel.hidden=true;launch.hidden=false;launch.setAttribute('aria-expanded','false');
+    if(inDemo)root.hidden=true;else launch.focus({preventScroll:true});
+  }
+  launch.addEventListener('click',showPanel);close.addEventListener('click',hidePanel);
+  reset.addEventListener('click',()=>{if(!guide){initialize();return}guide.reset();log.replaceChildren();render(guide.greeting(),true);input.value='';input.focus({preventScroll:true})});
+  root.addEventListener('keydown',e=>{if(e.key==='Escape'&&open){e.preventDefault();hidePanel()}});
+  root.querySelector('form').addEventListener('submit',e=>{e.preventDefault();submit(input.value)});
+  function visibility(){root.hidden=!(visibleReady&&(!inDemo||open))}
+  const demo=document.querySelector('#ervaring[data-sofia], #ervaring .sf-chat, #ervaring');
+  if(demo&&'IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{inDemo=entries.some(e=>e.isIntersecting&&e.intersectionRatio>.12);if(inDemo&&open){open=false;panel.hidden=true;launch.hidden=false;launch.setAttribute('aria-expanded','false')}visibility()},{threshold:[0,.12,.25]});
+    observer.observe(demo);
+  }
+  function maybeShow(){if(timer||!window.ElaraePrivacy?.hasChoice())return;timer=setTimeout(()=>{visibleReady=true;visibility()},6000)}
+  window.addEventListener('elarae-privacy-choice',maybeShow);maybeShow();
 })();

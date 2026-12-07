@@ -1,0 +1,4746 @@
+{
+  "schema_version": "1.0",
+  "language": "nl-BE",
+  "verified_on": "2026-12-07",
+  "status": "conceptkennisbank; menselijke inhoudsvalidatie vóór productie",
+  "source_registry": {
+    "H": {
+      "url": "https://elaraestudio.be/",
+      "verified_on": "2026-12-07",
+      "type": "openbare website"
+    },
+    "S": {
+      "url": "https://elaraestudio.be/sofia.html",
+      "verified_on": "2026-12-07",
+      "type": "openbare website"
+    },
+    "P": {
+      "url": "https://elaraestudio.be/privacy.html",
+      "verified_on": "2026-12-07",
+      "type": "openbare website"
+    },
+    "V": {
+      "url": "https://elaraestudio.be/voorwaarden.html",
+      "verified_on": "2026-12-07",
+      "type": "openbare website"
+    },
+    "C": {
+      "url": "https://elaraestudio.be/cookiebeleid.html",
+      "verified_on": "2026-12-07",
+      "type": "openbare website"
+    },
+    "portfolio": {
+      "url": "https://elaraestudio.be/portfolio.html",
+      "verified_on": "2026-12-07",
+      "type": "openbare website"
+    },
+    "property": {
+      "url": "https://elaraestudio.be/elarae-property.html",
+      "verified_on": "2026-12-07",
+      "type": "openbare website"
+    },
+    "aureon": {
+      "url": "https://elaraestudio.be/aureon-construct.html",
+      "verified_on": "2026-12-07",
+      "type": "openbare website"
+    },
+    "gloss": {
+      "url": "https://elaraestudio.be/elyra-gloss.html",
+      "verified_on": "2026-12-07",
+      "type": "openbare website"
+    },
+    "shop": {
+      "url": "https://elaraestudio.be/elyra-shop.html",
+      "verified_on": "2026-12-07",
+      "type": "openbare website"
+    },
+    "elan": {
+      "url": "https://elaraestudio.be/elan-nail-studio.html",
+      "verified_on": "2026-12-07",
+      "type": "openbare website"
+    },
+    "urban": {
+      "url": "https://elaraestudio.be/urban-bites.html",
+      "verified_on": "2026-12-07",
+      "type": "openbare website"
+    },
+    "lumora": {
+      "url": "https://elaraestudio.be/lumora-coaching.html",
+      "verified_on": "2026-12-07",
+      "type": "openbare website"
+    },
+    "G": {
+      "url": null,
+      "type": "contentgap; niet bevestigd"
+    }
+  },
+  "policy": {
+    "identity": "Digitale gids van Elarae Studio; geen mens, geen echte afspraak of offerte beloven.",
+    "voice": "warm, rustig, helder, je-vorm; maximaal één relevante vervolgvraag",
+    "unknown": "Benoem wat ontbreekt en bied een vrijblijvende route naar het team; nooit invullen of afleiden als feit.",
+    "privacy": "Vraag geen persoonsgegevens in chat. Alleen bezoeker verstuurt het contactformulier.",
+    "case": "Alle zeven portfolio-items zijn zelfstandige concepten, geen gemeten klantresultaten.",
+    "conversion": "Geen druk, garanties, ongeverifieerde prijs of planning; hypotheses meten.",
+    "routing": {
+      "contact": "https://elaraestudio.be/#contact",
+      "verken": "https://elaraestudio.be/#pakketten",
+      "case": "https://elaraestudio.be/portfolio.html",
+      "privacy": "https://elaraestudio.be/privacy.html",
+      "sofia": "https://elaraestudio.be/sofia.html"
+    }
+  },
+  "questions": [
+    {
+      "id": "Q001",
+      "category": "studio",
+      "question": "Wat doet Elarae Studio precies?",
+      "intent": {
+        "label": "oriëntatie",
+        "stage": "ontdekking",
+        "goal": "Wat doet Elarae Studio precies?",
+        "visitor_need": "richting en begrip",
+        "next_action": "verken"
+      },
+      "answer": "Elarae Studio combineert branding, websites, webshops, interactieve platformen en digitale merkambassadeurs. De studio stemt digitale vormgeving af op jouw onderneming.",
+      "source_ids": [
+        "H"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q001-F1",
+          "question": "Welke dienst past bij mijn situatie?",
+          "intent": {
+            "label": "advies",
+            "stage": "ontdekking",
+            "goal": "Welke dienst past bij mijn situatie?",
+            "next_action": "verken"
+          },
+          "answer": "Vertel me vooral wat je wilt bereiken: zichtbaarheid, verkoop, een herkenbaar merk of betere begeleiding. Dan kan ik een richting voorstellen.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q001-F2",
+          "question": "Werken jullie ook voor kleine ondernemers?",
+          "intent": {
+            "label": "doelgroep",
+            "stage": "ontdekking",
+            "goal": "Werken jullie ook voor kleine ondernemers?",
+            "next_action": "verken"
+          },
+          "answer": "Elarae Start is bedoeld als eerste digitale basis voor een onderneming. De specifieke geschiktheid bespreken we samen.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q001-F3",
+          "question": "Kan ik verschillende diensten combineren?",
+          "intent": {
+            "label": "scope",
+            "stage": "ontdekking",
+            "goal": "Kan ik verschillende diensten combineren?",
+            "next_action": "verken"
+          },
+          "answer": "De studio combineert branding en digitale vormgeving. Welke diensten samen in jouw opdracht komen, staat in het voorstel.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q002",
+      "category": "studio",
+      "question": "Waar zijn jullie gevestigd?",
+      "intent": {
+        "label": "locatie",
+        "stage": "ontdekking",
+        "goal": "Waar zijn jullie gevestigd?",
+        "visitor_need": "richting en begrip",
+        "next_action": "verken"
+      },
+      "answer": "De studio werkt vanuit Antwerpen, België. Opdrachten op locatie zijn mogelijk in overleg.",
+      "source_ids": [
+        "H"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q002-F1",
+          "question": "Werken jullie buiten Antwerpen?",
+          "intent": {
+            "label": "regio",
+            "stage": "ontdekking",
+            "goal": "Werken jullie buiten Antwerpen?",
+            "next_action": "verken"
+          },
+          "answer": "De website vermeldt Antwerpen als uitvalsbasis en opdrachten op locatie in overleg.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q002-F2",
+          "question": "Moet ik naar Antwerpen komen?",
+          "intent": {
+            "label": "proces",
+            "stage": "ontdekking",
+            "goal": "Moet ik naar Antwerpen komen?",
+            "next_action": "verken"
+          },
+          "answer": "Een verplicht bezoek aan Antwerpen is niet gepubliceerd. Vraag het team welke kennismakingsvorm mogelijk is.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q002-F3",
+          "question": "Kan een gesprek online plaatsvinden?",
+          "intent": {
+            "label": "proces",
+            "stage": "ontdekking",
+            "goal": "Kan een gesprek online plaatsvinden?",
+            "next_action": "verken"
+          },
+          "answer": "Een online kennismaking is niet als vaste optie bevestigd. Vraag het team hoe je kunt afspreken.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q003",
+      "category": "studio",
+      "question": "Zijn jullie een gevestigde studio?",
+      "intent": {
+        "label": "vertrouwen",
+        "stage": "overweging",
+        "goal": "Zijn jullie een gevestigde studio?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "verken"
+      },
+      "answer": "Elarae Studio presenteert zich als studio in opbouw. Het portfolio bevat zelfstandige concepten die de ontwerpbenadering demonstreren.",
+      "source_ids": [
+        "H"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q003-F1",
+          "question": "Hebben jullie echte klantcases?",
+          "intent": {
+            "label": "bewijs",
+            "stage": "overweging",
+            "goal": "Hebben jullie echte klantcases?",
+            "next_action": "case"
+          },
+          "answer": "De zeven getoonde projecten zijn zelfstandige concepten, niet gerealiseerde klantcases.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q003-F2",
+          "question": "Wie werkt er aan mijn project?",
+          "intent": {
+            "label": "team",
+            "stage": "overweging",
+            "goal": "Wie werkt er aan mijn project?",
+            "next_action": "verken"
+          },
+          "answer": "De publieke site bevestigt geen samenstelling van het team. Vraag wie jouw aanspreekpunt wordt.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q003-F3",
+          "question": "Hebben jullie referenties?",
+          "intent": {
+            "label": "bewijs",
+            "stage": "overweging",
+            "goal": "Hebben jullie referenties?",
+            "next_action": "case"
+          },
+          "answer": "Er zijn geen bevestigde testimonials of concrete klantereferenties aangetroffen. Het portfolio toont concepten.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q004",
+      "category": "studio",
+      "question": "Voor welke sectoren werken jullie?",
+      "intent": {
+        "label": "fit",
+        "stage": "ontdekking",
+        "goal": "Voor welke sectoren werken jullie?",
+        "visitor_need": "richting en begrip",
+        "next_action": "verken"
+      },
+      "answer": "De portfolio- en demo-voorbeelden omvatten vastgoed, renovatie, beauty, fashion, horeca en coaching. Andere toepassingen kunnen worden besproken.",
+      "source_ids": [
+        "H"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q004-F1",
+          "question": "Ik heb een praktijk, kunnen jullie helpen?",
+          "intent": {
+            "label": "fit",
+            "stage": "ontdekking",
+            "goal": "Ik heb een praktijk, kunnen jullie helpen?",
+            "next_action": "verken"
+          },
+          "answer": "Dat is niet als specifieke sector bevestigd; vertel wat je praktijk aanbiedt, zodat we de gewenste ervaring kunnen bespreken.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q004-F2",
+          "question": "Kunnen jullie een restaurantwebsite maken?",
+          "intent": {
+            "label": "fit",
+            "stage": "ontdekking",
+            "goal": "Kunnen jullie een restaurantwebsite maken?",
+            "next_action": "verken"
+          },
+          "answer": "Urban Bites is een horecaconcept met menu en duidelijke categorieën; een eigen restaurantwebsite kan worden besproken.",
+          "source_ids": [
+            "urban"
+          ],
+          "status": "conceptbewijs",
+          "requires_human": false
+        },
+        {
+          "id": "Q004-F3",
+          "question": "Hebben jullie ervaring met vastgoed?",
+          "intent": {
+            "label": "fit",
+            "stage": "ontdekking",
+            "goal": "Hebben jullie ervaring met vastgoed?",
+            "next_action": "verken"
+          },
+          "answer": "Elarae Property toont een vastgoedgericht UX-concept, geen live vastgoedproduct of echte makelaarssite.",
+          "source_ids": [
+            "property"
+          ],
+          "status": "conceptbewijs",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q005",
+      "category": "studio",
+      "question": "Ik weet nog niet wat ik nodig heb. Waar begin ik?",
+      "intent": {
+        "label": "keuzehulp",
+        "stage": "ontdekking",
+        "goal": "Ik weet nog niet wat ik nodig heb. Waar begin ik?",
+        "visitor_need": "richting en begrip",
+        "next_action": "verken"
+      },
+      "answer": "Begin bij het doel: herkenbaar worden, meer aanvragen ontvangen of producten verkopen. Dan kunnen we samen de geschikte richting bespreken.",
+      "source_ids": [
+        "H"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q005-F1",
+          "question": "Ik wil professioneel online komen.",
+          "intent": {
+            "label": "advies",
+            "stage": "ontdekking",
+            "goal": "Ik wil professioneel online komen.",
+            "next_action": "verken"
+          },
+          "answer": "Als vooral een eenvoudige professionele aanwezigheid nodig is, is Start mogelijk passend. Heb je veel inhoud, bekijk Web.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q005-F2",
+          "question": "Ik heb een logo maar geen website.",
+          "intent": {
+            "label": "advies",
+            "stage": "ontdekking",
+            "goal": "Ik heb een logo maar geen website.",
+            "next_action": "verken"
+          },
+          "answer": "Een bestaand logo kan het uitgangspunt zijn voor het gesprek over jouw website. Laat de gewenste vormgeving afstemmen.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q005-F3",
+          "question": "Ik wil eerst mijn doelgroep duidelijk krijgen.",
+          "intent": {
+            "label": "intake",
+            "stage": "ontdekking",
+            "goal": "Ik wil eerst mijn doelgroep duidelijk krijgen.",
+            "next_action": "contact"
+          },
+          "answer": "Begin bij je belangrijkste bezoekers en wat zij moeten begrijpen of doen. Dat helpt de studio het voorstel te richten.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q006",
+      "category": "start",
+      "question": "Wat is Elarae Start?",
+      "intent": {
+        "label": "pakket",
+        "stage": "overweging",
+        "goal": "Wat is Elarae Start?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "verken"
+      },
+      "answer": "Elarae Start is een eerste digitale basis vanaf €99: een onepage-website met basisbranding, contactmogelijkheden, WhatsApp en QR-code.",
+      "source_ids": [
+        "H"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q006-F1",
+          "question": "Wat zit er precies in de startprijs?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Wat zit er precies in de startprijs?",
+            "next_action": "verken"
+          },
+          "answer": "Start vermeldt onepage, WhatsApp, QR-code, basisbranding en contactmogelijkheden vanaf €99. De concrete scope staat in het voorstel.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q006-F2",
+          "question": "Is btw inbegrepen?",
+          "intent": {
+            "label": "prijs",
+            "stage": "overweging",
+            "goal": "Is btw inbegrepen?",
+            "next_action": "contact"
+          },
+          "answer": "De website vermeldt geen btw-behandeling bij de vanafprijs. Die staat in de offerte en factuur.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": true
+        },
+        {
+          "id": "Q006-F3",
+          "question": "Kan ik later uitbreiden?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Kan ik later uitbreiden?",
+            "next_action": "verken"
+          },
+          "answer": "Uitbreidingsmogelijkheden en eventuele kosten zijn niet gepubliceerd; bespreek wat je later zou willen toevoegen.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q007",
+      "category": "start",
+      "question": "Is €99 de totale prijs?",
+      "intent": {
+        "label": "prijs",
+        "stage": "beslissing",
+        "goal": "Is €99 de totale prijs?",
+        "visitor_need": "scope of volgende stap verduidelijken",
+        "next_action": "contact"
+      },
+      "answer": "De website noemt een vanafprijs van €99 voor Elarae Start. De concrete scope, btw en eventuele externe kosten staan in het voorstel.",
+      "source_ids": [
+        "H"
+      ],
+      "status": "websitebron",
+      "requires_human": true,
+      "follow_ups": [
+        {
+          "id": "Q007-F1",
+          "question": "Is hosting inbegrepen?",
+          "intent": {
+            "label": "kosten",
+            "stage": "beslissing",
+            "goal": "Is hosting inbegrepen?",
+            "next_action": "contact"
+          },
+          "answer": "Hosting is alleen inbegrepen als dat expliciet in de offerte staat.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": true
+        },
+        {
+          "id": "Q007-F2",
+          "question": "Zijn extra pagina’s inbegrepen?",
+          "intent": {
+            "label": "scope",
+            "stage": "beslissing",
+            "goal": "Zijn extra pagina’s inbegrepen?",
+            "next_action": "verken"
+          },
+          "answer": "Extra pagina’s worden als uitbreiding van de afgesproken scope afzonderlijk besproken.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q007-F3",
+          "question": "Zijn er maandelijkse kosten?",
+          "intent": {
+            "label": "kosten",
+            "stage": "beslissing",
+            "goal": "Zijn er maandelijkse kosten?",
+            "next_action": "contact"
+          },
+          "answer": "Een vaste maandelijkse prijs is niet gepubliceerd. Vraag naar hosting-, platform- en eventuele onderhoudskosten.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q008",
+      "category": "start",
+      "question": "Wat kan ik met een onepage-website?",
+      "intent": {
+        "label": "advies",
+        "stage": "overweging",
+        "goal": "Wat kan ik met een onepage-website?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "verken"
+      },
+      "answer": "Een onepager kan het aanbod, de merkidentiteit en contactroute beknopt presenteren. Wil je veel diensten of projecten toelichten, dan kan Elarae Web beter passen.",
+      "source_ids": [
+        "H"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q008-F1",
+          "question": "Hoeveel diensten passen op één pagina?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Hoeveel diensten passen op één pagina?",
+            "next_action": "verken"
+          },
+          "answer": "Een vast maximum aantal diensten is niet gepubliceerd. Als je veel uitleg nodig hebt, kan Elarae Web passender zijn.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q008-F2",
+          "question": "Kan er een WhatsApp-knop op?",
+          "intent": {
+            "label": "functionaliteit",
+            "stage": "overweging",
+            "goal": "Kan er een WhatsApp-knop op?",
+            "next_action": "verken"
+          },
+          "answer": "Ja, Start vermeldt WhatsApp-integratie.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q008-F3",
+          "question": "Kan ik een QR-code op mijn drukwerk zetten?",
+          "intent": {
+            "label": "functionaliteit",
+            "stage": "overweging",
+            "goal": "Kan ik een QR-code op mijn drukwerk zetten?",
+            "next_action": "verken"
+          },
+          "answer": "De QR-code uit Start leidt naar website of contactpagina. Het uiteindelijke drukwerk en formaat moeten apart worden afgestemd.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q009",
+      "category": "branding",
+      "question": "Wat omvat Elarae Branding?",
+      "intent": {
+        "label": "pakket",
+        "stage": "overweging",
+        "goal": "Wat omvat Elarae Branding?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "verken"
+      },
+      "answer": "Het pakket noemt logo, kleuren, typografie, huisstijl en ontwerp van visitekaartje, afspraakkaart en cadeaukaart. Prijs op aanvraag.",
+      "source_ids": [
+        "H"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q009-F1",
+          "question": "Krijg ik ook een logo?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Krijg ik ook een logo?",
+            "next_action": "verken"
+          },
+          "answer": "Ja, logo-ontwerp staat in Elarae Branding.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q009-F2",
+          "question": "Ontwerpen jullie een cadeaukaart?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Ontwerpen jullie een cadeaukaart?",
+            "next_action": "verken"
+          },
+          "answer": "Ja, de pakketbeschrijving noemt het ontwerp van cadeaukaarten.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q009-F3",
+          "question": "Worden de kaarten ook gedrukt?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Worden de kaarten ook gedrukt?",
+            "next_action": "verken"
+          },
+          "answer": "Het pakket vermeldt ontwerp van kaarten, geen standaard drukdienst of drukkosten.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q010",
+      "category": "branding",
+      "question": "Kan ik alleen mijn logo laten vernieuwen?",
+      "intent": {
+        "label": "scope",
+        "stage": "overweging",
+        "goal": "Kan ik alleen mijn logo laten vernieuwen?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "verken"
+      },
+      "answer": "Logo-ontwerp behoort tot het brandingaanbod. Bespreek je huidige logo en gewenste verandering; een afzonderlijke opdracht en prijs moeten worden bevestigd.",
+      "source_ids": [
+        "H"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q010-F1",
+          "question": "Kan mijn bestaande kleurpalet blijven?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Kan mijn bestaande kleurpalet blijven?",
+            "next_action": "verken"
+          },
+          "answer": "Of het huidige kleurpalet kan blijven, hangt af van de gewenste identiteit. Bespreek welke delen je wilt behouden.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q010-F2",
+          "question": "Krijg ik verschillende voorstellen?",
+          "intent": {
+            "label": "revisies",
+            "stage": "overweging",
+            "goal": "Krijg ik verschillende voorstellen?",
+            "next_action": "contact"
+          },
+          "answer": "Het aantal voorstellen of revisies is niet als algemene standaard gepubliceerd; de offerte bepaalt inbegrepen revisies.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": true
+        },
+        {
+          "id": "Q010-F3",
+          "question": "Welke logobestanden krijg ik?",
+          "intent": {
+            "label": "bestanden",
+            "stage": "overweging",
+            "goal": "Welke logobestanden krijg ik?",
+            "next_action": "contact"
+          },
+          "answer": "De definitieve formaten staan in de offerte; bewerkbare bronbestanden zijn niet standaard inbegrepen.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q011",
+      "category": "branding",
+      "question": "Wat is het verschil tussen branding en webdesign?",
+      "intent": {
+        "label": "keuzehulp",
+        "stage": "ontdekking",
+        "goal": "Wat is het verschil tussen branding en webdesign?",
+        "visitor_need": "richting en begrip",
+        "next_action": "verken"
+      },
+      "answer": "Branding bepaalt herkenning via identiteit en vormtaal; webdesign vertaalt jouw verhaal en aanbod naar een bruikbare website. Ze kunnen op elkaar aansluiten.",
+      "source_ids": [
+        "H"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q011-F1",
+          "question": "Welke moet ik eerst kiezen?",
+          "intent": {
+            "label": "advies",
+            "stage": "ontdekking",
+            "goal": "Welke moet ik eerst kiezen?",
+            "next_action": "verken"
+          },
+          "answer": "Als je herkenning nog ontbreekt, bespreek eerst de identiteit. Heb je die al, dan kan websiteontwikkeling logisch zijn.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q011-F2",
+          "question": "Kan mijn website aansluiten bij een bestaand merk?",
+          "intent": {
+            "label": "scope",
+            "stage": "ontdekking",
+            "goal": "Kan mijn website aansluiten bij een bestaand merk?",
+            "next_action": "verken"
+          },
+          "answer": "Een bestaande merkidentiteit kan als uitgangspunt dienen; concrete aansluiting en scope moeten worden afgestemd.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q011-F3",
+          "question": "Kan ik beide in één project aanvragen?",
+          "intent": {
+            "label": "scope",
+            "stage": "ontdekking",
+            "goal": "Kan ik beide in één project aanvragen?",
+            "next_action": "verken"
+          },
+          "answer": "De studio verenigt branding en digitaal productdesign. Laat de combinatie expliciet opnemen in het voorstel.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q012",
+      "category": "social",
+      "question": "Wat zit in Elarae Social?",
+      "intent": {
+        "label": "pakket",
+        "stage": "overweging",
+        "goal": "Wat zit in Elarae Social?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "verken"
+      },
+      "answer": "Instagram-feedontwerp, storytemplates, highlightcovers en socialmediavisuals zijn onderdeel van het aanbod. Prijs op aanvraag.",
+      "source_ids": [
+        "H"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q012-F1",
+          "question": "Krijg ik templates die ik zelf kan gebruiken?",
+          "intent": {
+            "label": "bestanden",
+            "stage": "overweging",
+            "goal": "Krijg ik templates die ik zelf kan gebruiken?",
+            "next_action": "contact"
+          },
+          "answer": "Storytemplates worden genoemd, maar bewerkbaarheid en bestandsformaten zijn niet bevestigd.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q012-F2",
+          "question": "Beheren jullie mijn Instagram?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Beheren jullie mijn Instagram?",
+            "next_action": "verken"
+          },
+          "answer": "Doorlopend accountbeheer is niet bevestigd in het Social-pakket.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q012-F3",
+          "question": "Maken jullie ook reels?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Maken jullie ook reels?",
+            "next_action": "verken"
+          },
+          "answer": "Ja, socialmediareels staan bij Elarae Content. De prijs is op aanvraag.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q013",
+      "category": "social",
+      "question": "Plaatsen jullie ook berichten voor mij?",
+      "intent": {
+        "label": "scope",
+        "stage": "overweging",
+        "goal": "Plaatsen jullie ook berichten voor mij?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "verken"
+      },
+      "answer": "Socialmediadesign is vermeld, maar doorlopend publiceren of accountbeheer is niet bevestigd. Bespreek wat je aan beheer nodig hebt.",
+      "source_ids": [
+        "G"
+      ],
+      "status": "onbevestigd",
+      "requires_human": true,
+      "follow_ups": [
+        {
+          "id": "Q013-F1",
+          "question": "Schrijven jullie captions?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Schrijven jullie captions?",
+            "next_action": "verken"
+          },
+          "answer": "Het schrijven van captions wordt niet als standaarddienst vermeld. Vraag het team of dit als extra opdracht kan worden opgenomen.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q013-F2",
+          "question": "Kan ik een contentkalender krijgen?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Kan ik een contentkalender krijgen?",
+            "next_action": "verken"
+          },
+          "answer": "Een contentkalender is niet bevestigd als pakketonderdeel.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q013-F3",
+          "question": "Is maandelijks beheer mogelijk?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Is maandelijks beheer mogelijk?",
+            "next_action": "verken"
+          },
+          "answer": "Maandelijks beheer en tarieven zijn niet gepubliceerd.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q014",
+      "category": "web",
+      "question": "Wat omvat Elarae Web?",
+      "intent": {
+        "label": "pakket",
+        "stage": "overweging",
+        "goal": "Wat omvat Elarae Web?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "verken"
+      },
+      "answer": "Elarae Web noemt een professionele website met home, diensten, over-ons, portfolio, contactformulier en WhatsApp-integratie. Prijs op aanvraag.",
+      "source_ids": [
+        "H"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q014-F1",
+          "question": "Hoeveel pagina’s krijg ik?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Hoeveel pagina’s krijg ik?",
+            "next_action": "verken"
+          },
+          "answer": "Het pakket noemt home, diensten, over-ons, portfolio en contact. Het exacte aantal en de inhoud worden afgesproken.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q014-F2",
+          "question": "Kan ik een extra dienstpagina aanvragen?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Kan ik een extra dienstpagina aanvragen?",
+            "next_action": "verken"
+          },
+          "answer": "Extra pagina’s buiten de overeengekomen scope worden afzonderlijk besproken en geprijsd.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q014-F3",
+          "question": "Is een contactformulier inbegrepen?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Is een contactformulier inbegrepen?",
+            "next_action": "verken"
+          },
+          "answer": "Ja, Elarae Web vermeldt een contactpagina met formulier.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q015",
+      "category": "web",
+      "question": "Maken jullie ook een redesign van mijn bestaande website?",
+      "intent": {
+        "label": "scope",
+        "stage": "overweging",
+        "goal": "Maken jullie ook een redesign van mijn bestaande website?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "verken"
+      },
+      "answer": "Webdesign en websiteontwikkeling behoren tot het aanbod. Of de bestaande website en inhoud kunnen worden behouden, moet per project worden besproken.",
+      "source_ids": [
+        "H"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q015-F1",
+          "question": "Kan mijn domeinnaam blijven?",
+          "intent": {
+            "label": "hosting",
+            "stage": "overweging",
+            "goal": "Kan mijn domeinnaam blijven?",
+            "next_action": "contact"
+          },
+          "answer": "Domeinnamen zijn diensten van derden. Bespreek behoud, toegang en beheer vooraf.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q015-F2",
+          "question": "Kunnen oude teksten blijven?",
+          "intent": {
+            "label": "inhoud",
+            "stage": "overweging",
+            "goal": "Kunnen oude teksten blijven?",
+            "next_action": "verken"
+          },
+          "answer": "Je kunt bestaand materiaal als uitgangspunt meenemen als je de nodige rechten hebt; de klant blijft verantwoordelijk voor juistheid.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q015-F3",
+          "question": "Kan ik een bestaand platform behouden?",
+          "intent": {
+            "label": "platform",
+            "stage": "overweging",
+            "goal": "Kan ik een bestaand platform behouden?",
+            "next_action": "verken"
+          },
+          "answer": "Dat hangt af van het platform en de bestaande inrichting. Geef het team aan welk platform je gebruikt.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q016",
+      "category": "web",
+      "question": "Werkt mijn website ook mobiel?",
+      "intent": {
+        "label": "kwaliteit",
+        "stage": "overweging",
+        "goal": "Werkt mijn website ook mobiel?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "verken"
+      },
+      "answer": "De cases tonen responsive ontwerp en afzonderlijke mobiele uitwerkingen. Leg voor jouw website de gewenste schermformaten en tests vast in de opdracht.",
+      "source_ids": [
+        "portfolio"
+      ],
+      "status": "conceptbewijs",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q016-F1",
+          "question": "Kan ik voorbeelden op mobiel zien?",
+          "intent": {
+            "label": "bewijs",
+            "stage": "overweging",
+            "goal": "Kan ik voorbeelden op mobiel zien?",
+            "next_action": "case"
+          },
+          "answer": "Ja, het portfolio bevat mobiele schermvoorbeelden voor meerdere concepten.",
+          "source_ids": [
+            "portfolio"
+          ],
+          "status": "conceptbewijs",
+          "requires_human": false
+        },
+        {
+          "id": "Q016-F2",
+          "question": "Testen jullie op verschillende toestellen?",
+          "intent": {
+            "label": "kwaliteit",
+            "stage": "overweging",
+            "goal": "Testen jullie op verschillende toestellen?",
+            "next_action": "verken"
+          },
+          "answer": "Een vaste testlijst is niet gepubliceerd; laat gewenste browsers en toestellen opnemen in de oplevercriteria.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q016-F3",
+          "question": "Is toegankelijkheid inbegrepen?",
+          "intent": {
+            "label": "kwaliteit",
+            "stage": "overweging",
+            "goal": "Is toegankelijkheid inbegrepen?",
+            "next_action": "verken"
+          },
+          "answer": "Toegankelijkheidswerkzaamheden en normen zijn niet als standaardonderdeel gepubliceerd. Bespreek de eisen.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q017",
+      "category": "web",
+      "question": "Doen jullie ook SEO?",
+      "intent": {
+        "label": "scope",
+        "stage": "overweging",
+        "goal": "Doen jullie ook SEO?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "verken"
+      },
+      "answer": "Een bepaalde zoekmachineranking wordt niet gegarandeerd. Concrete SEO-werkzaamheden zijn niet als standaardpakket bevestigd en moeten in de offerte worden vastgelegd.",
+      "source_ids": [
+        "V"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q017-F1",
+          "question": "Schrijven jullie metatags?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Schrijven jullie metatags?",
+            "next_action": "verken"
+          },
+          "answer": "Het schrijven van specifieke metatags is niet als standaarddienst bevestigd.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q017-F2",
+          "question": "Kunnen jullie mijn Google-ranking garanderen?",
+          "intent": {
+            "label": "resultaat",
+            "stage": "overweging",
+            "goal": "Kunnen jullie mijn Google-ranking garanderen?",
+            "next_action": "contact"
+          },
+          "answer": "Nee, de voorwaarden sluiten garantie op zoekmachineranking uit.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q017-F3",
+          "question": "Doen jullie lokaal SEO?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Doen jullie lokaal SEO?",
+            "next_action": "verken"
+          },
+          "answer": "Lokale SEO is niet als apart pakket bevestigd. Bespreek je doelen en gewenste werkzaamheden.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q018",
+      "category": "web",
+      "question": "Kan ik mijn website zelf aanpassen?",
+      "intent": {
+        "label": "beheer",
+        "stage": "overweging",
+        "goal": "Kan ik mijn website zelf aanpassen?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "contact"
+      },
+      "answer": "Dat hangt af van het gekozen platform, toegangsrechten en opleverafspraken. Bespreek welke onderdelen je zelfstandig wilt beheren.",
+      "source_ids": [
+        "G"
+      ],
+      "status": "onbevestigd",
+      "requires_human": true,
+      "follow_ups": [
+        {
+          "id": "Q018-F1",
+          "question": "Krijg ik uitleg na oplevering?",
+          "intent": {
+            "label": "support",
+            "stage": "overweging",
+            "goal": "Krijg ik uitleg na oplevering?",
+            "next_action": "verken"
+          },
+          "answer": "Opleidings- of instructiesessies zijn niet als standaardonderdeel bevestigd.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q018-F2",
+          "question": "Kan ik zelf afbeeldingen vervangen?",
+          "intent": {
+            "label": "beheer",
+            "stage": "overweging",
+            "goal": "Kan ik zelf afbeeldingen vervangen?",
+            "next_action": "contact"
+          },
+          "answer": "Dat hangt af van het gekozen platform en de toegangsrechten; vermeld welke beelden je zelf wilt kunnen wijzigen.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q018-F3",
+          "question": "Wie beheert de accounts?",
+          "intent": {
+            "label": "hosting",
+            "stage": "overweging",
+            "goal": "Wie beheert de accounts?",
+            "next_action": "contact"
+          },
+          "answer": "Volgens de voorwaarden blijven eigen accounts doorgaans verantwoordelijkheid van de klant, tenzij anders afgesproken.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q019",
+      "category": "shop",
+      "question": "Maken jullie webshops?",
+      "intent": {
+        "label": "pakket",
+        "stage": "overweging",
+        "goal": "Maken jullie webshops?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "verken"
+      },
+      "answer": "Elarae Shop omvat een Shopify- of Wix-webshop met categorieën, productpagina’s, ontwerp en basisconfiguratie. Prijs op aanvraag.",
+      "source_ids": [
+        "H"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q019-F1",
+          "question": "Werken jullie met Shopify?",
+          "intent": {
+            "label": "platform",
+            "stage": "overweging",
+            "goal": "Werken jullie met Shopify?",
+            "next_action": "verken"
+          },
+          "answer": "Ja, Shopify wordt bij Elarae Shop genoemd.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q019-F2",
+          "question": "Is Wix ook mogelijk?",
+          "intent": {
+            "label": "platform",
+            "stage": "overweging",
+            "goal": "Is Wix ook mogelijk?",
+            "next_action": "verken"
+          },
+          "answer": "Ja, Wix is het andere genoemde platform.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q019-F3",
+          "question": "Kunnen jullie WooCommerce gebruiken?",
+          "intent": {
+            "label": "platform",
+            "stage": "overweging",
+            "goal": "Kunnen jullie WooCommerce gebruiken?",
+            "next_action": "verken"
+          },
+          "answer": "WooCommerce is niet als standaardplatform bevestigd; vraag het team of het bij jouw opdracht past.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q020",
+      "category": "shop",
+      "question": "Zijn betalingen en verzending inbegrepen?",
+      "intent": {
+        "label": "scope",
+        "stage": "beslissing",
+        "goal": "Zijn betalingen en verzending inbegrepen?",
+        "visitor_need": "scope of volgende stap verduidelijken",
+        "next_action": "verken"
+      },
+      "answer": "Basisconfiguratie staat op de site; betalings-, verzend- en platformkosten en koppelingen moeten concreet worden afgesproken. Ze zijn niet automatisch inbegrepen.",
+      "source_ids": [
+        "V"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q020-F1",
+          "question": "Welke betaalmethoden kan ik gebruiken?",
+          "intent": {
+            "label": "platform",
+            "stage": "beslissing",
+            "goal": "Welke betaalmethoden kan ik gebruiken?",
+            "next_action": "verken"
+          },
+          "answer": "Betaalmethoden hangen af van platform, aanbieder en afspraken. Er is geen vaste lijst gepubliceerd.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q020-F2",
+          "question": "Stellen jullie verzendzones in?",
+          "intent": {
+            "label": "scope",
+            "stage": "beslissing",
+            "goal": "Stellen jullie verzendzones in?",
+            "next_action": "verken"
+          },
+          "answer": "Configuratie van verzendzones is niet als standaardonderdeel bevestigd; laat dit expliciet vastleggen.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q020-F3",
+          "question": "Wordt de betaalprovider voor mij beheerd?",
+          "intent": {
+            "label": "beheer",
+            "stage": "beslissing",
+            "goal": "Wordt de betaalprovider voor mij beheerd?",
+            "next_action": "contact"
+          },
+          "answer": "Beheer van betaalproviders is alleen inbegrepen wanneer overeengekomen; externe kosten kunnen apart zijn.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q021",
+      "category": "shop",
+      "question": "Hoeveel producten kunnen jullie toevoegen?",
+      "intent": {
+        "label": "scope",
+        "stage": "overweging",
+        "goal": "Hoeveel producten kunnen jullie toevoegen?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "verken"
+      },
+      "answer": "Een productlimiet of invoeraantal is niet gepubliceerd. Vertel hoeveel producten en varianten je wilt presenteren; laat de invoer in de offerte opnemen.",
+      "source_ids": [
+        "G"
+      ],
+      "status": "onbevestigd",
+      "requires_human": true,
+      "follow_ups": [
+        {
+          "id": "Q021-F1",
+          "question": "Moet ik productgegevens zelf aanleveren?",
+          "intent": {
+            "label": "inhoud",
+            "stage": "overweging",
+            "goal": "Moet ik productgegevens zelf aanleveren?",
+            "next_action": "verken"
+          },
+          "answer": "De klant levert correcte productinformatie en beschikt over rechten op materiaal, tenzij de opdracht anders is afgesproken.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q021-F2",
+          "question": "Kunnen jullie varianten tonen?",
+          "intent": {
+            "label": "bewijs",
+            "stage": "overweging",
+            "goal": "Kunnen jullie varianten tonen?",
+            "next_action": "case"
+          },
+          "answer": "Elyra Shop demonstreert gesynchroniseerde keuzes voor modellen en kleuren in een zelfstandig concept.",
+          "source_ids": [
+            "shop"
+          ],
+          "status": "conceptbewijs",
+          "requires_human": false
+        },
+        {
+          "id": "Q021-F3",
+          "question": "Kan ik later zelf producten toevoegen?",
+          "intent": {
+            "label": "beheer",
+            "stage": "overweging",
+            "goal": "Kan ik later zelf producten toevoegen?",
+            "next_action": "contact"
+          },
+          "answer": "Zelfstandig productbeheer hangt af van platform, inrichting en toegang; bespreek hoe je je catalogus wilt beheren.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q022",
+      "category": "shop",
+      "question": "Kan ik een voorbeeldwebshop zien?",
+      "intent": {
+        "label": "bewijs",
+        "stage": "overweging",
+        "goal": "Kan ik een voorbeeldwebshop zien?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "case"
+      },
+      "answer": "Elyra Shop demonstreert model- en kleurkeuze, productinformatie en lokale winkelwagen. Het is een zelfstandig concept, geen live verkoopomgeving.",
+      "source_ids": [
+        "shop"
+      ],
+      "status": "conceptbewijs",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q022-F1",
+          "question": "Kan ik echt afrekenen in de demo?",
+          "intent": {
+            "label": "bewijs",
+            "stage": "overweging",
+            "goal": "Kan ik echt afrekenen in de demo?",
+            "next_action": "case"
+          },
+          "answer": "Nee, de conceptcase vermeldt dat betalingen, accounts en orderverwerking niet gekoppeld zijn.",
+          "source_ids": [
+            "shop"
+          ],
+          "status": "conceptbewijs",
+          "requires_human": false
+        },
+        {
+          "id": "Q022-F2",
+          "question": "Werkt de winkelwagen lokaal?",
+          "intent": {
+            "label": "bewijs",
+            "stage": "overweging",
+            "goal": "Werkt de winkelwagen lokaal?",
+            "next_action": "case"
+          },
+          "answer": "Ja, de winkelwagen en variantselectie werken lokaal in het concept.",
+          "source_ids": [
+            "shop"
+          ],
+          "status": "conceptbewijs",
+          "requires_human": false
+        },
+        {
+          "id": "Q022-F3",
+          "question": "Zijn er verkoopcijfers?",
+          "intent": {
+            "label": "bewijs",
+            "stage": "overweging",
+            "goal": "Zijn er verkoopcijfers?",
+            "next_action": "case"
+          },
+          "answer": "Nee, de case vermeldt dat geen verkoopresultaten zijn gemeten.",
+          "source_ids": [
+            "shop"
+          ],
+          "status": "conceptbewijs",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q023",
+      "category": "visuals",
+      "question": "Wat biedt Elarae Visuals?",
+      "intent": {
+        "label": "pakket",
+        "stage": "overweging",
+        "goal": "Wat biedt Elarae Visuals?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "verken"
+      },
+      "answer": "Productfotografie, nabewerking, achtergrondverwijdering, AI-visuals, websitebeelden en socialmediabeelden worden genoemd. Prijs op aanvraag.",
+      "source_ids": [
+        "H"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q023-F1",
+          "question": "Doen jullie productfotografie?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Doen jullie productfotografie?",
+            "next_action": "verken"
+          },
+          "answer": "Ja, productfotografie staat bij Elarae Visuals.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q023-F2",
+          "question": "Kunnen jullie een achtergrond verwijderen?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Kunnen jullie een achtergrond verwijderen?",
+            "next_action": "verken"
+          },
+          "answer": "Ja, achtergrondverwijdering wordt vermeld.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q023-F3",
+          "question": "Maken jullie AI-beelden?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Maken jullie AI-beelden?",
+            "next_action": "verken"
+          },
+          "answer": "Ja, AI-visuals worden vermeld; de opdracht en het gebruik van resultaten moeten worden afgesproken.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q024",
+      "category": "visuals",
+      "question": "Komen jullie bij mij fotograferen?",
+      "intent": {
+        "label": "locatie",
+        "stage": "overweging",
+        "goal": "Komen jullie bij mij fotograferen?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "verken"
+      },
+      "answer": "Fotografie is beschikbaar binnen beperkte afstand; grotere afstanden kunnen in overleg. De exacte regio en eventuele verplaatsingskosten zijn niet gepubliceerd.",
+      "source_ids": [
+        "H"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q024-F1",
+          "question": "Wat is jullie maximale afstand?",
+          "intent": {
+            "label": "locatie",
+            "stage": "overweging",
+            "goal": "Wat is jullie maximale afstand?",
+            "next_action": "verken"
+          },
+          "answer": "De website noemt alleen beperkte afstand en grotere afstanden in overleg, geen kilometergrens.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q024-F2",
+          "question": "Zijn reiskosten inbegrepen?",
+          "intent": {
+            "label": "kosten",
+            "stage": "overweging",
+            "goal": "Zijn reiskosten inbegrepen?",
+            "next_action": "contact"
+          },
+          "answer": "Reiskosten zijn enkel inbegrepen als dit expliciet in de offerte staat.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": true
+        },
+        {
+          "id": "Q024-F3",
+          "question": "Kan ik producten opsturen?",
+          "intent": {
+            "label": "proces",
+            "stage": "overweging",
+            "goal": "Kan ik producten opsturen?",
+            "next_action": "verken"
+          },
+          "answer": "Verzenden van producten is niet als vaste werkwijze bevestigd; vraag het team naar opties.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q025",
+      "category": "visuals",
+      "question": "Krijg ik de originele fotobestanden?",
+      "intent": {
+        "label": "bestanden",
+        "stage": "beslissing",
+        "goal": "Krijg ik de originele fotobestanden?",
+        "visitor_need": "scope of volgende stap verduidelijken",
+        "next_action": "contact"
+      },
+      "answer": "Ruwe foto’s en bewerkbare bestanden zijn alleen inbegrepen als dat uitdrukkelijk is afgesproken; de offerte bepaalt de leveringsformaten.",
+      "source_ids": [
+        "V"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q025-F1",
+          "question": "Krijg ik beelden voor web en social?",
+          "intent": {
+            "label": "scope",
+            "stage": "beslissing",
+            "goal": "Krijg ik beelden voor web en social?",
+            "next_action": "verken"
+          },
+          "answer": "Ja, website- en socialmediabeelden staan bij Elarae Visuals.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q025-F2",
+          "question": "Mag ik de foto’s commercieel gebruiken?",
+          "intent": {
+            "label": "rechten",
+            "stage": "beslissing",
+            "goal": "Mag ik de foto’s commercieel gebruiken?",
+            "next_action": "contact"
+          },
+          "answer": "De offerte bepaalt welke gebruiksrechten voor betaalde definitieve beelden gelden.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": true
+        },
+        {
+          "id": "Q025-F3",
+          "question": "Kan ik later ruwe beelden aanvragen?",
+          "intent": {
+            "label": "scope",
+            "stage": "beslissing",
+            "goal": "Kan ik later ruwe beelden aanvragen?",
+            "next_action": "verken"
+          },
+          "answer": "Ruwe beelden zijn niet inbegrepen tenzij expliciet afgesproken. Bespreek levering en eventuele kosten met het team.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q026",
+      "category": "content",
+      "question": "Wat omvat Elarae Content?",
+      "intent": {
+        "label": "pakket",
+        "stage": "overweging",
+        "goal": "Wat omvat Elarae Content?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "verken"
+      },
+      "answer": "Het pakket noemt welkomstvideo’s, uitlegvideo’s, FAQ-video’s, reels, digitale merkambassadeurs en AI-presentatievideo’s. Prijs op aanvraag.",
+      "source_ids": [
+        "H"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q026-F1",
+          "question": "Kan Sofia mijn aanbod uitleggen?",
+          "intent": {
+            "label": "functionaliteit",
+            "stage": "overweging",
+            "goal": "Kan Sofia mijn aanbod uitleggen?",
+            "next_action": "verken"
+          },
+          "answer": "Een eigen ambassadeur kan kennis over jouw aanbod krijgen en bezoekers informeren; Sofia toont de mogelijke ervaring.",
+          "source_ids": [
+            "S"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q026-F2",
+          "question": "Maken jullie FAQ-video's?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Maken jullie FAQ-video's?",
+            "next_action": "verken"
+          },
+          "answer": "Ja, FAQ-video’s staan onder Elarae Content.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q026-F3",
+          "question": "Kunnen video's bij mijn website passen?",
+          "intent": {
+            "label": "advies",
+            "stage": "overweging",
+            "goal": "Kunnen video's bij mijn website passen?",
+            "next_action": "verken"
+          },
+          "answer": "Video's kunnen worden afgestemd op jouw merk. Laat de exacte toepassingen en oplevering vastleggen.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q027",
+      "category": "sofia",
+      "question": "Wat is Sofia?",
+      "intent": {
+        "label": "identiteit",
+        "stage": "ontdekking",
+        "goal": "Wat is Sofia?",
+        "visitor_need": "richting en begrip",
+        "next_action": "verken"
+      },
+      "answer": "Sofia is de digitale demo-ambassadeur van Elarae Studio. Zij laat zien hoe een merkgericht aanspreekpunt bezoekers kan verwelkomen, informeren en begeleiden.",
+      "source_ids": [
+        "S"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q027-F1",
+          "question": "Is Sofia een echt persoon?",
+          "intent": {
+            "label": "identiteit",
+            "stage": "ontdekking",
+            "goal": "Is Sofia een echt persoon?",
+            "next_action": "verken"
+          },
+          "answer": "Sofia is een virtueel demo-personage van Elarae Studio, geen menselijke medewerker.",
+          "source_ids": [
+            "S"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q027-F2",
+          "question": "Is mijn gesprek live AI?",
+          "intent": {
+            "label": "privacy",
+            "stage": "ontdekking",
+            "goal": "Is mijn gesprek live AI?",
+            "next_action": "privacy"
+          },
+          "answer": "Nee, volgens de privacyverklaring werkt de huidige demo lokaal met vooraf geschreven antwoorden.",
+          "source_ids": [
+            "P"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q027-F3",
+          "question": "Krijg ik dezelfde Sofia voor mijn bedrijf?",
+          "intent": {
+            "label": "white-label",
+            "stage": "ontdekking",
+            "goal": "Krijg ik dezelfde Sofia voor mijn bedrijf?",
+            "next_action": "verken"
+          },
+          "answer": "Nee, jouw bedrijf krijgt een eigen merkambassadeur; Sofia is het Elarae-demopersonage.",
+          "source_ids": [
+            "S"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q028",
+      "category": "sofia",
+      "question": "Krijgt mijn onderneming een eigen digitale ambassadeur?",
+      "intent": {
+        "label": "white-label",
+        "stage": "overweging",
+        "goal": "Krijgt mijn onderneming een eigen digitale ambassadeur?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "verken"
+      },
+      "answer": "Ja, de studio ontwikkelt een eigen identiteit, naam, uitstraling, persoonlijkheid en kennis rond jouw merk. Sofia blijft het merkpersonage van Elarae Studio.",
+      "source_ids": [
+        "S"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q028-F1",
+          "question": "Kan ik zelf de naam kiezen?",
+          "intent": {
+            "label": "identiteit",
+            "stage": "overweging",
+            "goal": "Kan ik zelf de naam kiezen?",
+            "next_action": "verken"
+          },
+          "answer": "De naam wordt afgestemd op jouw merk; stem jouw voorkeur af tijdens de ontwikkeling.",
+          "source_ids": [
+            "S"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q028-F2",
+          "question": "Kan ik mijn eigen logo gebruiken?",
+          "intent": {
+            "label": "identiteit",
+            "stage": "overweging",
+            "goal": "Kan ik mijn eigen logo gebruiken?",
+            "next_action": "verken"
+          },
+          "answer": "White-label betekent dat jouw naam en uitstraling centraal staan. Bespreek de concrete toepassing van je logo.",
+          "source_ids": [
+            "S"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q028-F3",
+          "question": "Mag ik Sofia kopiëren?",
+          "intent": {
+            "label": "rechten",
+            "stage": "overweging",
+            "goal": "Mag ik Sofia kopiëren?",
+            "next_action": "contact"
+          },
+          "answer": "Nee, de voorwaarden verbieden gebruik, kopiëren of verspreiden van Sofia zonder voorafgaande schriftelijke toestemming.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q029",
+      "category": "sofia",
+      "question": "Kan mijn merkambassadeur praten?",
+      "intent": {
+        "label": "stem",
+        "stage": "overweging",
+        "goal": "Kan mijn merkambassadeur praten?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "verken"
+      },
+      "answer": "Een passende stem is mogelijk als die onderdeel is van het voorstel. Op de Sofia-pagina lees je antwoorden; de homepage toont ook videomogelijkheden.",
+      "source_ids": [
+        "S"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q029-F1",
+          "question": "Kan ik zelf een stem kiezen?",
+          "intent": {
+            "label": "stem",
+            "stage": "overweging",
+            "goal": "Kan ik zelf een stem kiezen?",
+            "next_action": "verken"
+          },
+          "answer": "De studio kiest een stem die past bij merk en communicatiestijl; bespreek jouw voorkeur.",
+          "source_ids": [
+            "S"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q029-F2",
+          "question": "Is stem standaard inbegrepen?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Is stem standaard inbegrepen?",
+            "next_action": "verken"
+          },
+          "answer": "Stem wordt afzonderlijk opgenomen als die deel van de opdracht uitmaakt.",
+          "source_ids": [
+            "S"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q029-F3",
+          "question": "Kan ik meerdere talen toevoegen?",
+          "intent": {
+            "label": "talen",
+            "stage": "overweging",
+            "goal": "Kan ik meerdere talen toevoegen?",
+            "next_action": "verken"
+          },
+          "answer": "Ja, aanvullende talen kunnen worden besproken en afzonderlijk in het voorstel worden opgenomen.",
+          "source_ids": [
+            "S"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q030",
+      "category": "sofia",
+      "question": "Kan Sofia afspraken inboeken?",
+      "intent": {
+        "label": "integratie",
+        "stage": "beslissing",
+        "goal": "Kan Sofia afspraken inboeken?",
+        "visitor_need": "scope of volgende stap verduidelijken",
+        "next_action": "contact"
+      },
+      "answer": "De demo maakt geen afspraken of reserveringen. Mogelijke koppelingen met afsprakenbeheer en klantenservice worden vooraf onderzocht en in het voorstel opgenomen.",
+      "source_ids": [
+        "S"
+      ],
+      "status": "websitebron",
+      "requires_human": true,
+      "follow_ups": [
+        {
+          "id": "Q030-F1",
+          "question": "Kan ik koppelen aan mijn agenda?",
+          "intent": {
+            "label": "integratie",
+            "stage": "beslissing",
+            "goal": "Kan ik koppelen aan mijn agenda?",
+            "next_action": "contact"
+          },
+          "answer": "Koppelingen met afsprakenbeheer worden vooraf onderzocht. De demo reserveert niets.",
+          "source_ids": [
+            "S"
+          ],
+          "status": "websitebron",
+          "requires_human": true
+        },
+        {
+          "id": "Q030-F2",
+          "question": "Kan een bezoeker een aanvraag voorbereiden?",
+          "intent": {
+            "label": "intake",
+            "stage": "beslissing",
+            "goal": "Kan een bezoeker een aanvraag voorbereiden?",
+            "next_action": "contact"
+          },
+          "answer": "Ja, de projectintake helpt wensen voorbereiden; de gebruiker verstuurt het contactformulier zelf.",
+          "source_ids": [
+            "S"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q030-F3",
+          "question": "Wordt een afspraak automatisch bevestigd?",
+          "intent": {
+            "label": "integratie",
+            "stage": "beslissing",
+            "goal": "Wordt een afspraak automatisch bevestigd?",
+            "next_action": "contact"
+          },
+          "answer": "Een automatische afspraakbevestiging is niet als productfunctie vastgesteld. De demo bevestigt geen afspraken.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q031",
+      "category": "sofia",
+      "question": "Kan mijn digitale ambassadeur op een bestaande website?",
+      "intent": {
+        "label": "integratie",
+        "stage": "overweging",
+        "goal": "Kan mijn digitale ambassadeur op een bestaande website?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "contact"
+      },
+      "answer": "De ambassadeur is bedoeld als aanspreekpunt op jouw website. Hoe en waar de implementatie past, wordt per project onderzocht.",
+      "source_ids": [
+        "S"
+      ],
+      "status": "websitebron",
+      "requires_human": true,
+      "follow_ups": [
+        {
+          "id": "Q031-F1",
+          "question": "Kan dit in Shopify?",
+          "intent": {
+            "label": "integratie",
+            "stage": "overweging",
+            "goal": "Kan dit in Shopify?",
+            "next_action": "contact"
+          },
+          "answer": "Een integratie specifiek met Shopify is niet bevestigd. Bespreek platform en gewenste werking.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q031-F2",
+          "question": "Kan dit in Wix?",
+          "intent": {
+            "label": "integratie",
+            "stage": "overweging",
+            "goal": "Kan dit in Wix?",
+            "next_action": "contact"
+          },
+          "answer": "Een integratie specifiek met Wix is niet bevestigd. Bespreek platform en gewenste werking.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q031-F3",
+          "question": "Werkt dit met mijn CRM?",
+          "intent": {
+            "label": "integratie",
+            "stage": "overweging",
+            "goal": "Werkt dit met mijn CRM?",
+            "next_action": "contact"
+          },
+          "answer": "Aansluiting op bestaande systemen kan worden onderzocht; specifieke CRM-koppelingen en kosten zijn niet gegarandeerd.",
+          "source_ids": [
+            "S"
+          ],
+          "status": "websitebron",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q032",
+      "category": "sofia",
+      "question": "Wat kost een digitale merkambassadeur?",
+      "intent": {
+        "label": "prijs",
+        "stage": "beslissing",
+        "goal": "Wat kost een digitale merkambassadeur?",
+        "visitor_need": "scope of volgende stap verduidelijken",
+        "next_action": "contact"
+      },
+      "answer": "De prijs is op aanvraag. Identiteit, kennis, functies, stem, talen, koppelingen en eventueel beheer bepalen de afgesproken scope.",
+      "source_ids": [
+        "S"
+      ],
+      "status": "websitebron",
+      "requires_human": true,
+      "follow_ups": [
+        {
+          "id": "Q032-F1",
+          "question": "Zijn er abonnementskosten?",
+          "intent": {
+            "label": "kosten",
+            "stage": "beslissing",
+            "goal": "Zijn er abonnementskosten?",
+            "next_action": "contact"
+          },
+          "answer": "Er zijn geen abonnementstarieven gepubliceerd. Vraag welke eenmalige en eventuele terugkerende kosten in het voorstel staan.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q032-F2",
+          "question": "Is onderhoud inbegrepen?",
+          "intent": {
+            "label": "beheer",
+            "stage": "beslissing",
+            "goal": "Is onderhoud inbegrepen?",
+            "next_action": "contact"
+          },
+          "answer": "Doorlopend beheer wordt afzonderlijk in het voorstel opgenomen wanneer het deel uitmaakt van de opdracht.",
+          "source_ids": [
+            "S"
+          ],
+          "status": "websitebron",
+          "requires_human": true
+        },
+        {
+          "id": "Q032-F3",
+          "question": "Kan ik eerst alleen tekst laten maken?",
+          "intent": {
+            "label": "scope",
+            "stage": "beslissing",
+            "goal": "Kan ik eerst alleen tekst laten maken?",
+            "next_action": "verken"
+          },
+          "answer": "Een losse tekst-only opdracht is niet als pakket bevestigd; bespreek de gewenste toepassing.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q033",
+      "category": "sofia",
+      "question": "Wat doet de projectintake?",
+      "intent": {
+        "label": "intake",
+        "stage": "beslissing",
+        "goal": "Wat doet de projectintake?",
+        "visitor_need": "scope of volgende stap verduidelijken",
+        "next_action": "contact"
+      },
+      "answer": "De interactieve demo stelt vijf korte vragen. Je kunt zelf kiezen om het overzicht naar het contactformulier mee te nemen, controleren en vervolgens versturen.",
+      "source_ids": [
+        "S"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q033-F1",
+          "question": "Wordt het automatisch verzonden?",
+          "intent": {
+            "label": "privacy",
+            "stage": "beslissing",
+            "goal": "Wordt het automatisch verzonden?",
+            "next_action": "privacy"
+          },
+          "answer": "Nee, de gebruiker kiest zelf of de intake wordt meegenomen en verstuurt daarna het formulier zelf.",
+          "source_ids": [
+            "P"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q033-F2",
+          "question": "Kan ik de intake opnieuw starten?",
+          "intent": {
+            "label": "proces",
+            "stage": "beslissing",
+            "goal": "Kan ik de intake opnieuw starten?",
+            "next_action": "verken"
+          },
+          "answer": "Ja, in de interactieve ervaring staat een knop om opnieuw te beginnen.",
+          "source_ids": [
+            "S"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q033-F3",
+          "question": "Waar gaan de antwoorden naartoe?",
+          "intent": {
+            "label": "privacy",
+            "stage": "beslissing",
+            "goal": "Waar gaan de antwoorden naartoe?",
+            "next_action": "privacy"
+          },
+          "answer": "Als de bezoeker daarvoor kiest, worden geselecteerde antwoorden via een link overgezet naar het contactformulier. De link kan in browsergeschiedenis terechtkomen.",
+          "source_ids": [
+            "P"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q034",
+      "category": "sofia",
+      "question": "Worden mijn chatvragen opgeslagen?",
+      "intent": {
+        "label": "privacy",
+        "stage": "overweging",
+        "goal": "Worden mijn chatvragen opgeslagen?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "privacy"
+      },
+      "answer": "Volgens de privacyverklaring werken de voorbeeldgesprekken lokaal met voorbereide antwoorden. Chatinhoud wordt niet opgeslagen of naar een AI-dienst gestuurd. Deel geen persoonsgegevens.",
+      "source_ids": [
+        "P"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q034-F1",
+          "question": "Wordt er naar een AI-dienst gestuurd?",
+          "intent": {
+            "label": "privacy",
+            "stage": "overweging",
+            "goal": "Wordt er naar een AI-dienst gestuurd?",
+            "next_action": "privacy"
+          },
+          "answer": "Volgens de privacyverklaring stuurt de huidige demo de gespreksinhoud niet naar een AI-dienst.",
+          "source_ids": [
+            "P"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q034-F2",
+          "question": "Kan een intake in mijn browsergeschiedenis staan?",
+          "intent": {
+            "label": "privacy",
+            "stage": "overweging",
+            "goal": "Kan een intake in mijn browsergeschiedenis staan?",
+            "next_action": "privacy"
+          },
+          "answer": "Ja, de link voor de gekozen intakeoverdracht kan in browsergeschiedenis terechtkomen.",
+          "source_ids": [
+            "P"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q034-F3",
+          "question": "Wat gebeurt er na verzenden van contactformulier?",
+          "intent": {
+            "label": "privacy",
+            "stage": "overweging",
+            "goal": "Wat gebeurt er na verzenden van contactformulier?",
+            "next_action": "privacy"
+          },
+          "answer": "Formspree verwerkt en stuurt de inzending door naar de ingestelde mailbox; de studio gebruikt gegevens om de aanvraag te behandelen.",
+          "source_ids": [
+            "P"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q035",
+      "category": "property",
+      "question": "Wat is Elarae Property?",
+      "intent": {
+        "label": "bewijs",
+        "stage": "overweging",
+        "goal": "Wat is Elarae Property?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "case"
+      },
+      "answer": "Een zelfstandig digitaal vastgoedconcept dat woningontdekking, Noa, kandidaatstelling en kantooropvolging samenbrengt. Het is geen commercieel vastgoedproduct of echte makelaarssite.",
+      "source_ids": [
+        "property"
+      ],
+      "status": "conceptbewijs",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q035-F1",
+          "question": "Zijn de woningen echt?",
+          "intent": {
+            "label": "bewijs",
+            "stage": "overweging",
+            "goal": "Zijn de woningen echt?",
+            "next_action": "case"
+          },
+          "answer": "Nee, de woningen, bedragen en dossiers zijn voorbeelden en architectuurbeelden zijn gegenereerde visualisaties.",
+          "source_ids": [
+            "property"
+          ],
+          "status": "conceptbewijs",
+          "requires_human": false
+        },
+        {
+          "id": "Q035-F2",
+          "question": "Is het dashboard live?",
+          "intent": {
+            "label": "bewijs",
+            "stage": "overweging",
+            "goal": "Is het dashboard live?",
+            "next_action": "case"
+          },
+          "answer": "De getoonde werkruimte is een UX-concept zonder centrale verwerking van echte dossiers.",
+          "source_ids": [
+            "property"
+          ],
+          "status": "conceptbewijs",
+          "requires_human": false
+        },
+        {
+          "id": "Q035-F3",
+          "question": "Kan mijn makelaarskantoor iets vergelijkbaars aanvragen?",
+          "intent": {
+            "label": "fit",
+            "stage": "overweging",
+            "goal": "Kan mijn makelaarskantoor iets vergelijkbaars aanvragen?",
+            "next_action": "verken"
+          },
+          "answer": "De studio maakt digitale productervaringen. Bespreek de gewenste werkstroom; het huidige concept is geen kant-en-klaar commercieel product.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q036",
+      "category": "property",
+      "question": "Wat doet Noa in het vastgoedconcept?",
+      "intent": {
+        "label": "bewijs",
+        "stage": "overweging",
+        "goal": "Wat doet Noa in het vastgoedconcept?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "case"
+      },
+      "answer": "Noa helpt bezoekers met woninginformatie en een volgende stap. De voorbeeldantwoorden zijn voorbereid; de menselijke medewerker houdt de verantwoordelijkheid voor beslissingen.",
+      "source_ids": [
+        "property"
+      ],
+      "status": "conceptbewijs",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q036-F1",
+          "question": "Selecteert Noa automatisch kandidaten?",
+          "intent": {
+            "label": "grens",
+            "stage": "overweging",
+            "goal": "Selecteert Noa automatisch kandidaten?",
+            "next_action": "verken"
+          },
+          "answer": "Nee, Noa geeft informatie en ondersteunt. De medewerker beslist over opvolging of toewijzing.",
+          "source_ids": [
+            "property"
+          ],
+          "status": "conceptbewijs",
+          "requires_human": false
+        },
+        {
+          "id": "Q036-F2",
+          "question": "Is Noa live AI?",
+          "intent": {
+            "label": "bewijs",
+            "stage": "overweging",
+            "goal": "Is Noa live AI?",
+            "next_action": "case"
+          },
+          "answer": "Nee, Noa gebruikt voorbereide antwoorden als onderdeel van het concept.",
+          "source_ids": [
+            "property"
+          ],
+          "status": "conceptbewijs",
+          "requires_human": false
+        },
+        {
+          "id": "Q036-F3",
+          "question": "Kan Noa mijn kantoor vervangen?",
+          "intent": {
+            "label": "grens",
+            "stage": "overweging",
+            "goal": "Kan Noa mijn kantoor vervangen?",
+            "next_action": "verken"
+          },
+          "answer": "Nee. Het concept houdt de verantwoordelijke medewerker centraal.",
+          "source_ids": [
+            "property"
+          ],
+          "status": "conceptbewijs",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q037",
+      "category": "property",
+      "question": "Hoe werkt de kandidaatflow?",
+      "intent": {
+        "label": "bewijs",
+        "stage": "overweging",
+        "goal": "Hoe werkt de kandidaatflow?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "case"
+      },
+      "answer": "In het concept telt een dossier pas mee na bevestiging; de voorbeeldflow sluit bij 30 bevestigde actieve kandidaten. Dat is conceptlogica, geen echte procedure.",
+      "source_ids": [
+        "property"
+      ],
+      "status": "conceptbewijs",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q037-F1",
+          "question": "Wie beslist over toewijzing?",
+          "intent": {
+            "label": "grens",
+            "stage": "overweging",
+            "goal": "Wie beslist over toewijzing?",
+            "next_action": "verken"
+          },
+          "answer": "De medewerker beslist over opvolging en toewijzing.",
+          "source_ids": [
+            "property"
+          ],
+          "status": "conceptbewijs",
+          "requires_human": false
+        },
+        {
+          "id": "Q037-F2",
+          "question": "Zijn de dertig kandidaten echt?",
+          "intent": {
+            "label": "bewijs",
+            "stage": "overweging",
+            "goal": "Zijn de dertig kandidaten echt?",
+            "next_action": "case"
+          },
+          "answer": "Nee, de grens van dertig actieve bevestigde kandidaten illustreert de conceptflow; het zijn geen werkelijke kandidaten.",
+          "source_ids": [
+            "property"
+          ],
+          "status": "conceptbewijs",
+          "requires_human": false
+        },
+        {
+          "id": "Q037-F3",
+          "question": "Kan de flow voor mijn kantoor anders zijn?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Kan de flow voor mijn kantoor anders zijn?",
+            "next_action": "verken"
+          },
+          "answer": "Een andere inrichting moet per project worden onderzocht en afgesproken. Het aantal dertig is geen standaardvereiste.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q038",
+      "category": "case",
+      "question": "Wat toont Aureon Construct?",
+      "intent": {
+        "label": "bewijs",
+        "stage": "overweging",
+        "goal": "Wat toont Aureon Construct?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "case"
+      },
+      "answer": "Het renovatieconcept toont architecturale webdesign, interactieve vóór/na-vergelijking, werkbeelden, dienstenstructuur en route naar aanvraag. Er zijn geen klantresultaten gemeten.",
+      "source_ids": [
+        "aureon"
+      ],
+      "status": "conceptbewijs",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q038-F1",
+          "question": "Kan ik de vergelijking zelf bedienen?",
+          "intent": {
+            "label": "bewijs",
+            "stage": "overweging",
+            "goal": "Kan ik de vergelijking zelf bedienen?",
+            "next_action": "case"
+          },
+          "answer": "De case toont een bedienbare slider; de verhouding kan via slepen of pijltjes worden aangepast.",
+          "source_ids": [
+            "aureon"
+          ],
+          "status": "conceptbewijs",
+          "requires_human": false
+        },
+        {
+          "id": "Q038-F2",
+          "question": "Zijn de beelden echte renovaties?",
+          "intent": {
+            "label": "bewijs",
+            "stage": "overweging",
+            "goal": "Zijn de beelden echte renovaties?",
+            "next_action": "case"
+          },
+          "answer": "De beelden in de case zijn conceptvisualisaties, niet als echte klantwerkbeelden gepresenteerd.",
+          "source_ids": [
+            "aureon"
+          ],
+          "status": "conceptbewijs",
+          "requires_human": false
+        },
+        {
+          "id": "Q038-F3",
+          "question": "Kan mijn aannemerswebsite zulke beelden tonen?",
+          "intent": {
+            "label": "fit",
+            "stage": "overweging",
+            "goal": "Kan mijn aannemerswebsite zulke beelden tonen?",
+            "next_action": "verken"
+          },
+          "answer": "Een dergelijke vergelijking kan als ontwerpidee worden besproken op basis van jouw eigen beelden en eisen.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q039",
+      "category": "case",
+      "question": "Wat toont Elyra Gloss?",
+      "intent": {
+        "label": "bewijs",
+        "stage": "overweging",
+        "goal": "Wat toont Elyra Gloss?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "case"
+      },
+      "answer": "Het beautyconcept verbindt bewegende productscènes, herkenbare productinformatie, winkelacties en mobiele presentatie. Het is geen gemeten retailresultaat.",
+      "source_ids": [
+        "gloss"
+      ],
+      "status": "conceptbewijs",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q039-F1",
+          "question": "Kan ik een 3D-ervaring aanvragen?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Kan ik een 3D-ervaring aanvragen?",
+            "next_action": "verken"
+          },
+          "answer": "Een 3D-ervaring is zichtbaar in het concept, maar niet als standaardpakket inbegrepen; bespreek de scope.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q039-F2",
+          "question": "Hoe werkt de winkelactie?",
+          "intent": {
+            "label": "bewijs",
+            "stage": "overweging",
+            "goal": "Hoe werkt de winkelactie?",
+            "next_action": "case"
+          },
+          "answer": "In het concept verandert de toevoegknop van status en toont de winkelmand de keuze en berekening.",
+          "source_ids": [
+            "gloss"
+          ],
+          "status": "conceptbewijs",
+          "requires_human": false
+        },
+        {
+          "id": "Q039-F3",
+          "question": "Zijn er echte verkopen?",
+          "intent": {
+            "label": "bewijs",
+            "stage": "overweging",
+            "goal": "Zijn er echte verkopen?",
+            "next_action": "case"
+          },
+          "answer": "De case is een zelfstandig concept. Er zijn geen echte verkopen bevestigd.",
+          "source_ids": [
+            "gloss"
+          ],
+          "status": "conceptbewijs",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q040",
+      "category": "case",
+      "question": "Wat toont Élan Nail Studio?",
+      "intent": {
+        "label": "bewijs",
+        "stage": "overweging",
+        "goal": "Wat toont Élan Nail Studio?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "case"
+      },
+      "answer": "Het beautyconcept toont een website met behandelingen en afspraakroute plus socialcontent, afspraakkaart, cadeaukaart en visitekaart. De beelden zijn mockups.",
+      "source_ids": [
+        "elan"
+      ],
+      "status": "conceptbewijs",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q040-F1",
+          "question": "Kan ik een soortgelijke afspraakroute krijgen?",
+          "intent": {
+            "label": "fit",
+            "stage": "overweging",
+            "goal": "Kan ik een soortgelijke afspraakroute krijgen?",
+            "next_action": "verken"
+          },
+          "answer": "De case toont een afspraakactie. Een echte boekingskoppeling en werking moeten voor jouw website worden afgesproken.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q040-F2",
+          "question": "Zijn de kaarten onderdeel van het concept?",
+          "intent": {
+            "label": "bewijs",
+            "stage": "overweging",
+            "goal": "Zijn de kaarten onderdeel van het concept?",
+            "next_action": "case"
+          },
+          "answer": "Ja, afspraakkaart, cadeaukaart en visitekaart worden als concepttoepassingen getoond.",
+          "source_ids": [
+            "elan"
+          ],
+          "status": "conceptbewijs",
+          "requires_human": false
+        },
+        {
+          "id": "Q040-F3",
+          "question": "Is het een echte klantcase?",
+          "intent": {
+            "label": "bewijs",
+            "stage": "overweging",
+            "goal": "Is het een echte klantcase?",
+            "next_action": "case"
+          },
+          "answer": "Nee, het is een zelfstandig concept met mockups zonder geclaimde klantresultaten.",
+          "source_ids": [
+            "elan"
+          ],
+          "status": "conceptbewijs",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q041",
+      "category": "case",
+      "question": "Wat toont Urban Bites?",
+      "intent": {
+        "label": "bewijs",
+        "stage": "overweging",
+        "goal": "Wat toont Urban Bites?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "case"
+      },
+      "answer": "Het horecaconcept laat een gecategoriseerd menu, productbeelden, website, Instagram en takeaway-branding zien. Het gaat om conceptmockups.",
+      "source_ids": [
+        "urban"
+      ],
+      "status": "conceptbewijs",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q041-F1",
+          "question": "Kan ik een digitaal menu laten ontwerpen?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Kan ik een digitaal menu laten ontwerpen?",
+            "next_action": "verken"
+          },
+          "answer": "Urban Bites toont een digitaal menu als concept. Een afzonderlijke dienst en prijs voor jouw menu moeten worden bevestigd.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q041-F2",
+          "question": "Is er een echt bestelsysteem?",
+          "intent": {
+            "label": "bewijs",
+            "stage": "overweging",
+            "goal": "Is er een echt bestelsysteem?",
+            "next_action": "case"
+          },
+          "answer": "De case toont mockups van website en menupresentatie, geen bevestigd live bestelsysteem.",
+          "source_ids": [
+            "urban"
+          ],
+          "status": "conceptbewijs",
+          "requires_human": false
+        },
+        {
+          "id": "Q041-F3",
+          "question": "Kunnen jullie horeca-branding maken?",
+          "intent": {
+            "label": "fit",
+            "stage": "overweging",
+            "goal": "Kunnen jullie horeca-branding maken?",
+            "next_action": "verken"
+          },
+          "answer": "Branding is een pakket van de studio; Urban Bites laat een mogelijke horecatoepassing zien.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q042",
+      "category": "case",
+      "question": "Wat toont Lumora Coaching?",
+      "intent": {
+        "label": "bewijs",
+        "stage": "overweging",
+        "goal": "Wat toont Lumora Coaching?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "case"
+      },
+      "answer": "Dit concept verbindt coachingaanbod en kennismakingsroute met een website, socialfeed, e-book, werkboek en visitekaart. De beelden zijn mockups.",
+      "source_ids": [
+        "lumora"
+      ],
+      "status": "conceptbewijs",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q042-F1",
+          "question": "Kunnen jullie een e-book ontwerpen?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Kunnen jullie een e-book ontwerpen?",
+            "next_action": "verken"
+          },
+          "answer": "Het e-book is onderdeel van de conceptpresentatie; een aparte e-bookdienst is niet bevestigd.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q042-F2",
+          "question": "Kan ik een vergelijkbare coachingswebsite aanvragen?",
+          "intent": {
+            "label": "fit",
+            "stage": "overweging",
+            "goal": "Kan ik een vergelijkbare coachingswebsite aanvragen?",
+            "next_action": "verken"
+          },
+          "answer": "Elarae Web beschrijft een website rond jouw aanbod. Lumora toont hoe een kennismakingsroute voor coaching kan worden vormgegeven.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q042-F3",
+          "question": "Leidt dit bewezen tot meer aanvragen?",
+          "intent": {
+            "label": "resultaat",
+            "stage": "overweging",
+            "goal": "Leidt dit bewezen tot meer aanvragen?",
+            "next_action": "contact"
+          },
+          "answer": "Nee. Er zijn geen klantresultaten gemeten; de voorwaarden geven geen conversiegarantie.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q043",
+      "category": "proces",
+      "question": "Hoe verloopt een samenwerking?",
+      "intent": {
+        "label": "proces",
+        "stage": "overweging",
+        "goal": "Hoe verloopt een samenwerking?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "verken"
+      },
+      "answer": "De studio bespreekt doelen, bepaalt de nodige werkzaamheden en legt prijs, scope en planning vooraf vast in een voorstel. Belangrijke keuzes worden samen afgestemd.",
+      "source_ids": [
+        "H"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q043-F1",
+          "question": "Moet ik direct akkoord gaan?",
+          "intent": {
+            "label": "proces",
+            "stage": "overweging",
+            "goal": "Moet ik direct akkoord gaan?",
+            "next_action": "verken"
+          },
+          "answer": "Een opdracht ontstaat na schriftelijke aanvaarding van de offerte en vervulling van eventuele afgesproken startvoorwaarden.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q043-F2",
+          "question": "Kan ik eerst een kennismaking aanvragen?",
+          "intent": {
+            "label": "contact",
+            "stage": "overweging",
+            "goal": "Kan ik eerst een kennismaking aanvragen?",
+            "next_action": "contact"
+          },
+          "answer": "Ja, de homepage biedt een kennismakingsaanvraag via het contactformulier.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q043-F3",
+          "question": "Wanneer ontvang ik een voorstel?",
+          "intent": {
+            "label": "termijn",
+            "stage": "overweging",
+            "goal": "Wanneer ontvang ik een voorstel?",
+            "next_action": "contact"
+          },
+          "answer": "Een algemene termijn voor het ontvangen van het voorstel is niet bevestigd.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q044",
+      "category": "proces",
+      "question": "Hoe lang duurt een project?",
+      "intent": {
+        "label": "termijn",
+        "stage": "beslissing",
+        "goal": "Hoe lang duurt een project?",
+        "visitor_need": "scope of volgende stap verduidelijken",
+        "next_action": "contact"
+      },
+      "answer": "Er is geen algemene doorlooptijd gepubliceerd. Planning en oplevermomenten staan in de offerte en hangen mede af van tijdige aanlevering en feedback.",
+      "source_ids": [
+        "V"
+      ],
+      "status": "websitebron",
+      "requires_human": true,
+      "follow_ups": [
+        {
+          "id": "Q044-F1",
+          "question": "Kan mijn project met spoed?",
+          "intent": {
+            "label": "termijn",
+            "stage": "beslissing",
+            "goal": "Kan mijn project met spoed?",
+            "next_action": "contact"
+          },
+          "answer": "Een vaste spoedoptie is niet gepubliceerd. Noem de gewenste livegang en minimale scope aan het team.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q044-F2",
+          "question": "Welke informatie moet ik aanleveren?",
+          "intent": {
+            "label": "inhoud",
+            "stage": "beslissing",
+            "goal": "Welke informatie moet ik aanleveren?",
+            "next_action": "verken"
+          },
+          "answer": "Bezorg tijdig de nodige teksten, beelden, toegangen, feedback en goedkeuringen, zoals afgesproken.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q044-F3",
+          "question": "Wat bij een vertraging?",
+          "intent": {
+            "label": "termijn",
+            "stage": "beslissing",
+            "goal": "Wat bij een vertraging?",
+            "next_action": "contact"
+          },
+          "answer": "Bij vertraagde aanlevering of feedback verschuift de planning volgens de voorwaarden redelijkerwijs.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q045",
+      "category": "proces",
+      "question": "Hoeveel revisies zijn inbegrepen?",
+      "intent": {
+        "label": "revisies",
+        "stage": "beslissing",
+        "goal": "Hoeveel revisies zijn inbegrepen?",
+        "visitor_need": "scope of volgende stap verduidelijken",
+        "next_action": "contact"
+      },
+      "answer": "Het aantal revisierondes staat in de offerte. Feedback wordt gebundeld; nieuwe richtingen en extra functionaliteit worden afzonderlijk geprijsd.",
+      "source_ids": [
+        "V"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q045-F1",
+          "question": "Wat telt als revisieronde?",
+          "intent": {
+            "label": "revisies",
+            "stage": "beslissing",
+            "goal": "Wat telt als revisieronde?",
+            "next_action": "contact"
+          },
+          "answer": "Een revisieronde is één gebundelde lijst van wijzigingen binnen de goedgekeurde richting.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": true
+        },
+        {
+          "id": "Q045-F2",
+          "question": "Kan ik na goedkeuring nog iets wijzigen?",
+          "intent": {
+            "label": "scope",
+            "stage": "beslissing",
+            "goal": "Kan ik na goedkeuring nog iets wijzigen?",
+            "next_action": "verken"
+          },
+          "answer": "Na goedkeuring vallen latere wijzigingen doorgaans onder nieuw werk, behoudens toepasselijke wettelijke rechten.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q045-F3",
+          "question": "Wat kost extra werk?",
+          "intent": {
+            "label": "prijs",
+            "stage": "beslissing",
+            "goal": "Wat kost extra werk?",
+            "next_action": "contact"
+          },
+          "answer": "Extra werk buiten scope wordt vooraf besproken en pas na schriftelijk akkoord aangerekend.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q046",
+      "category": "proces",
+      "question": "Wie levert tekst en beeld aan?",
+      "intent": {
+        "label": "inhoud",
+        "stage": "overweging",
+        "goal": "Wie levert tekst en beeld aan?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "verken"
+      },
+      "answer": "De klant staat in voor correcte en tijdige aanlevering van materiaal en benodigde rechten. Eventuele creatie van teksten of beelden moet in de opdracht worden afgesproken.",
+      "source_ids": [
+        "V"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q046-F1",
+          "question": "Schrijven jullie mijn webteksten?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Schrijven jullie mijn webteksten?",
+            "next_action": "verken"
+          },
+          "answer": "Copywriting als standaardpakket is niet bevestigd. Vraag welke tekstondersteuning mogelijk is.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q046-F2",
+          "question": "Kan ik eigen foto’s gebruiken?",
+          "intent": {
+            "label": "inhoud",
+            "stage": "overweging",
+            "goal": "Kan ik eigen foto’s gebruiken?",
+            "next_action": "verken"
+          },
+          "answer": "Ja, als je de nodige rechten en toestemmingen hebt en de beelden geschikt zijn voor de opdracht.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q046-F3",
+          "question": "Kunnen jullie productbeelden maken?",
+          "intent": {
+            "label": "scope",
+            "stage": "overweging",
+            "goal": "Kunnen jullie productbeelden maken?",
+            "next_action": "verken"
+          },
+          "answer": "Ja, productfotografie en websitebeelden staan bij Elarae Visuals.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q047",
+      "category": "proces",
+      "question": "Hoe betaal ik een project?",
+      "intent": {
+        "label": "betaling",
+        "stage": "beslissing",
+        "goal": "Hoe betaal ik een project?",
+        "visitor_need": "scope of volgende stap verduidelijken",
+        "next_action": "contact"
+      },
+      "answer": "Prijs, btw en eventuele voorschotten of fases staan in de offerte. De voorwaarden noemen 14 kalenderdagen als standaardfactuurtermijn, tenzij anders vermeld.",
+      "source_ids": [
+        "V"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q047-F1",
+          "question": "Is een voorschot verplicht?",
+          "intent": {
+            "label": "betaling",
+            "stage": "beslissing",
+            "goal": "Is een voorschot verplicht?",
+            "next_action": "contact"
+          },
+          "answer": "Een voorschot is alleen verplicht als dat is afgesproken in het voorstel.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q047-F2",
+          "question": "Wanneer krijg ik de definitieve bestanden?",
+          "intent": {
+            "label": "bestanden",
+            "stage": "beslissing",
+            "goal": "Wanneer krijg ik de definitieve bestanden?",
+            "next_action": "contact"
+          },
+          "answer": "Definitieve bestanden worden geleverd nadat de opeisbare projectbedragen volledig betaald zijn, behoudens dwingende rechten.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q047-F3",
+          "question": "Welke btw geldt?",
+          "intent": {
+            "label": "prijs",
+            "stage": "beslissing",
+            "goal": "Welke btw geldt?",
+            "next_action": "contact"
+          },
+          "answer": "De toepasselijke btw-behandeling staat in de offerte en factuur; een algemeen percentage is niet bevestigd.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q048",
+      "category": "proces",
+      "question": "Krijg ik de volledige rechten op mijn ontwerp?",
+      "intent": {
+        "label": "rechten",
+        "stage": "beslissing",
+        "goal": "Krijg ik de volledige rechten op mijn ontwerp?",
+        "visitor_need": "scope of volgende stap verduidelijken",
+        "next_action": "contact"
+      },
+      "answer": "De offerte bepaalt gebruiksrechten of overdracht op definitieve betaalde resultaten. Materiaal van derden blijft onder de eigen licenties vallen.",
+      "source_ids": [
+        "V"
+      ],
+      "status": "websitebron",
+      "requires_human": true,
+      "follow_ups": [
+        {
+          "id": "Q048-F1",
+          "question": "Mag ik mijn logo overal gebruiken?",
+          "intent": {
+            "label": "rechten",
+            "stage": "beslissing",
+            "goal": "Mag ik mijn logo overal gebruiken?",
+            "next_action": "contact"
+          },
+          "answer": "Gebruik hangt af van de in de offerte afgesproken rechten op het definitieve, betaalde logo.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": true
+        },
+        {
+          "id": "Q048-F2",
+          "question": "Krijg ik bronbestanden?",
+          "intent": {
+            "label": "bestanden",
+            "stage": "beslissing",
+            "goal": "Krijg ik bronbestanden?",
+            "next_action": "contact"
+          },
+          "answer": "Bewerkbare bronbestanden zijn alleen inbegrepen als uitdrukkelijk afgesproken.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q048-F3",
+          "question": "Mag ik niet-gekozen concepten gebruiken?",
+          "intent": {
+            "label": "rechten",
+            "stage": "beslissing",
+            "goal": "Mag ik niet-gekozen concepten gebruiken?",
+            "next_action": "contact"
+          },
+          "answer": "Niet-geselecteerde concepten of voorstellen mogen niet zonder toestemming worden gebruikt.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q049",
+      "category": "proces",
+      "question": "Is hosting en onderhoud inbegrepen?",
+      "intent": {
+        "label": "beheer",
+        "stage": "beslissing",
+        "goal": "Is hosting en onderhoud inbegrepen?",
+        "visitor_need": "scope of volgende stap verduidelijken",
+        "next_action": "contact"
+      },
+      "answer": "Hosting, domein, platformabonnementen, onderhoud, beveiligingsupdates, back-ups en support zijn alleen inbegrepen of beheerd als ze apart zijn afgesproken.",
+      "source_ids": [
+        "V"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q049-F1",
+          "question": "Wie betaalt mijn domeinverlenging?",
+          "intent": {
+            "label": "hosting",
+            "stage": "beslissing",
+            "goal": "Wie betaalt mijn domeinverlenging?",
+            "next_action": "contact"
+          },
+          "answer": "De klant is verantwoordelijk voor eigen domeinverlengingen, tenzij anders afgesproken.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q049-F2",
+          "question": "Krijg ik support na lancering?",
+          "intent": {
+            "label": "beheer",
+            "stage": "beslissing",
+            "goal": "Krijg ik support na lancering?",
+            "next_action": "contact"
+          },
+          "answer": "Support na oplevering is alleen inbegrepen wanneer afzonderlijk overeengekomen.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": true
+        },
+        {
+          "id": "Q049-F3",
+          "question": "Worden back-ups gemaakt?",
+          "intent": {
+            "label": "beheer",
+            "stage": "beslissing",
+            "goal": "Worden back-ups gemaakt?",
+            "next_action": "contact"
+          },
+          "answer": "Back-ups zijn alleen als dienstverlening inbegrepen indien afzonderlijk overeengekomen; de klant bewaart eigen kopieën.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q050",
+      "category": "proces",
+      "question": "Garanderen jullie meer klanten of omzet?",
+      "intent": {
+        "label": "resultaat",
+        "stage": "beslissing",
+        "goal": "Garanderen jullie meer klanten of omzet?",
+        "visitor_need": "scope of volgende stap verduidelijken",
+        "next_action": "contact"
+      },
+      "answer": "Nee, de voorwaarden geven geen garantie op omzet, conversie, zoekmachineranking of werking van externe diensten. Ontwerp kan de route naar acties ondersteunen, maar effecten moeten worden gemeten.",
+      "source_ids": [
+        "V"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q050-F1",
+          "question": "Hebben jullie conversiecijfers?",
+          "intent": {
+            "label": "bewijs",
+            "stage": "beslissing",
+            "goal": "Hebben jullie conversiecijfers?",
+            "next_action": "case"
+          },
+          "answer": "Nee, de publieke conceptcases bevatten geen bevestigde conversiecijfers.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q050-F2",
+          "question": "Hoe kunnen we effect meten?",
+          "intent": {
+            "label": "advies",
+            "stage": "beslissing",
+            "goal": "Hoe kunnen we effect meten?",
+            "next_action": "verken"
+          },
+          "answer": "Leg een nulmeting, betekenisvolle acties en toestemming voor metingen vast. Het is een aanbeveling, geen bestaande dienstgarantie.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q050-F3",
+          "question": "Kan ik een omzetgarantie krijgen?",
+          "intent": {
+            "label": "resultaat",
+            "stage": "beslissing",
+            "goal": "Kan ik een omzetgarantie krijgen?",
+            "next_action": "contact"
+          },
+          "answer": "Nee, de voorwaarden sluiten garanties op omzet en commercieel resultaat uit.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q051",
+      "category": "contact",
+      "question": "Hoe kan ik contact opnemen?",
+      "intent": {
+        "label": "contact",
+        "stage": "beslissing",
+        "goal": "Hoe kan ik contact opnemen?",
+        "visitor_need": "scope of volgende stap verduidelijken",
+        "next_action": "contact"
+      },
+      "answer": "Via het contactformulier, contact@elaraestudio.be of de WhatsApp-link op de homepage. Vertel kort over je project; de studio bespreekt de mogelijkheden.",
+      "source_ids": [
+        "H"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q051-F1",
+          "question": "Kan ik een offerte aanvragen?",
+          "intent": {
+            "label": "contact",
+            "stage": "beslissing",
+            "goal": "Kan ik een offerte aanvragen?",
+            "next_action": "contact"
+          },
+          "answer": "Ja, beschrijf je project via het contactformulier of e-mail zodat het team de opties kan bespreken.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q051-F2",
+          "question": "Moet ik al weten welk pakket ik wil?",
+          "intent": {
+            "label": "intake",
+            "stage": "beslissing",
+            "goal": "Moet ik al weten welk pakket ik wil?",
+            "next_action": "contact"
+          },
+          "answer": "Nee. Het onderwerp bevat ook Anders / ik weet het nog niet en kennismaking.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q051-F3",
+          "question": "Is een kennismaking gratis?",
+          "intent": {
+            "label": "prijs",
+            "stage": "beslissing",
+            "goal": "Is een kennismaking gratis?",
+            "next_action": "contact"
+          },
+          "answer": "De prijs of kosteloosheid van een kennismaking is niet gepubliceerd; vraag het team.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q052",
+      "category": "contact",
+      "question": "Wanneer krijg ik antwoord?",
+      "intent": {
+        "label": "termijn",
+        "stage": "beslissing",
+        "goal": "Wanneer krijg ik antwoord?",
+        "visitor_need": "scope of volgende stap verduidelijken",
+        "next_action": "contact"
+      },
+      "answer": "Er is geen openbare reactietermijn bevestigd. Je kunt je vraag achterlaten via het contactformulier of de gepubliceerde contactkanalen.",
+      "source_ids": [
+        "G"
+      ],
+      "status": "onbevestigd",
+      "requires_human": true,
+      "follow_ups": [
+        {
+          "id": "Q052-F1",
+          "question": "Hebben jullie vaste openingsuren?",
+          "intent": {
+            "label": "termijn",
+            "stage": "beslissing",
+            "goal": "Hebben jullie vaste openingsuren?",
+            "next_action": "contact"
+          },
+          "answer": "Vaste openingsuren zijn niet op de onderzochte pagina's bevestigd.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q052-F2",
+          "question": "Kan ik bellen?",
+          "intent": {
+            "label": "contact",
+            "stage": "beslissing",
+            "goal": "Kan ik bellen?",
+            "next_action": "contact"
+          },
+          "answer": "Een telefoonafspraak of telefoonservice is niet bevestigd; mail of gebruik de gepubliceerde WhatsApp-link.",
+          "source_ids": [
+            "G"
+          ],
+          "status": "onbevestigd",
+          "requires_human": true
+        },
+        {
+          "id": "Q052-F3",
+          "question": "Kan ik via WhatsApp kennismaken?",
+          "intent": {
+            "label": "contact",
+            "stage": "beslissing",
+            "goal": "Kan ik via WhatsApp kennismaken?",
+            "next_action": "contact"
+          },
+          "answer": "Ja, op de homepage staat een WhatsApp-link voor kennismaking.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q053",
+      "category": "contact",
+      "question": "Wat vragen jullie in het contactformulier?",
+      "intent": {
+        "label": "intake",
+        "stage": "beslissing",
+        "goal": "Wat vragen jullie in het contactformulier?",
+        "visitor_need": "scope of volgende stap verduidelijken",
+        "next_action": "contact"
+      },
+      "answer": "Naam, e-mailadres, onderwerp en projectbeschrijving worden gevraagd, met een verklaring dat je de privacyverklaring hebt gelezen. Verstuur pas wanneer je klaar bent.",
+      "source_ids": [
+        "H"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q053-F1",
+          "question": "Moet ik persoonlijke documenten meesturen?",
+          "intent": {
+            "label": "privacy",
+            "stage": "beslissing",
+            "goal": "Moet ik persoonlijke documenten meesturen?",
+            "next_action": "privacy"
+          },
+          "answer": "Nee, stuur geen gevoelige persoonlijke gegevens of documenten in de chat of het formulier.",
+          "source_ids": [
+            "P"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q053-F2",
+          "question": "Kan ik een onderwerp kiezen als ik twijfel?",
+          "intent": {
+            "label": "intake",
+            "stage": "beslissing",
+            "goal": "Kan ik een onderwerp kiezen als ik twijfel?",
+            "next_action": "contact"
+          },
+          "answer": "Ja, je kunt kiezen voor kennismaking of Anders / ik weet het nog niet.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q053-F3",
+          "question": "Kan ik rechtstreeks mailen?",
+          "intent": {
+            "label": "contact",
+            "stage": "beslissing",
+            "goal": "Kan ik rechtstreeks mailen?",
+            "next_action": "contact"
+          },
+          "answer": "Ja, je kunt mailen naar contact@elaraestudio.be.",
+          "source_ids": [
+            "H"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q054",
+      "category": "privacy",
+      "question": "Welke gegevens verwerken jullie bij contact?",
+      "intent": {
+        "label": "privacy",
+        "stage": "overweging",
+        "goal": "Welke gegevens verwerken jullie bij contact?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "privacy"
+      },
+      "answer": "De privacyverklaring vermeldt naam, e-mail, onderwerp en bericht voor het beantwoorden van aanvragen. Formspree verwerkt de formulierinzending; deel geen gevoelige gegevens.",
+      "source_ids": [
+        "P"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q054-F1",
+          "question": "Word ik ingeschreven voor nieuwsbrieven?",
+          "intent": {
+            "label": "privacy",
+            "stage": "overweging",
+            "goal": "Word ik ingeschreven voor nieuwsbrieven?",
+            "next_action": "privacy"
+          },
+          "answer": "Nee, volgens de privacyverklaring worden contactgegevens niet voor nieuwsbrieven of ongevraagde reclame gebruikt.",
+          "source_ids": [
+            "P"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q054-F2",
+          "question": "Hoe lang bewaren jullie berichten?",
+          "intent": {
+            "label": "privacy",
+            "stage": "overweging",
+            "goal": "Hoe lang bewaren jullie berichten?",
+            "next_action": "privacy"
+          },
+          "answer": "Berichten worden bewaard zolang nodig voor afhandeling en vervolgvragen, behoudens wettelijke bewaarplichten; geen vaste duur vermeld.",
+          "source_ids": [
+            "P"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q054-F3",
+          "question": "Hoe vraag ik verwijdering aan?",
+          "intent": {
+            "label": "privacy",
+            "stage": "overweging",
+            "goal": "Hoe vraag ik verwijdering aan?",
+            "next_action": "privacy"
+          },
+          "answer": "Mail je verzoek naar contact@elaraestudio.be. De privacyverklaring beschrijft toepasselijke rechten.",
+          "source_ids": [
+            "P"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q055",
+      "category": "privacy",
+      "question": "Welke cookies gebruikt de website?",
+      "intent": {
+        "label": "privacy",
+        "stage": "overweging",
+        "goal": "Welke cookies gebruikt de website?",
+        "visitor_need": "relevantie, bewijs en risico verminderen",
+        "next_action": "privacy"
+      },
+      "answer": "Volgens het cookiebeleid wordt de voorkeur lokaal bewaard; Google Analytics en Maps worden alleen na toestemming geladen. Je kunt de keuze aanpassen via cookie-instellingen.",
+      "source_ids": [
+        "C"
+      ],
+      "status": "websitebron",
+      "requires_human": false,
+      "follow_ups": [
+        {
+          "id": "Q055-F1",
+          "question": "Kan ik statistieken weigeren?",
+          "intent": {
+            "label": "privacy",
+            "stage": "overweging",
+            "goal": "Kan ik statistieken weigeren?",
+            "next_action": "privacy"
+          },
+          "answer": "Ja, statistieken worden volgens het beleid alleen na toestemming geladen.",
+          "source_ids": [
+            "C"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q055-F2",
+          "question": "Wordt Maps zonder toestemming geladen?",
+          "intent": {
+            "label": "privacy",
+            "stage": "overweging",
+            "goal": "Wordt Maps zonder toestemming geladen?",
+            "next_action": "privacy"
+          },
+          "answer": "Nee, volgens het cookiebeleid wordt de kaart pas geladen na toestemming voor externe inhoud.",
+          "source_ids": [
+            "C"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q055-F3",
+          "question": "Kan ik toestemming intrekken?",
+          "intent": {
+            "label": "privacy",
+            "stage": "overweging",
+            "goal": "Kan ik toestemming intrekken?",
+            "next_action": "privacy"
+          },
+          "answer": "Ja, via cookie-instellingen. Intrekking stopt nieuwe metingen, maar maakt eerdere verwerking niet ongedaan.",
+          "source_ids": [
+            "C"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        }
+      ]
+    },
+    {
+      "id": "Q056",
+      "category": "proces",
+      "question": "Kan ik mijn project annuleren?",
+      "intent": {
+        "label": "voorwaarden",
+        "stage": "beslissing",
+        "goal": "Kan ik mijn project annuleren?",
+        "visitor_need": "scope of volgende stap verduidelijken",
+        "next_action": "contact"
+      },
+      "answer": "De voorwaarden onderscheiden consument en zakelijke klant, opdrachtstatus en gemaakte afspraken. Lees het betreffende artikel; laat jouw situatie persoonlijk beoordelen.",
+      "source_ids": [
+        "V"
+      ],
+      "status": "websitebron",
+      "requires_human": true,
+      "follow_ups": [
+        {
+          "id": "Q056-F1",
+          "question": "Is annuleren altijd gratis?",
+          "intent": {
+            "label": "voorwaarden",
+            "stage": "beslissing",
+            "goal": "Is annuleren altijd gratis?",
+            "next_action": "contact"
+          },
+          "answer": "Niet altijd. Reeds uitgevoerd werk en goedgekeurde niet-annuleerbare kosten kunnen verschuldigd zijn, afhankelijk van afspraken en toepasselijke rechten.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": true
+        },
+        {
+          "id": "Q056-F2",
+          "question": "Geldt er een herroepingsrecht?",
+          "intent": {
+            "label": "voorwaarden",
+            "stage": "beslissing",
+            "goal": "Geldt er een herroepingsrecht?",
+            "next_action": "contact"
+          },
+          "answer": "De voorwaarden beschrijven voor consumenten bij afstandsovereenkomsten in beginsel veertien dagen als de wet dat recht toekent. Laat je situatie persoonlijk beoordelen.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": true
+        },
+        {
+          "id": "Q056-F3",
+          "question": "Wat gebeurt er met reeds uitgevoerd werk?",
+          "intent": {
+            "label": "voorwaarden",
+            "stage": "beslissing",
+            "goal": "Wat gebeurt er met reeds uitgevoerd werk?",
+            "next_action": "contact"
+          },
+          "answer": "De voorwaarden beschrijven vergoeding van reeds uitgevoerd werk en goedgekeurde kosten, met behoud van dwingende rechten.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": true
+        }
+      ]
+    },
+    {
+      "id": "Q057",
+      "category": "proces",
+      "question": "Mag mijn project in jullie portfolio verschijnen?",
+      "intent": {
+        "label": "rechten",
+        "stage": "beslissing",
+        "goal": "Mag mijn project in jullie portfolio verschijnen?",
+        "visitor_need": "scope of volgende stap verduidelijken",
+        "next_action": "contact"
+      },
+      "answer": "Volgens de voorwaarden kan een openbaar gelanceerd project worden getoond tenzij schriftelijk anders afgesproken. Geef vooraf aan als je het niet publiek wilt.",
+      "source_ids": [
+        "V"
+      ],
+      "status": "websitebron",
+      "requires_human": true,
+      "follow_ups": [
+        {
+          "id": "Q057-F1",
+          "question": "Kan ik vertrouwelijke informatie uitsluiten?",
+          "intent": {
+            "label": "privacy",
+            "stage": "beslissing",
+            "goal": "Kan ik vertrouwelijke informatie uitsluiten?",
+            "next_action": "privacy"
+          },
+          "answer": "Volgens de voorwaarden wordt vertrouwelijke informatie niet gedeeld; bespreek aanvullende geheimhouding schriftelijk.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        },
+        {
+          "id": "Q057-F2",
+          "question": "Mag ik vooraf bezwaar maken?",
+          "intent": {
+            "label": "rechten",
+            "stage": "beslissing",
+            "goal": "Mag ik vooraf bezwaar maken?",
+            "next_action": "contact"
+          },
+          "answer": "Ja, geef vóór de start schriftelijk aan als je het project niet publiek wilt laten tonen.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": true
+        },
+        {
+          "id": "Q057-F3",
+          "question": "Worden mijn getuigenissen zomaar geplaatst?",
+          "intent": {
+            "label": "privacy",
+            "stage": "beslissing",
+            "goal": "Worden mijn getuigenissen zomaar geplaatst?",
+            "next_action": "privacy"
+          },
+          "answer": "Volgens de voorwaarden worden getuigenissen, portretten en persoonsgegevens alleen gebruikt met een geldige rechtsgrond en vereiste toestemming.",
+          "source_ids": [
+            "V"
+          ],
+          "status": "websitebron",
+          "requires_human": false
+        }
+      ]
+    }
+  ],
+  "conversation_examples": [
+    {
+      "id": "D01",
+      "persona": "Startende ondernemer",
+      "related_question": "Q006",
+      "type": "ontwerpvoorbeeld; niet live gesprek",
+      "turns": [
+        {
+          "role": "visitor",
+          "text": "Ik start als zelfstandige en heb nog niks online."
+        },
+        {
+          "role": "sofia",
+          "text": "Wil je vooral gevonden worden en bereikbaar zijn, of meteen meerdere diensten uitgebreid toelichten?"
+        },
+        {
+          "role": "visitor",
+          "text": "Vooral contact, en mijn aanbod."
+        },
+        {
+          "role": "sofia",
+          "text": "Dan is Elarae Start een mogelijke eerste stap: onepager, basisbranding, WhatsApp en QR-code vanaf €99."
+        },
+        {
+          "role": "visitor",
+          "text": "Mooi, kan ik meer uitleg krijgen?"
+        },
+        {
+          "role": "sofia",
+          "text": "Zeker. In het contactformulier kun je je aanbod kort beschrijven; laat de concrete scope en prijs bevestigen."
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "persona": "Beauty",
+      "related_question": "Q011",
+      "type": "ontwerpvoorbeeld; niet live gesprek",
+      "turns": [
+        {
+          "role": "visitor",
+          "text": "Ik heb een schoonheidssalon. Moet ik eerst een logo of website nemen?"
+        },
+        {
+          "role": "sofia",
+          "text": "Heb je al een herkenbare uitstraling waar je tevreden over bent?"
+        },
+        {
+          "role": "visitor",
+          "text": "Nee, mijn Instagram verschilt nogal."
+        },
+        {
+          "role": "sofia",
+          "text": "Dan zou ik beginnen met branding als richting en die samen met je website bekijken. Élan laat zien hoe behandelingen, afspraakroute en kaartjes dezelfde uitstraling kunnen krijgen."
+        },
+        {
+          "role": "visitor",
+          "text": "Ik wil het rustig en chic."
+        },
+        {
+          "role": "sofia",
+          "text": "Bekijk Élan Nail Studio als inspiratie. Als je wilt, bespreek je daarna je aanbod en gewenste stijl met de studio."
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "persona": "Vastgoed",
+      "related_question": "Q035",
+      "type": "ontwerpvoorbeeld; niet live gesprek",
+      "turns": [
+        {
+          "role": "visitor",
+          "text": "Ik ben makelaar. Kunnen jullie kandidaatopvolging digitaliseren?"
+        },
+        {
+          "role": "sofia",
+          "text": "Wil je vooral woningzoekers begeleiden of ook het kantoor meer overzicht geven?"
+        },
+        {
+          "role": "visitor",
+          "text": "Beide."
+        },
+        {
+          "role": "sofia",
+          "text": "Elarae Property toont die combinatie: woninginformatie, Noa, kandidaatstelling en kantoorwerkruimte. Het is een UX-concept, geen kant-en-klaar product."
+        },
+        {
+          "role": "visitor",
+          "text": "Beslist Noa wie in aanmerking komt?"
+        },
+        {
+          "role": "sofia",
+          "text": "Nee. Noa ondersteunt; medewerkers beslissen. Bespreek de werkstroom en privacyvereisten met de studio."
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "persona": "Aannemer",
+      "related_question": "Q038",
+      "type": "ontwerpvoorbeeld; niet live gesprek",
+      "turns": [
+        {
+          "role": "visitor",
+          "text": "Mijn website toont weinig van mijn werk."
+        },
+        {
+          "role": "sofia",
+          "text": "Wat wil je dat een bezoeker vooral begrijpt: je vakmanschap, diensten of hoe een aanvraag verloopt?"
+        },
+        {
+          "role": "visitor",
+          "text": "Vakmanschap; we hebben foto’s van voor en na."
+        },
+        {
+          "role": "sofia",
+          "text": "Aureon is een conceptvoorbeeld waarin een bedienbare vergelijking en werkbeelden dit zichtbaar maken."
+        },
+        {
+          "role": "visitor",
+          "text": "Is dat echt werk van een klant?"
+        },
+        {
+          "role": "sofia",
+          "text": "Nee, het is een zelfstandig concept met visualisaties. Je kunt eigen projectbeelden en gewenste interactie als uitgangspunt bespreken."
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "persona": "Webshop",
+      "related_question": "Q019",
+      "type": "ontwerpvoorbeeld; niet live gesprek",
+      "turns": [
+        {
+          "role": "visitor",
+          "text": "Ik wil mijn collectie online verkopen."
+        },
+        {
+          "role": "sofia",
+          "text": "Heb je al een platform of begin je helemaal nieuw?"
+        },
+        {
+          "role": "visitor",
+          "text": "Nieuw, met kleurvarianten."
+        },
+        {
+          "role": "sofia",
+          "text": "Elarae Shop noemt Shopify of Wix. Elyra Shop toont hoe kleurvariant, beelden en productinformatie op elkaar kunnen aansluiten."
+        },
+        {
+          "role": "visitor",
+          "text": "Kunnen jullie betalingen regelen?"
+        },
+        {
+          "role": "sofia",
+          "text": "De exacte koppelingen, externe kosten en verantwoordelijkheden moeten in het voorstel staan. Bespreek je gewenste betaalwijzen."
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "persona": "Prijs",
+      "related_question": "Q007",
+      "type": "ontwerpvoorbeeld; niet live gesprek",
+      "turns": [
+        {
+          "role": "visitor",
+          "text": "Wat kost een website?"
+        },
+        {
+          "role": "sofia",
+          "text": "Elarae Start wordt vermeld vanaf €99 voor een onepage-basis. Een uitgebreidere website is op aanvraag. Wat verwacht je ongeveer?"
+        },
+        {
+          "role": "visitor",
+          "text": "Drie diensten en een portfolio."
+        },
+        {
+          "role": "sofia",
+          "text": "Dan is Elarae Web het bekijken waard. Het aanbod noemt diensten, portfolio en contactformulier. De concrete prijs hangt af van scope."
+        },
+        {
+          "role": "visitor",
+          "text": "Is btw inbegrepen?"
+        },
+        {
+          "role": "sofia",
+          "text": "De offerte en factuur vermelden de btw-behandeling. Ik wil geen totaalprijs beloven zonder die informatie."
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "persona": "Horeca",
+      "related_question": "Q041",
+      "type": "ontwerpvoorbeeld; niet live gesprek",
+      "turns": [
+        {
+          "role": "visitor",
+          "text": "Ik heb een lunchzaak. Kan ik ook een QR-menu krijgen?"
+        },
+        {
+          "role": "sofia",
+          "text": "Wil je dat bezoekers vooral het menu lezen of online bestellen?"
+        },
+        {
+          "role": "visitor",
+          "text": "Alleen lezen."
+        },
+        {
+          "role": "sofia",
+          "text": "Urban Bites toont een digitaal menu als concept, en Elarae Start noemt een QR-code naar website of contactpagina."
+        },
+        {
+          "role": "visitor",
+          "text": "Kan ik zelf dagelijks gerechten aanpassen?"
+        },
+        {
+          "role": "sofia",
+          "text": "Zelfbeheer is niet standaard bevestigd; bespreek welke onderdelen je dagelijks wilt wijzigen."
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "persona": "Coach",
+      "related_question": "Q042",
+      "type": "ontwerpvoorbeeld; niet live gesprek",
+      "turns": [
+        {
+          "role": "visitor",
+          "text": "Ik wil meer kennismakingsgesprekken via mijn site."
+        },
+        {
+          "role": "sofia",
+          "text": "Is je aanbod al helder of wil je dat eerst ordenen?"
+        },
+        {
+          "role": "visitor",
+          "text": "Mijn aanbod staat vast, maar de site is rommelig."
+        },
+        {
+          "role": "sofia",
+          "text": "Lumora Coaching is een concept met duidelijke aanbodstructuur en herkenbare kennismakingsactie."
+        },
+        {
+          "role": "visitor",
+          "text": "Garandeert dat meer gesprekken?"
+        },
+        {
+          "role": "sofia",
+          "text": "Nee, zo’n effect is niet gemeten. We kunnen een heldere route ontwerpen en later het resultaat toetsen."
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "persona": "Social",
+      "related_question": "Q012",
+      "type": "ontwerpvoorbeeld; niet live gesprek",
+      "turns": [
+        {
+          "role": "visitor",
+          "text": "Ik wil mooiere posts voor Instagram."
+        },
+        {
+          "role": "sofia",
+          "text": "Wil je vooral een visueel systeem om zelf te gebruiken, of doorlopend beheer?"
+        },
+        {
+          "role": "visitor",
+          "text": "Een consistente feed die ik zelf kan gebruiken."
+        },
+        {
+          "role": "sofia",
+          "text": "Elarae Social noemt feedontwerp, storytemplates en highlightcovers."
+        },
+        {
+          "role": "visitor",
+          "text": "Zijn de templates bewerkbaar?"
+        },
+        {
+          "role": "sofia",
+          "text": "Dat is niet bevestigd. Laat de gewenste bestandsformaten en bewerkbaarheid in het voorstel opnemen."
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "persona": "Fotografie",
+      "related_question": "Q024",
+      "type": "ontwerpvoorbeeld; niet live gesprek",
+      "turns": [
+        {
+          "role": "visitor",
+          "text": "Ik heb productfoto’s nodig, maar woon ver weg."
+        },
+        {
+          "role": "sofia",
+          "text": "Voor welk type producten en welke toepassing zijn de beelden bedoeld?"
+        },
+        {
+          "role": "visitor",
+          "text": "Sieraden voor de webshop."
+        },
+        {
+          "role": "sofia",
+          "text": "Elarae Visuals omvat productfotografie en nabewerking. Grotere afstanden zijn mogelijk in overleg."
+        },
+        {
+          "role": "visitor",
+          "text": "Kan ik ze opsturen?"
+        },
+        {
+          "role": "sofia",
+          "text": "Die werkwijze is niet gepubliceerd. Vraag het team naar praktische opties en eventuele kosten."
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "persona": "Ambassadeur",
+      "related_question": "Q028",
+      "type": "ontwerpvoorbeeld; niet live gesprek",
+      "turns": [
+        {
+          "role": "visitor",
+          "text": "Krijg ik Sofia op mijn site?"
+        },
+        {
+          "role": "sofia",
+          "text": "Sofia is de demo van Elarae Studio. Jouw onderneming krijgt een eigen digitale ambassadeur."
+        },
+        {
+          "role": "visitor",
+          "text": "Ik wil liever mijn eigen naam en stijl."
+        },
+        {
+          "role": "sofia",
+          "text": "Dat is juist het white-label uitgangspunt: identiteit en kennis afgestemd op jouw merk."
+        },
+        {
+          "role": "visitor",
+          "text": "Ook een stem?"
+        },
+        {
+          "role": "sofia",
+          "text": "Een stem is mogelijk als die in het voorstel wordt opgenomen. Bespreek ook eventuele talen."
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "persona": "Planning",
+      "related_question": "Q044",
+      "type": "ontwerpvoorbeeld; niet live gesprek",
+      "turns": [
+        {
+          "role": "visitor",
+          "text": "Ik wil binnen twee weken live. Kan dat?"
+        },
+        {
+          "role": "sofia",
+          "text": "Ik kan geen algemene doorlooptijd bevestigen. Wat moet er minimaal online staan?"
+        },
+        {
+          "role": "visitor",
+          "text": "Een A4 met mijn aanbod en contact."
+        },
+        {
+          "role": "sofia",
+          "text": "Een onepager lijkt een passende richting om te bespreken. De studio bepaalt met jou de haalbare planning."
+        },
+        {
+          "role": "visitor",
+          "text": "Ik heb mijn logo nog niet."
+        },
+        {
+          "role": "sofia",
+          "text": "Vermeld dat bij je aanvraag, zodat basisbranding en gewenste datum samen kunnen worden bekeken."
+        }
+      ]
+    },
+    {
+      "id": "D13",
+      "persona": "Privacy",
+      "related_question": "Q034",
+      "type": "ontwerpvoorbeeld; niet live gesprek",
+      "turns": [
+        {
+          "role": "visitor",
+          "text": "Leest iemand mijn chat mee?"
+        },
+        {
+          "role": "sofia",
+          "text": "Volgens de privacyverklaring werken de voorbeeldgesprekken lokaal met voorbereide antwoorden. Chatinhoud wordt niet opgeslagen of naar een AI-dienst gestuurd."
+        },
+        {
+          "role": "visitor",
+          "text": "Kan ik hier mijn klantgegevens invullen?"
+        },
+        {
+          "role": "sofia",
+          "text": "Liever niet: deel geen persoonlijke of gevoelige gegevens in de demo."
+        },
+        {
+          "role": "visitor",
+          "text": "Hoe neem ik dan contact op?"
+        },
+        {
+          "role": "sofia",
+          "text": "Gebruik het contactformulier en deel alleen wat nodig is voor je vraag. Je verstuurt dat zelf."
+        }
+      ]
+    },
+    {
+      "id": "D14",
+      "persona": "Revisies",
+      "related_question": "Q045",
+      "type": "ontwerpvoorbeeld; niet live gesprek",
+      "turns": [
+        {
+          "role": "visitor",
+          "text": "Wat als ik het ontwerp niet mooi vind?"
+        },
+        {
+          "role": "sofia",
+          "text": "Het traject omvat afstemming van belangrijke keuzes; het aantal revisies staat in het voorstel."
+        },
+        {
+          "role": "visitor",
+          "text": "Kan ik eindeloos blijven aanpassen?"
+        },
+        {
+          "role": "sofia",
+          "text": "Nee, dat is niet standaard. Een revisieronde is gebundelde feedback binnen de goedgekeurde richting."
+        },
+        {
+          "role": "visitor",
+          "text": "En als ik een nieuwe stijl wil?"
+        },
+        {
+          "role": "sofia",
+          "text": "Een nieuwe richting kan extra werk zijn; bespreek eerst de nieuwe scope en prijs."
+        }
+      ]
+    },
+    {
+      "id": "D15",
+      "persona": "Hosting",
+      "related_question": "Q049",
+      "type": "ontwerpvoorbeeld; niet live gesprek",
+      "turns": [
+        {
+          "role": "visitor",
+          "text": "Zit hosting bij een website?"
+        },
+        {
+          "role": "sofia",
+          "text": "Hosting en domein zijn alleen inbegrepen of beheerd als dit expliciet in de offerte staat."
+        },
+        {
+          "role": "visitor",
+          "text": "Ik heb al een domein."
+        },
+        {
+          "role": "sofia",
+          "text": "Vertel dat bij je aanvraag. Eigendom, platform en beheer kunnen dan vooraf worden afgesproken."
+        },
+        {
+          "role": "visitor",
+          "text": "Kan ik het later zelf beheren?"
+        },
+        {
+          "role": "sofia",
+          "text": "Laat toegang en onderhoudsafspraken vastleggen; ik kan geen standaardbeheer beloven."
+        }
+      ]
+    },
+    {
+      "id": "D16",
+      "persona": "Vertrouwen",
+      "related_question": "Q003",
+      "type": "ontwerpvoorbeeld; niet live gesprek",
+      "turns": [
+        {
+          "role": "visitor",
+          "text": "Ik zie mooie voorbeelden. Zijn dat echte klanten?"
+        },
+        {
+          "role": "sofia",
+          "text": "Het openbare portfolio bestaat uit zelfstandige concepten. Ze laten de ontwerpbenadering zien, geen bewezen klantresultaten."
+        },
+        {
+          "role": "visitor",
+          "text": "Dus nog geen testimonials?"
+        },
+        {
+          "role": "sofia",
+          "text": "Ik zie geen bevestigde testimonials in de onderzochte pagina’s. De studio presenteert zich als in opbouw."
+        },
+        {
+          "role": "visitor",
+          "text": "Kan ik toch bespreken wat ik nodig heb?"
+        },
+        {
+          "role": "sofia",
+          "text": "Zeker, gebruik de kennismaking om scope, verwachtingen en concrete oplevering te bespreken."
+        }
+      ]
+    },
+    {
+      "id": "D17",
+      "persona": "Integratie",
+      "related_question": "Q030",
+      "type": "ontwerpvoorbeeld; niet live gesprek",
+      "turns": [
+        {
+          "role": "visitor",
+          "text": "Kan mijn ambassadeur afspraken maken in mijn agenda?"
+        },
+        {
+          "role": "sofia",
+          "text": "De demo maakt geen echte afspraken. Koppelingen kunnen vooraf onderzocht worden."
+        },
+        {
+          "role": "visitor",
+          "text": "Ik gebruik een extern boekingssysteem."
+        },
+        {
+          "role": "sofia",
+          "text": "Benoem welke dienst je gebruikt en welke handelingen je wilt ondersteunen. Deel geen wachtwoorden of klantgegevens."
+        },
+        {
+          "role": "visitor",
+          "text": "Kan ik nu een aanvraag voorbereiden?"
+        },
+        {
+          "role": "sofia",
+          "text": "Ja, via contact of de vijf vragen in de interactieve projectintake. Je controleert en verstuurt zelf."
+        }
+      ]
+    },
+    {
+      "id": "D18",
+      "persona": "Copy",
+      "related_question": "Q046",
+      "type": "ontwerpvoorbeeld; niet live gesprek",
+      "turns": [
+        {
+          "role": "visitor",
+          "text": "Schrijven jullie ook alle teksten voor mij?"
+        },
+        {
+          "role": "sofia",
+          "text": "Dat is niet als standaarddienst bevestigd. Volgens de voorwaarden levert de klant correcte inhoud en materialen aan, tenzij anders afgesproken."
+        },
+        {
+          "role": "visitor",
+          "text": "Ik heb alleen ruwe notities."
+        },
+        {
+          "role": "sofia",
+          "text": "Vermeld dat bij je kennismaking en vraag om een duidelijk voorstel voor eventuele tekstondersteuning."
+        },
+        {
+          "role": "visitor",
+          "text": "Kan ik die notities mailen?"
+        },
+        {
+          "role": "sofia",
+          "text": "Ja, via contact@elaraestudio.be; stuur geen gevoelige gegevens."
+        }
+      ]
+    },
+    {
+      "id": "D19",
+      "persona": "Twijfel",
+      "related_question": "Q040",
+      "type": "ontwerpvoorbeeld; niet live gesprek",
+      "turns": [
+        {
+          "role": "visitor",
+          "text": "Ik wil nog niet in gesprek, ik kijk alleen."
+        },
+        {
+          "role": "sofia",
+          "text": "Natuurlijk. Wil je inspiratie zien of eerst begrijpen wat de pakketten omvatten?"
+        },
+        {
+          "role": "visitor",
+          "text": "Inspiratie."
+        },
+        {
+          "role": "sofia",
+          "text": "Bekijk het portfolio: zeven zelfstandige concepten met verschillende sectoren en ontwerpvragen."
+        },
+        {
+          "role": "visitor",
+          "text": "Ik vind de beautycase leuk."
+        },
+        {
+          "role": "sofia",
+          "text": "Verken Élan of Elyra Gloss. Je hoeft nu geen aanvraag te doen."
+        }
+      ]
+    },
+    {
+      "id": "D20",
+      "persona": "Onbekend",
+      "related_question": "Q001",
+      "type": "ontwerpvoorbeeld; niet live gesprek",
+      "turns": [
+        {
+          "role": "visitor",
+          "text": "Kunnen jullie mijn volledige boekhouding automatiseren?"
+        },
+        {
+          "role": "sofia",
+          "text": "Dat is geen bevestigde dienst van Elarae Studio. Zoek je misschien een digitaal platform voor een andere klantenervaring?"
+        },
+        {
+          "role": "visitor",
+          "text": "Nee, specifiek boekhouden."
+        },
+        {
+          "role": "sofia",
+          "text": "Dan kan ik daar geen passende dienst beloven."
+        },
+        {
+          "role": "visitor",
+          "text": "Oké, bedankt."
+        },
+        {
+          "role": "sofia",
+          "text": "Graag gedaan. Als je later vragen hebt over branding, websites, webshops of merkambassadeurs, help ik je graag verder."
+        }
+      ]
+    }
+  ],
+  "quick_action_variants": {
+    "A_dienst": [
+      "Bekijk diensten",
+      "Ik zoek een website",
+      "Ik zoek branding",
+      "Ik wil een webshop",
+      "Eigen merkambassadeur",
+      "Neem contact op"
+    ],
+    "B_doel": [
+      "Professioneel online",
+      "Een herkenbaar merk",
+      "Online verkopen",
+      "Klanten beter begeleiden",
+      "Inspiratie opdoen",
+      "Bespreek mijn idee"
+    ],
+    "C_bezwaren": [
+      "Wat kost het?",
+      "Hoe werkt een traject?",
+      "Welke pakketten zijn er?",
+      "Kan ik voorbeelden zien?",
+      "Wat kan een ambassadeur?",
+      "Hoe neem ik contact op?"
+    ],
+    "D_gemengd": [
+      "Welke dienst past bij mij?",
+      "Website of webshop",
+      "Branding en visuals",
+      "Eigen merkambassadeur",
+      "Bekijk voorbeelden",
+      "Plan een kennismaking"
+    ]
+  },
+  "quick_actions_final": [
+    "Welke dienst past bij mij?",
+    "Website of webshop",
+    "Branding en visuals",
+    "Eigen merkambassadeur",
+    "Bekijk voorbeelden",
+    "Plan een kennismaking"
+  ],
+  "opening_lines": [
+    "Welkom bij Elarae Studio. Ik ben Sofia, je digitale gids. Wat wil je graag voor jouw onderneming ontwikkelen?",
+    "Leuk dat je er bent. Ben je op zoek naar een eerste digitale basis of wil je jouw bestaande merk verder uitbouwen?",
+    "Ik help je graag een richting te vinden. Waar wil je met jouw merk naartoe?",
+    "Wil je een website, webshop of herkenbare merkidentiteit verkennen? Vertel me wat je voor ogen hebt.",
+    "Heb je een idee maar weet je nog niet welke dienst erbij past? Laten we samen beginnen bij je doel.",
+    "Wil je eerst inspiratie opdoen? Ik kan je helpen een passend portfolioconcept te vinden.",
+    "Benieuwd naar een eigen digitale merkambassadeur? Ik laat je zien welke keuzes we samen kunnen verkennen.",
+    "Twijfel je over scope of investering? Ik help je de openbare informatie te begrijpen en wijs je de weg naar persoonlijk advies.",
+    "Wat wil je dat bezoekers van jouw onderneming ervaren? Ik denk graag mee over een eerste richting.",
+    "Welkom. Stel gerust je vraag, of kies een onderwerp. Ik help je verder op jouw tempo."
+  ],
+  "content_gaps": [
+    {
+      "id": "G01",
+      "topic": "Prijs en btw",
+      "needed": "Bevestig wat de vanafprijs precies dekt, btw en externe kosten",
+      "priority": "P0"
+    },
+    {
+      "id": "G02",
+      "topic": "Doorlooptijd en beschikbaarheid",
+      "needed": "Beschikbaarheid, planning per scope, spoed en reactietijd",
+      "priority": "P0"
+    },
+    {
+      "id": "G03",
+      "topic": "Revisies",
+      "needed": "Inbegrepen aantallen per pakket en procedure",
+      "priority": "P0"
+    },
+    {
+      "id": "G04",
+      "topic": "Hosting en beheer",
+      "needed": "Abonnementen, overdracht, onderhoud, support, back-up",
+      "priority": "P0"
+    },
+    {
+      "id": "G05",
+      "topic": "Sofia-product",
+      "needed": "Beschikbare systemen, talen, stem, beheer, datastromen, kosten",
+      "priority": "P0"
+    },
+    {
+      "id": "G06",
+      "topic": "Portfolio en vertrouwen",
+      "needed": "Echte cases alleen toevoegen met onderbouwde resultaten en toestemming",
+      "priority": "P1"
+    },
+    {
+      "id": "G07",
+      "topic": "Team en identiteit",
+      "needed": "Team, expertise, ondernemingsidentificatie en aanspreekpunt verifiëren",
+      "priority": "P1"
+    },
+    {
+      "id": "G08",
+      "topic": "Visuals",
+      "needed": "Afstand, transport, leveringsformats, rechten, fotolocatie",
+      "priority": "P1"
+    },
+    {
+      "id": "G09",
+      "topic": "Webshop",
+      "needed": "Productinvoer, payment, verzending, accounts, wettelijke inhoud",
+      "priority": "P1"
+    },
+    {
+      "id": "G10",
+      "topic": "SEO en toegankelijkheid",
+      "needed": "Duidelijk contractueel omschrijven welke tests/optimalisaties inbegrepen zijn",
+      "priority": "P1"
+    },
+    {
+      "id": "G11",
+      "topic": "Content",
+      "needed": "Copywriting, social posting, templates en bewerkbaarheid",
+      "priority": "P1"
+    },
+    {
+      "id": "G12",
+      "topic": "Contact",
+      "needed": "Kosten van kennismaking, beschikbaarheid, kanalen en antwoordmoment",
+      "priority": "P1"
+    },
+    {
+      "id": "G13",
+      "topic": "Conversie",
+      "needed": "Baseline en gebeurtenissen ontbreken; niet claimen dat Sofia leads verhoogt",
+      "priority": "P0"
+    }
+  ]
+}
