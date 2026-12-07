@@ -13,12 +13,12 @@
   const ambassador = {label:'Ontdek uw merkambassadeur',href:'sofia.html'};
   const portfolio = {label:'Bekijk het portfolio',href:'portfolio.html'};
   const startActions = [
-    {label:'💼 Ik wil een website',value:'Ik wil een website'},
-    {label:'🎨 Ik wil mijn merk versterken',value:'Ik wil mijn merk versterken'},
-    {label:'🚀 Ik wil meer klanten aantrekken',value:'Ik wil meer klanten aantrekken'},
-    {label:'⭐ Ik wil voorbeelden bekijken',value:'Ik wil voorbeelden bekijken'},
-    {label:'💰 Wat kost een project?',value:'Wat kost een project?'},
-    {label:'🤝 Ik wil mijn idee bespreken',value:'Ik wil mijn idee bespreken'}
+    {label:'Website laten maken',value:'Ik wil een website',icon:'monitor'},
+    {label:'Merk versterken',value:'Ik wil mijn merk versterken',icon:'palette'},
+    {label:'Meer klanten aantrekken',value:'Ik wil meer klanten aantrekken',icon:'trending-up'},
+    {label:'Portfolio bekijken',value:'Ik wil voorbeelden bekijken',icon:'gallery'},
+    {label:'Projectprijs',value:'Wat kost een project?',icon:'wallet'},
+    {label:'Idee bespreken',value:'Ik wil mijn idee bespreken',icon:'message'}
   ];
   const cases = [
     {id:'property',name:'Elarae Property',test:/\b(vastgoed(makelaar|kantoor|bedrijf)?|makelaar(s|skantoor)?|immobilien|woning(en)?|immo|verhuur)\b/,href:'elarae-property.html',image:'assets/cases/property/home.webp',description:'Woningontdekking, digitale begeleiding en persoonlijke kantooropvolging in één UX-concept.'},
@@ -42,7 +42,7 @@
     sell:'producten online verkopen', appointments:'meer afspraken voorbereiden', trust:'vertrouwen opbouwen',
     find:'beter gevonden worden', clients:'meer gerichte aanvragen ontvangen', professional:'professioneler overkomen', guide:'bezoekers beter begeleiden'
   };
-  const chips = vals => vals.map(value=>({label:value,value}));
+  const chips = vals => vals.map(value=>({label:({'Ik wil mijn idee bespreken':'Idee bespreken','Bekijk de mogelijkheden':'Mogelijkheden bekijken','Ik wil een website':'Website laten maken','Ik wil mijn merk versterken':'Merk versterken'}[value]||value),value}));
   const goalChoices = chips(['Meer klanten aantrekken','Professioneler overkomen','Beter gevonden worden','Producten verkopen','Afspraken genereren','Meer vertrouwen opbouwen','Bezoekers begeleiden']);
   const stop = new Set('de het een van voor met op aan in ik mijn uw u jullie je jouw is zijn kan kunt kunnen wat hoe waar welke welk er ook mee of en om te dat die dit daar wel niet meer graag wil wil ik jullie wordt worden bij nog al'.split(' '));
   const tokens = s => [...new Set(words(s).filter(x=> !stop.has(x) && x.length>2))];
@@ -98,7 +98,7 @@
       if(target) state.goal=target[0];
     }
     function response(text, opts={}) {
-      return {text:formality(text),choices:opts.choices||[],links:opts.links||[],card:opts.card||null,questionId:opts.questionId||null};
+      return {text:formality(text),choices:opts.choices||[],links:opts.links||[],card:opts.card||null,questionId:opts.questionId||null,complete:opts.complete===true};
     }
     function cardFor(force=false) {
       if(!state.sector || (!force && state.shownCase===state.sector.id)) return null;
@@ -131,7 +131,7 @@
         else if(state.goal==='clients'||state.goal==='appointments') recommendation+=' Een gerichte vervolgstap kan bezoekers helpen, maar resultaten zijn niet gegarandeerd.';
       }
       const cards=cardFor(true);
-      return response('Dat geeft een duidelijk uitgangspunt. '+recommendation+' Wilt u de mogelijkheden eerst verkennen of uw idee persoonlijk bespreken?',{card:cards,choices:chips(['Bekijk de mogelijkheden','Ik wil mijn idee bespreken']),links:[link]});
+      return response('Dat geeft een duidelijk uitgangspunt. '+recommendation+' Wilt u de mogelijkheden eerst verkennen of uw idee persoonlijk bespreken?',{card:cards,choices:chips(['Bekijk de mogelijkheden','Ik wil mijn idee bespreken']),links:[link],complete:true});
     }
     function advance() {
       if(!state.situation) return ask('situation','Ik help u graag de juiste richting te vinden. Gaat het om een nieuwe onderneming of een bestaand bedrijf?',chips(['Nieuwe onderneming','Bestaand bedrijf']));
@@ -152,10 +152,10 @@
       if(sensitiveCheck(text)) return response('Deel hier liever geen persoonlijke gegevens, wachtwoorden of betalingsinformatie. U kunt uw projectidee zonder gevoelige gegevens bespreken.',{links:[{label:'Privacyverklaring',href:'privacy.html'}]});
       if(/^(bedankt|dank u|dankuwel|dank je|merci|nee bedankt|ik kijk alleen|ik wil nog niet)$/.test(n)) return response('Graag gedaan. Neem rustig de tijd om de mogelijkheden te verkennen.',{links:[portfolio]});
       if(/^(opnieuw|begin opnieuw|nieuw gesprek)$/.test(n)){reset();return greeting()}
-      if(/^(ik wil mijn idee bespreken|bespreek uw idee|contact opnemen|contact|kennismaking|plan een kennismaking|offerte aanvragen)$/.test(n)) return response('Natuurlijk. Via het contactformulier deelt u uw projectidee wanneer u daar klaar voor bent. Het team bespreekt daarna de mogelijkheden met u.',{links:[contact]});
+      if(/^(ik wil mijn idee bespreken|idee bespreken|bespreek uw idee|contact opnemen|contact|kennismaking|plan een kennismaking|offerte aanvragen)$/.test(n)) return response('Natuurlijk. Via het contactformulier deelt u uw projectidee wanneer u daar klaar voor bent. Het team bespreekt daarna de mogelijkheden met u.',{links:[contact]});
       if(/^(bekijk de mogelijkheden|bekijk pakketten)$/.test(n)) return response('Hier vindt u de verschillende mogelijkheden van Elarae Studio. Wilt u een voorstel op basis van uw eigen project, dan kunt u dat ook later bespreken.',{links:[packages]});
-      if(/^(ik wil voorbeelden bekijken|bekijk voorbeelden|voorbeelden|portfolio)$/.test(n)) return ask('sector','Graag. In welke sector is uw onderneming actief?',chips(['Vastgoed','Bouwbedrijf','Beauty','Cosmetica','Fashion','Horeca','Coaching']));
-      if(/^(wat kost een project|wat kost het|prijs|kosten)$/.test(n)) return ask('price','De investering hangt af van uw project. Elarae Start begint vanaf €99; overige pakketten zijn op aanvraag. Wat wilt u laten ontwikkelen?',chips(['Website','Branding','Webshop','Digitale merkambassadeur']));
+      if(/^(ik wil voorbeelden bekijken|portfolio bekijken|bekijk voorbeelden|voorbeelden|portfolio)$/.test(n)) return ask('sector','Graag. In welke sector is uw onderneming actief?',chips(['Vastgoed','Bouwbedrijf','Beauty','Cosmetica','Fashion','Horeca','Coaching']));
+      if(/^(wat kost een project|wat kost het|projectprijs|projectprijs bekijken|prijs|kosten)$/.test(n)) return ask('price','De investering hangt af van uw project. Elarae Start begint vanaf €99; overige pakketten zijn op aanvraag. Wat wilt u laten ontwikkelen?',chips(['Website','Branding','Webshop','Digitale merkambassadeur']));
       if(state.step==='sector'){
         const c=getCase(text);
         if(c){state.sector=c;state.step=null;return response('Dit concept sluit mooi aan bij uw sector. '+c.description+' Wilt u ontdekken welke richting bij uw eigen onderneming past?',{card:cardFor(true),choices:chips(['Ik wil een website','Ik wil mijn merk versterken','Ik wil mijn idee bespreken'])})}

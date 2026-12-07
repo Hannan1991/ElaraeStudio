@@ -23,6 +23,7 @@ for(const t of tests){
    replies.push(g.reply(input));
  }
  assert(g.state.advised,t.name+' reaches advice');
+ assert.equal(replies.at(-1).complete,true,t.name+' marks end advice');
  assert(replies.at(-1).text.includes(t.suggest),t.name+' relevant advice: '+replies.at(-1).text);
  if(t.sector)assert(replies.some(x=>x.card?.id===t.sector),t.name+' relevant case card');
  assert(replies.at(-1).choices.some(x=>x.value==='Ik wil mijn idee bespreken'));
@@ -31,6 +32,9 @@ for(const t of tests){
 }
 const guide=createGuide(kb);
 assert.equal(guide.greeting().choices.length,6);
+assert.deepEqual(guide.greeting().choices.map(x=>x.label),['Website laten maken','Merk versterken','Meer klanten aantrekken','Portfolio bekijken','Projectprijs','Idee bespreken']);
+assert.deepEqual(guide.greeting().choices.map(x=>x.icon),['monitor','palette','trending-up','gallery','wallet','message']);
+assert(!/[\p{Extended_Pictographic}\p{Regional_Indicator}]/u.test(JSON.stringify(guide.greeting().choices)));
 assert.equal(guide.knowledgeCount,228);
 for(const q of kb.questions){
  for(const e of [q,...q.follow_ups])assert(guide.lookup(e.question),e.id+' knowledge routing');
