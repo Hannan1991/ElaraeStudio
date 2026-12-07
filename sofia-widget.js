@@ -2,8 +2,8 @@
   'use strict';
   if (/\/(privacy|cookiebeleid|voorwaarden)\.html$/i.test(location.pathname)) return;
   const asset = name => new URL(name, document.currentScript?.src || location.href).href;
-  const engineUrl=asset('sofia-guide.js?v=type-3'), kbUrl=asset('sofia-kennisbank.json?v=guide-1');
-  const style=document.createElement('link');style.rel='stylesheet';style.href=asset('sofia-widget.css?v=type-4');document.head.append(style);
+  const engineUrl=asset('sofia-guide.js?v=type-5'), kbUrl=asset('sofia-kennisbank.json?v=guide-1');
+  const style=document.createElement('link');style.rel='stylesheet';style.href=asset('sofia-widget.css?v=type-5');document.head.append(style);
   const root=document.createElement('aside');
   root.className='sofia-widget';root.setAttribute('aria-label','Sofia, digitale gids');root.hidden=true;
   root.innerHTML=`
@@ -15,9 +15,9 @@
         <button type="button" class="sofia-widget-reset" aria-label="Nieuw gesprek" title="Start een nieuw gesprek"><span>Nieuw gesprek</span></button>
         <button type="button" class="sofia-widget-close" aria-label="Sluit Sofia" title="Sluit Sofia">Sluiten</button></header>
       <div class="sofia-widget-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Gespreksverloop" tabindex="0"></div>
+      <form><label class="sofia-widget-sr" for="sofia-widget-input">Uw vraag aan Sofia</label><input id="sofia-widget-input" maxlength="600" placeholder="Stel uw vraag" autocomplete="off"><button type="submit">Verstuur</button></form>
       <div class="sofia-widget-options" aria-label="Voorgestelde vervolgstappen"></div>
       <nav class="sofia-widget-utility" aria-label="Verder met Sofia" hidden></nav>
-      <form><label class="sofia-widget-sr" for="sofia-widget-input">Uw vraag aan Sofia</label><input id="sofia-widget-input" maxlength="600" placeholder="Stel uw vraag" autocomplete="off"><button type="submit">Verstuur</button></form>
       <div class="sofia-widget-note"><p>Sofia helpt u bij het verkennen van de mogelijkheden van Elarae Studio.</p><a href="privacy.html#sofia-privacy">Privacy &amp; gegevens</a></div>
     </section>`;
   document.body.append(root);
@@ -76,7 +76,7 @@
         control(options,'sofia-widget-choice',choice.label,event=>submit(choice.value,true,choice.label,event.detail===0));
       }
     }else options.classList.remove('is-start');
-    requestAnimationFrame(()=>{log.scrollTop=log.scrollHeight});
+    requestAnimationFrame(()=>{log.scrollTop=initial?0:log.scrollHeight});
   }
   async function load(){
     if(guide)return guide;

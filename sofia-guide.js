@@ -200,7 +200,7 @@
       const found=lookup(text,entries,state);if(found)return answerEntry(found);
       return response('Dat kan ik niet met zekerheid bevestigen. Als u wilt, licht het team dit graag persoonlijk toe. Wilt u eerst iets verkennen over uw merk, website of project?',{choices:startActions.slice(0,3),links:[contact]});
     }
-    function greeting(){return response('Welkom bij Elarae Studio. Vertel me wat u wilt bereiken. Ik help u graag de juiste richting te vinden.',{choices:startActions})}
+    function greeting(){return response('Welkom bij Elarae Studio. Wat wilt u vandaag bereiken?',{choices:startActions})}
     function reset(){Object.assign(state,{service:null,sector:null,situation:null,identity:null,goal:null,step:null,shownCase:null,advised:false,lastQuestion:null});}
     return {reply,greeting,reset,state,lookup:q=>lookup(q,entries,state),knowledgeCount:entries.length};
   }
