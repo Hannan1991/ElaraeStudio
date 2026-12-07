@@ -8,6 +8,10 @@ const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const root=path.resolve(__dirname,'..');
 const startLabels=['Website','Branding','Groei','Portfolio','Tarieven','Kennismaken'];
 const utilityLabels=['Nog een vraag stellen','Portfolio bekijken','Tarieven bekijken','Nieuw gesprek'];
+const rgb=css=>css.match(/[\d.]+/g).slice(0,3).map(Number);
+const luminance=channels=>channels.map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4}).reduce((sum,x,i)=>sum+x*[.2126,.7152,.0722][i],0);
+const contrast=(a,b)=>{const vals=[luminance(a),luminance(b)].sort((x,y)=>y-x);return (vals[0]+.05)/(vals[1]+.05)};
+const blend=(foreground,background,opacity)=>foreground.map((x,i)=>x*opacity+background[i]*(1-opacity));
 const mime={'.js':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2','.woff':'font/woff'};
 const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/style.css"><body style="background:#f4efe8"><main><h1>Elarae Studio</h1></main><script>window.ElaraePrivacy={hasChoice:()=>true}</script><script src="/sofia-widget.js"></script></body></html>';
 (async()=>{
@@ -39,26 +43,49 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
    const headerSpacing=await page.locator('.sofia-widget-panel header').evaluate(e=>parseFloat(getComputedStyle(e).paddingTop));
    assert(headerSpacing>=(viewport.height<500?9:mobile?20:25),'generous header spacing for each viewport');
    assert.equal(await page.locator('.sofia-widget-intro-title').textContent(),'Wat wilt u vandaag bereiken?');
-   assert.equal(await page.locator('.sofia-widget-log .sofia-widget-message p').count(),1);
+   assert.equal(await page.locator('.sofia-widget-intro-welcome').textContent(),'Welkom bij Elarae Studio.');
+   assert.equal(await page.locator('.sofia-widget-log .sofia-widget-message p').count(),2);
    const bounds=await page.locator('.sofia-widget-panel').evaluate(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom}});
    assert(bounds.x>=0&&bounds.y>=0&&bounds.right<=viewport.width+1&&bounds.bottom<=viewport.height+1,'panel fits viewport');
    const chipSizes=await start.evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect(),span=e.querySelector('span'),pill=span.getBoundingClientRect(),s=getComputedStyle(span);return {height:r.height,pillHeight:pill.height,width:r.width,scroll:e.scrollWidth,client:e.clientWidth,font:parseFloat(s.fontSize),weight:Number(s.fontWeight),radius:parseFloat(s.borderRadius)}}));
    assert(chipSizes.every(x=>x.height>=(mobile?44:28)&&x.pillHeight>=18&&x.pillHeight<=21&&x.scroll<=x.client+1),'low-profile visible chips and accessible touch targets');
    assert(chipSizes.every(x=>x.font>=14&&x.font<=15&&[400,500].includes(x.weight)&&x.radius<=4),'subtle regular-weight typography and compact radius');
    assert(new Set(chipSizes.map(x=>Math.round(x.width))).size>2,'typographic labels have natural, varying widths');
-   const hierarchy=await page.locator('.sofia-widget-panel').evaluate(el=>({name:parseFloat(getComputedStyle(el.querySelector('header strong')).fontSize),title:parseFloat(getComputedStyle(el.querySelector('.sofia-widget-intro-title')).fontSize),chip:parseFloat(getComputedStyle(el.querySelector('.sofia-widget-choice')).fontSize),input:parseFloat(getComputedStyle(el.querySelector('input')).fontSize),formTop:el.querySelector('form').getBoundingClientRect().top,chipTop:el.querySelector('.sofia-widget-options').getBoundingClientRect().top,opacity:Number(getComputedStyle(el.querySelector('header small')).opacity)}));
-   assert(hierarchy.name>hierarchy.title&&hierarchy.title>hierarchy.input&&hierarchy.input>hierarchy.chip&&hierarchy.formTop<hierarchy.chipTop&&hierarchy.opacity<.76,'brand and single question lead, input precedes quieter suggestions');
-   const introBounds=await page.locator('.sofia-widget-log').evaluate(el=>({top:el.getBoundingClientRect().top,bottom:el.getBoundingClientRect().bottom,title:el.querySelector('.sofia-widget-intro-title').getBoundingClientRect().top,titleBottom:el.querySelector('.sofia-widget-intro-title').getBoundingClientRect().bottom}));
-   assert(introBounds.title-introBounds.top>=(viewport.height<500?10:17)&&introBounds.titleBottom<=introBounds.bottom+1,'welcome has breathing room without clipped text');
+   const hierarchy=await page.locator('.sofia-widget-panel').evaluate(el=>({name:parseFloat(getComputedStyle(el.querySelector('header strong')).fontSize),title:parseFloat(getComputedStyle(el.querySelector('.sofia-widget-intro-title')).fontSize),welcome:parseFloat(getComputedStyle(el.querySelector('.sofia-widget-intro-welcome')).fontSize),chip:parseFloat(getComputedStyle(el.querySelector('.sofia-widget-choice')).fontSize),input:parseFloat(getComputedStyle(el.querySelector('input')).fontSize),formTop:el.querySelector('form').getBoundingClientRect().top,chipTop:el.querySelector('.sofia-widget-options').getBoundingClientRect().top}));
+   assert(hierarchy.name>hierarchy.title&&hierarchy.title>hierarchy.input&&hierarchy.input>hierarchy.chip&&hierarchy.welcome<hierarchy.title&&hierarchy.formTop<hierarchy.chipTop,'brand and primary question lead, welcome remains secondary');
+   const introBounds=await page.locator('.sofia-widget-log').evaluate(el=>({top:el.getBoundingClientRect().top,bottom:el.getBoundingClientRect().bottom,welcome:el.querySelector('.sofia-widget-intro-welcome').getBoundingClientRect().top,title:el.querySelector('.sofia-widget-intro-title').getBoundingClientRect().top,titleBottom:el.querySelector('.sofia-widget-intro-title').getBoundingClientRect().bottom}));
+   assert(introBounds.welcome-introBounds.top>=(viewport.height<500?10:17)&&introBounds.titleBottom<=introBounds.bottom+1,'welcome and question have breathing room without clipped text');
    assert(hierarchy.formTop-introBounds.titleBottom>=(viewport.height<500?6:15),'the question and composer have distinct breathing space');
    assert.equal(await page.getByRole('button',{name:'Nieuw gesprek',exact:true}).getAttribute('title'),'Start een nieuw gesprek');
    assert.equal((await page.locator('.sofia-widget-note').innerText()).trim(),'Privacy & gegevens');
    assert.equal(await page.getByRole('link',{name:'Privacy & gegevens',exact:true}).count(),1);
+   const colors=await page.locator('.sofia-widget-panel').evaluate(el=>{
+    const header=getComputedStyle(el.querySelector('header small')),welcome=getComputedStyle(el.querySelector('.sofia-widget-intro-welcome')),chip=getComputedStyle(el.querySelector('.sofia-widget-choice span')),form=getComputedStyle(el.querySelector('form'));
+    return {bg:getComputedStyle(el).backgroundColor,header:header.color,opacity:Number(header.opacity),welcome:welcome.color,chip:chip.color,formBg:form.backgroundColor,formBorder:form.borderTopColor};
+   });
+   const bg=rgb(colors.bg);
+   const subtitleContrast=contrast(blend(rgb(colors.header),bg,colors.opacity),bg);
+   const chipContrast=contrast(rgb(colors.chip),bg);
+   assert(subtitleContrast>=4.5&&contrast(rgb(colors.welcome),bg)>=4.5&&chipContrast>=4.5,'WCAG AA minimum contrast for secondary text and chips');
+   assert(contrast(rgb(colors.formBorder),bg)>=3&&contrast(rgb(colors.formBorder),rgb(colors.formBg))>=3,'WCAG AA distinguishable input boundary');
    assert(!/[\p{Extended_Pictographic}\p{Regional_Indicator}]/u.test(await page.locator('.sofia-widget-panel').innerText()));
    if(process.env.SOFIA_SCREENSHOTS&&(viewport.width===1440||viewport.width===390)){
     await page.evaluate(()=>document.fonts.ready);
     await page.locator('.sofia-widget-panel').screenshot({path:path.join(process.env.SOFIA_SCREENSHOTS,'sofia-'+viewport.width+'-start.png')});
    }
+   await page.locator('.sofia-widget-close').focus();
+   await page.keyboard.press('Tab');
+   assert(await page.locator('.sofia-widget-log').evaluate(e=>e===document.activeElement));
+   await page.keyboard.press('Tab');
+   assert(await page.locator('#sofia-widget-input').evaluate(e=>e===document.activeElement));
+   const formFocus=await page.locator('.sofia-widget-panel form').evaluate(e=>{const s=getComputedStyle(e);return {color:s.outlineColor,width:parseFloat(s.outlineWidth),style:s.outlineStyle}});
+   assert(formFocus.width>=2&&formFocus.style==='solid'&&contrast(rgb(formFocus.color),bg)>=3,'visible contrasting keyboard focus for composer');
+   await page.keyboard.press('Tab');
+   assert(await page.locator('.sofia-widget-panel form button').evaluate(e=>e===document.activeElement));
+   await page.keyboard.press('Tab');
+   assert(await start.first().evaluate(e=>e===document.activeElement));
+   const chipFocus=await start.first().locator('span').evaluate(e=>{const s=getComputedStyle(e);return {color:s.outlineColor,width:parseFloat(s.outlineWidth),style:s.outlineStyle}});
+   assert(chipFocus.width>=2&&chipFocus.style==='solid'&&contrast(rgb(chipFocus.color),bg)>=3,'visible contrasting keyboard focus for chips');
    await activate(page.getByRole('button',{name:'Website',exact:true}));
    await activate(page.getByRole('button',{name:'Nieuwe onderneming',exact:true}));
    await activate(page.getByRole('button',{name:'Nee, nog niet',exact:true}));
@@ -95,7 +122,7 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
    await activate(page.getByRole('button',{name:'Nieuw gesprek',exact:true}));
    assert.equal(await page.locator('.sofia-widget-log .sofia-widget-message').count(),1);
    assert.deepEqual(errors,[]);
-   console.log('PASS browser',viewport.width+'×'+viewport.height,mobile?'touch/mobile':'mouse/desktop','six compact text chips, no icons, typographic hierarchy, end advice, four actions, portfolio, price, new conversation, footer');
+   console.log('PASS browser',viewport.width+'×'+viewport.height,mobile?'touch/mobile':'mouse/desktop','welcome, chip and subtitle contrast',subtitleContrast.toFixed(2),chipContrast.toFixed(2),'keyboard, focus, end advice, four actions and footer');
    await page.close();
   }
  }finally{await browser.close()}

@@ -2,8 +2,8 @@
   'use strict';
   if (/\/(privacy|cookiebeleid|voorwaarden)\.html$/i.test(location.pathname)) return;
   const asset = name => new URL(name, document.currentScript?.src || location.href).href;
-  const engineUrl=asset('sofia-guide.js?v=type-6'), kbUrl=asset('sofia-kennisbank.json?v=guide-1');
-  const style=document.createElement('link');style.rel='stylesheet';style.href=asset('sofia-widget.css?v=polish-7');document.head.append(style);
+  const engineUrl=asset('sofia-guide.js?v=final-8'), kbUrl=asset('sofia-kennisbank.json?v=guide-1');
+  const style=document.createElement('link');style.rel='stylesheet';style.href=asset('sofia-widget.css?v=final-8');document.head.append(style);
   const root=document.createElement('aside');
   root.className='sofia-widget';root.setAttribute('aria-label','Sofia, digitale gids');root.hidden=true;
   root.innerHTML=`
@@ -30,7 +30,11 @@
     const message=node('div','sofia-widget-message'+(user?' is-user':'')+(intro?' is-intro-message':''),null,log);
     node('span','sofia-widget-sr',user?'U: ':'Sofia: ',message);
     const copy=cleanText(text);
-    node('p',intro?'sofia-widget-intro-title':'',copy,message);
+    if(intro){
+      const [welcome,...question]=copy.split('\n');
+      if(question.length)node('p','sofia-widget-intro-welcome',welcome,message);
+      node('p','sofia-widget-intro-title',question.length?question.join('\n'):welcome,message);
+    }else node('p','',copy,message);
     return message;
   }
   function card(parent,c){
