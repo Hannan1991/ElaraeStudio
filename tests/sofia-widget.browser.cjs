@@ -33,6 +33,11 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
    assert.deepEqual(await start.allTextContents(),startLabels);
    assert.equal(await page.locator('.sofia-widget svg').count(),0);
    assert.equal(await page.locator('.sofia-widget-launch img, .sofia-widget-panel header img').count(),0);
+   assert.equal(await page.locator('.sofia-widget-panel header strong').textContent(),'Sofia');
+   assert.equal(await page.locator('.sofia-widget-panel header small').textContent(),'Digitale gids · Elarae Studio');
+   assert.equal(await page.locator('.sofia-widget-launch small').textContent(),'Digitale gids · Elarae Studio');
+   const headerSpacing=await page.locator('.sofia-widget-panel header').evaluate(e=>parseFloat(getComputedStyle(e).paddingTop));
+   assert(headerSpacing>=(viewport.height<500?9:mobile?20:25),'generous header spacing for each viewport');
    assert.equal(await page.locator('.sofia-widget-intro-title').textContent(),'Welkom bij Elarae Studio.');
    const bounds=await page.locator('.sofia-widget-panel').evaluate(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom}});
    assert(bounds.x>=0&&bounds.y>=0&&bounds.right<=viewport.width+1&&bounds.bottom<=viewport.height+1,'panel fits viewport');

@@ -7,14 +7,14 @@
 .sofia-widget[hidden],.sofia-widget [hidden]{display:none!important}
 .sofia-widget button,.sofia-widget a{touch-action:manipulation}
 .sofia-widget-launch{
-  display:flex;align-items:center;min-height:54px;padding:8px 18px;
+  display:flex;align-items:center;min-height:64px;padding:11px 20px;
   border:1px solid var(--sf-border);border-radius:8px;background:var(--sf-paper);color:var(--sf-accent);
   box-shadow:0 4px 18px #302a260b;text-align:left;cursor:pointer;transition:background .18s ease,border-color .18s ease;
 }
 .sofia-widget-launch:hover{background:#f5f2ec;border-color:#d6cdc0}
 .sofia-widget-launch span,.sofia-widget-panel header div{display:flex;flex-direction:column;min-width:0}
-.sofia-widget-launch strong,.sofia-widget-panel header strong{font:400 25px/1.12 'Playfair Display',Georgia,serif;letter-spacing:-.03em}
-.sofia-widget-launch small,.sofia-widget-panel header small{font-size:11px;line-height:1.55;color:var(--sf-muted);letter-spacing:.015em}
+.sofia-widget-launch strong,.sofia-widget-panel header strong{font:400 29px/1.12 'Playfair Display',Georgia,serif;letter-spacing:-.035em;margin-bottom:4px}
+.sofia-widget-launch small,.sofia-widget-panel header small{font-size:11px;line-height:1.6;color:var(--sf-muted);letter-spacing:.025em}
 .sofia-widget-panel{
   width:min(440px,calc(100vw - 40px));height:min(675px,80dvh);max-height:calc(100dvh - 116px - env(safe-area-inset-bottom));
   display:flex;flex-direction:column;overflow:hidden;background:var(--sf-paper);border:1px solid var(--sf-border);border-radius:12px;
@@ -22,9 +22,11 @@
 }
 .sofia-widget-panel.is-intro{height:min(465px,80dvh)}
 .sofia-widget-panel header{
-  display:flex;align-items:center;gap:12px;padding:17px 24px;border-bottom:1px solid var(--sf-border);background:var(--sf-paper);flex:none;
+  display:flex;align-items:center;gap:15px;padding:25px 27px 24px;border-bottom:1px solid var(--sf-border);background:var(--sf-paper);flex:none;
 }
 .sofia-widget-panel header div{flex:1}
+.sofia-widget-panel header strong{font-size:32px;line-height:1.05;margin-bottom:6px}
+.sofia-widget-panel header small{font-size:11.5px}
 .sofia-widget-reset,.sofia-widget-close{
   display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:40px;padding:5px 3px;
   border:0;background:transparent;color:var(--sf-muted);cursor:pointer;white-space:nowrap;
@@ -95,9 +97,9 @@
   .sofia-widget{right:12px;bottom:calc(82px + env(safe-area-inset-bottom))}
   .sofia-widget-panel{width:min(440px,calc(100vw - 24px));height:min(650px,84dvh);max-height:calc(100dvh - 100px - env(safe-area-inset-bottom))}
   .sofia-widget-panel.is-intro{height:min(445px,84dvh)}
-  .sofia-widget-panel header{padding:13px 15px;gap:10px}
-  .sofia-widget-panel header strong{font-size:24px}
-  .sofia-widget-panel header small{font-size:10px}
+  .sofia-widget-panel header{padding:20px 18px 19px;gap:10px}
+  .sofia-widget-panel header strong{font-size:29px}
+  .sofia-widget-panel header small{font-size:10.5px}
   .sofia-widget-reset,.sofia-widget-close{min-height:44px;font-size:11px;padding:4px 2px}
   .sofia-widget-log{padding:22px 18px 14px;gap:19px}
   .sofia-widget-message{font-size:14px;line-height:1.7}
@@ -115,7 +117,7 @@
   .sofia-widget-note{margin:9px 15px 12px;gap:3px;font-size:10.5px}
 }
 @media(max-width:350px){
-  .sofia-widget-panel header{gap:7px;padding-inline:12px}
+  .sofia-widget-panel header{gap:7px;padding-inline:14px}
   .sofia-widget-panel header small{font-size:9.5px}
   .sofia-widget-options{gap:0 5px}
   .sofia-widget-choice span{padding:5px 10px}
@@ -123,7 +125,8 @@
 @media(max-height:500px){
   .sofia-widget{bottom:12px}
   .sofia-widget-panel,.sofia-widget-panel.is-intro{height:calc(100dvh - 24px);max-height:calc(100dvh - 24px)}
-  .sofia-widget-panel header{padding-block:5px}
+  .sofia-widget-panel header{padding-block:9px}
+  .sofia-widget-panel header strong{font-size:27px;margin-bottom:3px}
   .sofia-widget-log{padding-top:12px;padding-bottom:8px}
   .sofia-widget-panel.is-intro .sofia-widget-log{padding-bottom:7px}
   .sofia-widget-options{max-height:27%;padding-block:3px}

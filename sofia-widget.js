@@ -3,12 +3,12 @@
   if (/\/(privacy|cookiebeleid|voorwaarden)\.html$/i.test(location.pathname)) return;
   const asset = name => new URL(name, document.currentScript?.src || location.href).href;
   const engineUrl=asset('sofia-guide.js?v=type-3'), kbUrl=asset('sofia-kennisbank.json?v=guide-1');
-  const style=document.createElement('link');style.rel='stylesheet';style.href=asset('sofia-widget.css?v=type-3');document.head.append(style);
+  const style=document.createElement('link');style.rel='stylesheet';style.href=asset('sofia-widget.css?v=type-4');document.head.append(style);
   const root=document.createElement('aside');
   root.className='sofia-widget';root.setAttribute('aria-label','Sofia, digitale gids');root.hidden=true;
   root.innerHTML=`
     <button class="sofia-widget-launch" type="button" aria-label="Open Sofia, digitale gids" aria-expanded="false" aria-controls="sofia-widget-panel">
-      <span><strong>Sofia</strong><small>Uw digitale gids</small></span>
+      <span><strong>Sofia</strong><small>Digitale gids · Elarae Studio</small></span>
     </button>
     <section class="sofia-widget-panel" id="sofia-widget-panel" aria-label="Gesprek met Sofia" hidden>
       <header><div><strong>Sofia</strong><small>Digitale gids · Elarae Studio</small></div>
