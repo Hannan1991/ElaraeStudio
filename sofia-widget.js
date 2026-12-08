@@ -3,7 +3,7 @@
   if (/\/(privacy|cookiebeleid|voorwaarden)\.html$/i.test(location.pathname)) return;
   const asset = name => new URL(name, document.currentScript?.src || location.href).href;
   const engineUrl=asset('sofia-guide.js?v=welcome-9'), kbUrl=asset('sofia-kennisbank.json?v=guide-1');
-  const style=document.createElement('link');style.rel='stylesheet';style.href=asset('sofia-widget.css?v=welcome-9');document.head.append(style);
+  const style=document.createElement('link');style.rel='stylesheet';style.href=asset('sofia-widget.css?v=warm-10');document.head.append(style);
   const root=document.createElement('aside');
   root.className='sofia-widget';root.setAttribute('aria-label','Sofia, digitale gids');root.hidden=true;
   root.innerHTML=`

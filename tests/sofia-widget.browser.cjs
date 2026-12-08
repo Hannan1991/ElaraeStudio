@@ -44,7 +44,7 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
    const headerSpacing=await page.locator('.sofia-widget-panel header').evaluate(e=>parseFloat(getComputedStyle(e).paddingTop));
    assert(headerSpacing>=(viewport.height<500?9:mobile?20:25),'generous header spacing for each viewport');
    assert.equal(await page.locator('.sofia-widget-intro-title').textContent(),'Vertel me wat u wilt bereiken.\nIk help u graag de juiste richting te vinden.');
-   assert.equal(await page.locator('.sofia-widget-intro-title').evaluate(e=>getComputedStyle(e).whiteSpace),'pre-line');
+   assert.equal(await page.locator('.sofia-widget-intro-title').evaluate(e=>getComputedStyle(e).whiteSpace),'normal');
    assert.equal(await page.locator('.sofia-widget-intro-welcome').textContent(),'Welkom bij Elarae Studio.');
    assert.equal(await page.locator('.sofia-widget-log .sofia-widget-message p').count(),2);
    const bounds=await page.locator('.sofia-widget-panel').evaluate(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom}});
@@ -54,7 +54,8 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
    assert(chipSizes.every(x=>x.font>=14&&x.font<=15&&[400,500].includes(x.weight)&&x.radius<=4),'subtle regular-weight typography and compact radius');
    assert(new Set(chipSizes.map(x=>Math.round(x.width))).size>2,'typographic labels have natural, varying widths');
    const hierarchy=await page.locator('.sofia-widget-panel').evaluate(el=>({name:parseFloat(getComputedStyle(el.querySelector('header strong')).fontSize),title:parseFloat(getComputedStyle(el.querySelector('.sofia-widget-intro-title')).fontSize),welcome:parseFloat(getComputedStyle(el.querySelector('.sofia-widget-intro-welcome')).fontSize),chip:parseFloat(getComputedStyle(el.querySelector('.sofia-widget-choice')).fontSize),input:parseFloat(getComputedStyle(el.querySelector('input')).fontSize),formTop:el.querySelector('form').getBoundingClientRect().top,chipTop:el.querySelector('.sofia-widget-options').getBoundingClientRect().top}));
-   assert(hierarchy.name>hierarchy.title&&hierarchy.title>hierarchy.input&&hierarchy.input>hierarchy.chip&&hierarchy.welcome<hierarchy.title&&hierarchy.formTop<hierarchy.chipTop,'brand and primary question lead, welcome remains secondary');
+   assert(hierarchy.name>hierarchy.welcome&&hierarchy.welcome<=20&&hierarchy.title<=16&&hierarchy.title>hierarchy.chip&&hierarchy.input>hierarchy.chip&&hierarchy.formTop<hierarchy.chipTop,'compact welcome and body typography preserve the brand and composer hierarchy');
+   assert.match(await page.locator('.sofia-widget-intro-title').evaluate(e=>getComputedStyle(e).fontFamily),/DM Sans/);
    const introBounds=await page.locator('.sofia-widget-log').evaluate(el=>({top:el.getBoundingClientRect().top,bottom:el.getBoundingClientRect().bottom,welcome:el.querySelector('.sofia-widget-intro-welcome').getBoundingClientRect().top,title:el.querySelector('.sofia-widget-intro-title').getBoundingClientRect().top,titleBottom:el.querySelector('.sofia-widget-intro-title').getBoundingClientRect().bottom}));
    assert(introBounds.welcome-introBounds.top>=(viewport.height<500?10:17)&&introBounds.titleBottom<=introBounds.bottom+1,'welcome and question have breathing room without clipped text');
    assert(hierarchy.formTop-introBounds.titleBottom>=(viewport.height<500?6:15),'the introduction and composer have distinct breathing space: '+(hierarchy.formTop-introBounds.titleBottom));
@@ -95,11 +96,9 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
       for(const record of records){
         if(record.type==='attributes'&&record.target.dataset.selected==='true'){
           const button=record.target;
-          const entry={label:button.innerText,busy:button.getAttribute('aria-busy'),messages:log.querySelectorAll('.sofia-widget-message').length};
+          const style=getComputedStyle(button.querySelector('span'));
+          const entry={label:button.innerText,busy:button.getAttribute('aria-busy'),messages:log.querySelectorAll('.sofia-widget-message').length,background:style.backgroundColor,border:style.borderTopColor,color:style.color,transition:style.transitionDuration,transform:style.transform};
           window.__sofiaSelectionAudit.push(entry);
-          setTimeout(()=>{
-            if(button.dataset.selected==='true')entry.background=getComputedStyle(button.querySelector('span')).backgroundColor;
-          },120);
         }
       }
     });
@@ -111,7 +110,12 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
    assert.equal(firstSelection.label,'Website');
    assert.equal(firstSelection.busy,'true');
    assert.equal(firstSelection.messages,1,'chip acknowledges selection while the old conversation is still visible');
-   assert(firstSelection.background&&firstSelection.background!=='rgba(0, 0, 0, 0)','selected chip obtains a visible warm background before responding');
+   assert.deepEqual(rgb(firstSelection.background),[243,231,216],'selected chip receives the requested soft beige');
+   assert.deepEqual(rgb(firstSelection.border),[215,192,167]);
+   assert.deepEqual(rgb(firstSelection.color),[110,87,67]);
+   assert(contrast(rgb(firstSelection.color),rgb(firstSelection.background))>=4.5,'selection text remains readable');
+   assert.equal(firstSelection.transition,'0s','chip feedback appears without animation');
+   assert.equal(firstSelection.transform,'none','no scaling or bouncing effect');
    assert.equal(await page.locator('.sofia-widget [data-selected="true"]').count(),0,'selection clears when the response arrives');
    await activate(page.getByRole('button',{name:'Nieuwe onderneming',exact:true}));
    await activate(page.getByRole('button',{name:'Nee, nog niet',exact:true}));
