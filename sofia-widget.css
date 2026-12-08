@@ -165,7 +165,7 @@
   overscroll-behavior:contain;
 }
 .sofia-widget-conversation-space{display:none}
-.sofia-widget-panel.is-intro .sofia-widget-conversation-space{display:block;flex:1 0 16px}
+.sofia-widget-panel.is-intro .sofia-widget-conversation-space{display:block;flex:1 1 0;min-height:0}
 .sofia-widget-panel.is-intro .sofia-widget-note{margin-top:11px}
 .sofia-widget-panel.is-intro .sofia-widget-log{flex:none;overflow:visible}
 .sofia-widget-panel.is-intro .sofia-widget-options.is-start {
@@ -249,7 +249,104 @@
 .sofia-widget-panel form{min-height:44px;padding-block:0}
 .sofia-widget-panel input,.sofia-widget-panel form button{min-height:42px}
 .sofia-widget-panel input{padding:7px 9px;font-size:16px}
-.sofia-widget-panel.is-intro .sofia-widget-options.is-start{grid-auto-rows:34px}
+
 .sofia-widget-opening-card{min-height:34px}
 .sofia-widget-opening-card > span:first-child{font-size:12px}
-@media(max-width:650px){.sofia-widget-panel,.sofia-widget-panel.is-intro{width:min(274px,calc(100vw - 24px));height:384px}}
+@media(max-width:650px){
+  .sofia-widget-panel,.sofia-widget-panel.is-intro{
+    width:min(256px,calc(100vw - 24px));
+    height:auto;
+    max-height:49dvh;
+    overflow:hidden;
+  }
+  .sofia-widget-panel header{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto auto;
+    gap:0 6px;
+    padding:0 10px 3px;
+  }
+  .sofia-widget-panel header div{display:contents}
+  .sofia-widget-panel header strong{grid-area:1 / 1;margin-bottom:0}
+  .sofia-widget-panel header small{grid-area:2 / 1 / 3 / -1}
+  .sofia-widget-panel header button{grid-row:1;min-height:32px;padding-block:0}
+  .sofia-widget-panel header small{font-size:10px}
+  .sofia-widget-panel .sofia-widget-log,
+  .sofia-widget-panel.is-intro .sofia-widget-log{
+    flex:0 1 auto;
+    overflow:auto;
+    padding:4px 10px;
+    gap:10px;
+  }
+  .sofia-widget-panel.is-intro .sofia-widget-log{padding:3px 10px 2px}
+  .sofia-widget-message .sofia-widget-intro-welcome{font-size:13px;line-height:1.35;color:var(--sf-muted);margin-bottom:2px}
+  .sofia-widget-message .sofia-widget-intro-title{font-weight:500;line-height:1.4}
+  .sofia-widget-intro-full{display:none}
+  .sofia-widget-intro-short{display:inline}
+  .sofia-widget-panel .sofia-widget-options{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-auto-rows:minmax(34px,auto);
+    gap:6px;
+    padding:4px 10px;
+    max-height:none;
+    overflow:visible;
+  }
+  .sofia-widget-panel .sofia-widget-options:empty{display:none}
+  .sofia-widget-opening-card,.sofia-widget-choice{min-height:34px;font-size:13px}
+  .sofia-widget-opening-card{padding:2px 5px}
+  .sofia-widget-opening-card:not([data-selected="true"]):not(:hover){
+    background:color-mix(in srgb,#fcfaf6 45%,#fffefa);
+    border-color:rgba(120,110,100,.08);
+    box-shadow:none;
+  }
+  .sofia-widget-opening-card > span{font:500 13px/1.2 'DM Sans',sans-serif}
+  .sofia-widget-panel form{
+    margin:6px 10px 5px;
+    border-color:#78614e;
+  }
+  .sofia-widget-utility{padding:2px 12px;gap:0 8px}
+  .sofia-widget-utility-button{min-height:26px;font-size:12px}
+  .sofia-widget-panel .sofia-widget-note{margin:2px 12px 4px;padding-top:0}
+}
+@media(min-width:650.01px){
+  .sofia-widget-intro-short{display:none}
+}
+@media(max-width:650px){
+  .sofia-widget-panel.is-intro .sofia-widget-note{margin:2px 12px 4px;padding-top:0;line-height:1.35}
+  .sofia-widget:has(.sofia-widget-panel:not([hidden])),
+  .sofia-widget:has(.sofia-widget-panel.is-intro:not([hidden])){
+    bottom:calc(16px + env(safe-area-inset-bottom) + var(--sf-keyboard-offset,0px) + var(--sf-panel-lift,50px));
+  }
+  .sofia-widget-panel,.sofia-widget-panel.is-intro{max-height:var(--sf-keyboard-height,49dvh)}
+}
+@media(max-width:650px) and (max-height:650px){
+  .sofia-widget-panel header{padding-block:0}
+  .sofia-widget-panel header strong{font-size:23px;margin-bottom:1px}
+  .sofia-widget-message .sofia-widget-intro-welcome{display:none}
+  .sofia-widget-panel.is-intro .sofia-widget-log{padding-block:3px}
+}
+
+/* The opening spacer becomes the scrollable transcript after the first message. */
+.sofia-widget-panel,.sofia-widget-panel.is-intro{
+  height:590px;
+  max-height:calc(100dvh - 32px - env(safe-area-inset-bottom));
+}
+.sofia-widget-panel.is-intro .sofia-widget-options.is-start{
+  grid-auto-rows:44px;
+}
+.sofia-widget-opening-card > span:first-child{overflow-wrap:normal}
+@media(max-width:650px){
+  .sofia-widget{
+    --sf-panel-lift:clamp(0px,100dvh - 596px,50px);
+  }
+  .sofia-widget-panel,.sofia-widget-panel.is-intro{
+    height:420px;
+    max-height:var(--sf-keyboard-height,calc(100dvh - 32px - env(safe-area-inset-bottom) - var(--sf-panel-lift)));
+  }
+  .sofia-widget-panel.is-intro .sofia-widget-options.is-start{
+    padding:4px 10px;
+    gap:6px;
+  }
+  .sofia-widget-panel .sofia-widget-log{flex:1 1 0}
+  .sofia-widget-panel.is-intro .sofia-widget-log{flex:0 0 auto}
+}

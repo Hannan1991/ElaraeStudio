@@ -3,7 +3,7 @@
   if (/\/(privacy|cookiebeleid|voorwaarden)\.html$/i.test(location.pathname)) return;
   const asset = name => new URL(name, document.currentScript?.src || location.href).href;
   const engineUrl=asset('sofia-guide.js?v=welcome-9'), kbUrl=asset('sofia-kennisbank.json?v=guide-1');
-  const style=document.createElement('link');style.rel='stylesheet';style.href=asset('sofia-widget.css?v=compact-16');document.head.append(style);
+  const style=document.createElement('link');style.rel='stylesheet';style.href=asset('sofia-widget.css?v=compact-17');document.head.append(style);
   const root=document.createElement('aside');
   root.className='sofia-widget';root.setAttribute('aria-label','Sofia, digitale gids');root.hidden=true;
   root.innerHTML=`
@@ -23,6 +23,7 @@
     </section>`;
   document.body.append(root);
   const launch=root.querySelector('.sofia-widget-launch'),panel=root.querySelector('.sofia-widget-panel'),close=root.querySelector('.sofia-widget-close'),reset=root.querySelector('.sofia-widget-reset'),log=root.querySelector('.sofia-widget-log'),options=root.querySelector('.sofia-widget-options'),utility=root.querySelector('.sofia-widget-utility'),input=root.querySelector('input'),send=root.querySelector('form button');
+  const mobileLayout=matchMedia('(max-width:650px)');
   let guide=null,loading=null,ready=false,open=false,inDemo=false,timer=null,visibleReady=false,pendingChoice=null;
   function node(tag,cls,text,parent){const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;if(parent)parent.append(n);return n;}
   function link(parent,info,cls='sofia-widget-link'){const a=node('a',cls,null,parent);a.href=info.href;node('span','',info.label,a);return a;}
@@ -34,7 +35,9 @@
     if(intro){
       const [welcome,...question]=copy.split('\n');
       if(question.length)node('p','sofia-widget-intro-welcome',welcome,message);
-      node('p','sofia-widget-intro-title',question.length?question.join('\n'):welcome,message);
+      const title=node('p','sofia-widget-intro-title',null,message);
+      node('span','sofia-widget-intro-full',question.length?question.join('\n'):welcome,title);
+      node('span','sofia-widget-intro-short','Wat wilt u graag bereiken?',title);
     }else node('p','',copy,message);
     return message;
   }
@@ -100,11 +103,37 @@
   control(utility,'sofia-widget-utility-button','Portfolio bekijken',event=>selectChoice(event,'Ik wil voorbeelden bekijken','Portfolio bekijken'));
   control(utility,'sofia-widget-utility-button','Tarieven bekijken',event=>selectChoice(event,'Wat kost een project?','Tarieven bekijken'));
   control(utility,'sofia-widget-utility-button','Nieuw gesprek',newConversation);
+  function placeForm(){
+    const form=input.form;
+    const header=panel.firstElementChild;
+    const initial=panel.classList.contains('is-intro');
+    if(initial){
+      if(header.nextElementSibling!==log)header.after(log);
+      if(log.nextElementSibling!==form)log.after(form);
+    }else{
+      if(header.nextElementSibling!==form)header.after(form);
+      if(form.nextElementSibling!==log)form.after(log);
+    }
+  }
+  function fitAboveKeyboard(){
+    const viewport=window.visualViewport;
+    const obscured=viewport && mobileLayout.matches && document.activeElement===input
+      ? Math.max(0,window.innerHeight-viewport.height-viewport.offsetTop)
+      : 0;
+    root.style.setProperty('--sf-keyboard-offset',obscured+'px');
+    if(obscured>80)root.style.setProperty('--sf-panel-lift','0px');
+    else root.style.removeProperty('--sf-panel-lift');
+    if(obscured>80)root.style.setProperty('--sf-keyboard-height',Math.max(0,viewport.height-32)+'px');
+    else root.style.removeProperty('--sf-keyboard-height');
+  }
+  window.visualViewport?.addEventListener('resize',fitAboveKeyboard);
+  window.visualViewport?.addEventListener('scroll',fitAboveKeyboard);
+  input.addEventListener('focus',fitAboveKeyboard);
+  input.addEventListener('blur',fitAboveKeyboard);
+  placeForm();
   function render(reply,initial=false){
     panel.classList.toggle('is-intro',initial);
-    const form = input.form;
-    if (initial && form.previousElementSibling !== log) form.before(log);
-    if (!initial && form.nextElementSibling !== log) form.after(log);
+    placeForm();
     const m=add(reply.text,false,initial);
     if(reply.card)card(m,reply.card);
     for(const l of reply.links||[])link(m,l);
@@ -122,7 +151,11 @@
     }else options.classList.remove('is-start');
     panel.scrollTop=0;
     options.scrollTop=0;
-    requestAnimationFrame(()=>{log.scrollTop=initial?0:log.scrollHeight});
+    requestAnimationFrame(()=>{
+      if(initial)log.scrollTop=0;
+      else if(mobileLayout.matches)log.scrollTop+=m.getBoundingClientRect().top-log.getBoundingClientRect().top;
+      else log.scrollTop=log.scrollHeight;
+    });
   }
   async function load(){
     if(guide)return guide;
