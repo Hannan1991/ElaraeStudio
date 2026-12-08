@@ -328,11 +328,12 @@
 
 /* The opening spacer becomes the scrollable transcript after the first message. */
 .sofia-widget-panel,.sofia-widget-panel.is-intro{
-  height:590px;
+  height:650px;
   max-height:calc(100dvh - 32px - env(safe-area-inset-bottom));
 }
 .sofia-widget-panel.is-intro .sofia-widget-options.is-start{
   grid-auto-rows:44px;
+  padding-inline:14px;
 }
 .sofia-widget-opening-card > span:first-child{overflow-wrap:normal}
 @media(max-width:650px){
@@ -340,11 +341,11 @@
     --sf-panel-lift:clamp(0px,100dvh - 596px,50px);
   }
   .sofia-widget-panel,.sofia-widget-panel.is-intro{
-    height:420px;
+    height:570px;
     max-height:var(--sf-keyboard-height,calc(100dvh - 32px - env(safe-area-inset-bottom) - var(--sf-panel-lift)));
   }
   .sofia-widget-panel.is-intro .sofia-widget-options.is-start{
-    padding:4px 10px;
+    padding:4px 12px;
     gap:6px;
   }
   .sofia-widget-panel .sofia-widget-log{flex:1 1 0}

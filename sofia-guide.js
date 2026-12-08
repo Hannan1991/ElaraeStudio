@@ -155,11 +155,20 @@
       if(/^(opnieuw|begin opnieuw|nieuw gesprek)$/.test(n)){reset();return greeting()}
       if(/^(ik wil mijn idee bespreken|idee bespreken|bespreek uw idee|contact opnemen|contact|kennismaking|plan een kennismaking|offerte aanvragen)$/.test(n)) return response('Natuurlijk. Via het contactformulier deelt u uw projectidee wanneer u daar klaar voor bent. Het team bespreekt daarna de mogelijkheden met u.',{links:[contact]});
       if(/^(bekijk de mogelijkheden|bekijk pakketten)$/.test(n)) return response('Hier vindt u de verschillende mogelijkheden van Elarae Studio. Wilt u een voorstel op basis van uw eigen project, dan kunt u dat ook later bespreken.',{links:[packages]});
-      if(/^(ik wil voorbeelden bekijken|portfolio bekijken|bekijk voorbeelden|voorbeelden|portfolio)$/.test(n)) return ask('sector','Graag. In welke sector is uw onderneming actief?',chips(['Vastgoed','Bouwbedrijf','Beauty','Cosmetica','Fashion','Horeca','Coaching']));
+      if(/^(ik wil voorbeelden bekijken|portfolio bekijken|bekijk voorbeelden|voorbeelden|portfolio)$/.test(n)) return ask('sector','Graag. In welke sector is uw onderneming actief?',chips(['Vastgoed','Bouwbedrijf','Beauty','Cosmetica','Fashion','Horeca','Coaching','Andere sector']));
       if(/^(wat kost een project|wat kost het|projectprijs|projectprijs bekijken|prijs|kosten)$/.test(n)) return ask('price','De investering hangt af van uw project. Elarae Start begint vanaf €99; overige pakketten zijn op aanvraag. Wat wilt u laten ontwikkelen?',chips(['Website','Branding','Webshop','Digitale merkambassadeur']));
-      if(state.step==='sector'){
+      if(state.step==='sector' && n==='andere sector'){
+        state.sector=null;
+        state.shownCase=null;
+        return ask('custom-sector','Welke sector of activiteit omschrijft uw onderneming het best?');
+      }
+      if(state.step==='sector'||state.step==='custom-sector'){
         const c=getCase(text);
         if(c){state.sector=c;state.step=null;return response('Dit concept sluit mooi aan bij uw sector. '+c.description+' Wilt u ontdekken welke richting bij uw eigen onderneming past?',{card:cardFor(true),choices:chips(['Ik wil een website','Ik wil mijn merk versterken','Ik wil mijn idee bespreken'])})}
+        if(state.step==='custom-sector'){
+          state.step=null;
+          return response('Dank u. Er is geen passend concept gevonden voor deze sector. Wat wilt u voor uw onderneming bereiken?',{choices:chips(['Ik wil een website','Ik wil mijn merk versterken','Ik wil mijn idee bespreken']),links:[portfolio]});
+        }
         return response('Ik kan uw sector nog niet aan één concept koppelen. Vertel gerust welk soort onderneming u hebt.',{links:[portfolio]});
       }
       const exact=entries.find(e=>e.term===n);
