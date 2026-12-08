@@ -43,7 +43,7 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
    assert.equal(await page.locator('.sofia-widget-panel header small').textContent(),'Digitale gids · Elarae Studio');
    assert.equal(await page.locator('.sofia-widget-launch small').textContent(),'Digitale gids · Elarae Studio');
    const headerSpacing=await page.locator('.sofia-widget-panel header').evaluate(e=>parseFloat(getComputedStyle(e).paddingTop));
-   assert(headerSpacing>=(viewport.height<500?9:mobile?20:25),'generous header spacing for each viewport');
+   assert(headerSpacing>=(viewport.height<500?5:mobile?20:25),'appropriate header spacing for each viewport');
    assert.equal(await page.locator('.sofia-widget-intro-title').textContent(),'Vertel me wat u wilt bereiken.\nIk help u graag de juiste richting te vinden.');
    assert.equal(await page.locator('.sofia-widget-intro-title').evaluate(e=>getComputedStyle(e).whiteSpace),'normal');
    assert.equal(await page.locator('.sofia-widget-intro-welcome').textContent(),'Welkom bij Elarae Studio.');
@@ -51,11 +51,23 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
    const bounds=await page.locator('.sofia-widget-panel').evaluate(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom}});
    assert(bounds.x>=0&&bounds.y>=0&&bounds.right<=viewport.width+1&&bounds.bottom<=viewport.height+1,'panel fits viewport');
    const cards=await start.evaluateAll(els=>els.map(e=>({x:e.offsetLeft,height:e.offsetHeight,radius:getComputedStyle(e).borderRadius,border:getComputedStyle(e).borderTopWidth,font:getComputedStyle(e.firstElementChild).fontSize,weight:getComputedStyle(e.firstElementChild).fontWeight})));
-   assert(cards.every(card=>card.height===30&&card.radius==='12px'&&card.border==='1px'&&card.font==='13px'&&card.weight==='500'),JSON.stringify(cards));
+   assert(cards.every(card=>card.height===44&&card.radius==='12px'&&card.border==='1px'&&card.font==='13px'&&card.weight==='500'),JSON.stringify(cards));
    assert.equal(new Set(cards.map(card=>card.x)).size,2);
    const suggestions = page.locator('.sofia-widget-options.is-start');
    assert.equal(await suggestions.evaluate(e=>getComputedStyle(e).gap),'4px');
-   assert(await suggestions.evaluate(e=>e.offsetHeight<=e.parentElement.clientHeight*.12 && e.scrollHeight>e.clientHeight));
+   const openingLayout=await suggestions.evaluate(grid=>{
+    const panel=grid.parentElement;
+    const area=panel.querySelector('.sofia-widget-conversation-space').getBoundingClientRect();
+    const tray=grid.getBoundingClientRect();
+    const input=panel.querySelector('form').getBoundingClientRect();
+    return {
+      space:area.height/panel.clientHeight,
+      ordered:area.top>=input.bottom-1&&tray.top>=area.bottom-1,
+      visible:tray.bottom<=panel.getBoundingClientRect().bottom+1&&grid.scrollHeight<=grid.clientHeight+1
+    };
+   });
+   assert(openingLayout.ordered&&openingLayout.visible,JSON.stringify(openingLayout));
+   assert(openingLayout.space>=(viewport.height>=840?.40:.02),JSON.stringify(openingLayout));
    const hierarchy=await page.locator('.sofia-widget-panel').evaluate(el=>({formTop:el.querySelector('form').getBoundingClientRect().top,cardTop:el.querySelector('.sofia-widget-options').getBoundingClientRect().top}));
    assert(hierarchy.formTop<hierarchy.cardTop);
    assert.match(await page.locator('.sofia-widget-intro-title').evaluate(e=>getComputedStyle(e).fontFamily),/DM Sans/);
@@ -124,6 +136,7 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
    await activate(page.getByRole('button',{name:'Nee, nog niet',exact:true}));
    await activate(page.getByRole('button',{name:'Professioneler overkomen',exact:true}));
    await page.getByText('Ik help u graag verder indien u nog andere vragen heeft.',{exact:true}).waitFor();
+   assert(await page.locator('.sofia-widget-panel form + .sofia-widget-log').isVisible());
    assert.deepEqual(await page.locator('.sofia-widget-utility button').allTextContents(),utilityLabels);
    const sharedChipAppearance=await page.locator('.sofia-widget-panel').evaluate(panel=>{
     const get=el=>{

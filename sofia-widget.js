@@ -3,7 +3,7 @@
   if (/\/(privacy|cookiebeleid|voorwaarden)\.html$/i.test(location.pathname)) return;
   const asset = name => new URL(name, document.currentScript?.src || location.href).href;
   const engineUrl=asset('sofia-guide.js?v=welcome-9'), kbUrl=asset('sofia-kennisbank.json?v=guide-1');
-  const style=document.createElement('link');style.rel='stylesheet';style.href=asset('sofia-widget.css?v=cards-14');document.head.append(style);
+  const style=document.createElement('link');style.rel='stylesheet';style.href=asset('sofia-widget.css?v=space-15');document.head.append(style);
   const root=document.createElement('aside');
   root.className='sofia-widget';root.setAttribute('aria-label','Sofia, digitale gids');root.hidden=true;
   root.innerHTML=`
@@ -16,24 +16,13 @@
         <button type="button" class="sofia-widget-close" aria-label="Sluit Sofia" title="Sluit Sofia">Sluiten</button></header>
       <div class="sofia-widget-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Gespreksverloop" tabindex="0"></div>
       <form><label class="sofia-widget-sr" for="sofia-widget-input">Uw vraag aan Sofia</label><input id="sofia-widget-input" maxlength="600" placeholder="Stel uw vraag" autocomplete="off"><button type="submit">Verstuur</button></form>
+      <div class="sofia-widget-conversation-space" aria-hidden="true"></div>
       <div class="sofia-widget-options" aria-label="Voorgestelde vervolgstappen"></div>
       <nav class="sofia-widget-utility" aria-label="Verder met Sofia" hidden></nav>
       <div class="sofia-widget-note"><a href="privacy.html#sofia-privacy">Privacy &amp; gegevens</a></div>
     </section>`;
   document.body.append(root);
   const launch=root.querySelector('.sofia-widget-launch'),panel=root.querySelector('.sofia-widget-panel'),close=root.querySelector('.sofia-widget-close'),reset=root.querySelector('.sofia-widget-reset'),log=root.querySelector('.sofia-widget-log'),options=root.querySelector('.sofia-widget-options'),utility=root.querySelector('.sofia-widget-utility'),input=root.querySelector('input'),send=root.querySelector('form button');
-  if ('ResizeObserver' in window) {
-    const observer = new ResizeObserver(() => {
-      if (!options.classList.contains('is-start') || !panel.clientHeight) return;
-      const otherContentHeight = panel.scrollHeight - options.offsetHeight;
-      const viewportLimit = parseFloat(getComputedStyle(panel).maxHeight) || Infinity;
-      const maxShare = .12;
-      const limit = Math.floor(Math.min(otherContentHeight * maxShare / (1 - maxShare), viewportLimit * maxShare));
-      options.style.setProperty('--sf-suggestion-height', limit + 'px');
-    });
-    observer.observe(panel);
-    observer.observe(log);
-  }
   let guide=null,loading=null,ready=false,open=false,inDemo=false,timer=null,visibleReady=false,pendingChoice=null;
   function node(tag,cls,text,parent){const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;if(parent)parent.append(n);return n;}
   function link(parent,info,cls='sofia-widget-link'){const a=node('a',cls,null,parent);a.href=info.href;node('span','',info.label,a);return a;}
@@ -113,6 +102,9 @@
   control(utility,'sofia-widget-utility-button','Nieuw gesprek',newConversation);
   function render(reply,initial=false){
     panel.classList.toggle('is-intro',initial);
+    const form = input.form;
+    if (initial && form.previousElementSibling !== log) form.before(log);
+    if (!initial && form.nextElementSibling !== log) form.after(log);
     const m=add(reply.text,false,initial);
     if(reply.card)card(m,reply.card);
     for(const l of reply.links||[])link(m,l);
