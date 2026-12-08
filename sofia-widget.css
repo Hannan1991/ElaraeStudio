@@ -234,3 +234,22 @@
 }
 @media(prefers-reduced-motion:reduce){.sofia-widget *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media(prefers-reduced-motion:reduce){.sofia-widget-opening-card:hover{transform:none}}
+
+/* Compact Sofia panel */
+.sofia-widget:has(.sofia-widget-panel:not([hidden])),.sofia-widget:has(.sofia-widget-panel.is-intro:not([hidden])){bottom:calc(16px + env(safe-area-inset-bottom))}
+.sofia-widget-panel,.sofia-widget-panel.is-intro{width:min(288px,calc(100vw - 32px));height:384px;max-height:calc(100dvh - 32px - env(safe-area-inset-bottom))}
+.sofia-widget-panel header{padding:7px 12px;gap:7px}
+.sofia-widget-panel.is-intro .sofia-widget-log{padding:7px 12px}
+.sofia-widget-panel form{margin-inline:12px}
+.sofia-widget-panel.is-intro .sofia-widget-options.is-start{padding-inline:12px}
+.sofia-widget-panel.is-intro .sofia-widget-note{margin:4px 12px 6px;padding-top:3px}
+.sofia-widget-panel header strong{font-size:26px;margin-bottom:4px}
+.sofia-widget-message .sofia-widget-intro-welcome{font-size:17px;margin-bottom:4px}
+.sofia-widget-message .sofia-widget-intro-title{font-size:13px;line-height:1.55}
+.sofia-widget-panel form{min-height:44px;padding-block:0}
+.sofia-widget-panel input,.sofia-widget-panel form button{min-height:42px}
+.sofia-widget-panel input{padding:7px 9px;font-size:16px}
+.sofia-widget-panel.is-intro .sofia-widget-options.is-start{grid-auto-rows:34px}
+.sofia-widget-opening-card{min-height:34px}
+.sofia-widget-opening-card > span:first-child{font-size:12px}
+@media(max-width:650px){.sofia-widget-panel,.sofia-widget-panel.is-intro{width:min(274px,calc(100vw - 24px));height:384px}}
