@@ -3,7 +3,7 @@
   if (/\/(privacy|cookiebeleid|voorwaarden)\.html$/i.test(location.pathname)) return;
   const asset = name => new URL(name, document.currentScript?.src || location.href).href;
   const engineUrl=asset('sofia-guide.js?v=welcome-9'), kbUrl=asset('sofia-kennisbank.json?v=guide-1');
-  const style=document.createElement('link');style.rel='stylesheet';style.href=asset('sofia-widget.css?v=warm-10');document.head.append(style);
+  const style=document.createElement('link');style.rel='stylesheet';style.href=asset('sofia-widget.css?v=cards-14');document.head.append(style);
   const root=document.createElement('aside');
   root.className='sofia-widget';root.setAttribute('aria-label','Sofia, digitale gids');root.hidden=true;
   root.innerHTML=`
@@ -22,6 +22,18 @@
     </section>`;
   document.body.append(root);
   const launch=root.querySelector('.sofia-widget-launch'),panel=root.querySelector('.sofia-widget-panel'),close=root.querySelector('.sofia-widget-close'),reset=root.querySelector('.sofia-widget-reset'),log=root.querySelector('.sofia-widget-log'),options=root.querySelector('.sofia-widget-options'),utility=root.querySelector('.sofia-widget-utility'),input=root.querySelector('input'),send=root.querySelector('form button');
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(() => {
+      if (!options.classList.contains('is-start') || !panel.clientHeight) return;
+      const otherContentHeight = panel.scrollHeight - options.offsetHeight;
+      const viewportLimit = parseFloat(getComputedStyle(panel).maxHeight) || Infinity;
+      const maxShare = .12;
+      const limit = Math.floor(Math.min(otherContentHeight * maxShare / (1 - maxShare), viewportLimit * maxShare));
+      options.style.setProperty('--sf-suggestion-height', limit + 'px');
+    });
+    observer.observe(panel);
+    observer.observe(log);
+  }
   let guide=null,loading=null,ready=false,open=false,inDemo=false,timer=null,visibleReady=false,pendingChoice=null;
   function node(tag,cls,text,parent){const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;if(parent)parent.append(n);return n;}
   function link(parent,info,cls='sofia-widget-link'){const a=node('a',cls,null,parent);a.href=info.href;node('span','',info.label,a);return a;}
@@ -48,6 +60,19 @@
   function control(parent,cls,label,action){
     const b=node('button',cls,null,parent);b.type='button';
     node('span','',cleanText(label),b);b.addEventListener('click',action);return b;
+  }
+  const openingCards = {
+    Website: 'Website ontwikkelen',
+    Branding: 'Branding & identiteit',
+    Groei: 'Groei & strategie',
+    Portfolio: 'Portfolio bekijken',
+    Tarieven: 'Tarieven',
+    Kennismaken: 'Kennismaken'
+  };
+  function openingCard(choice, title) {
+    control(options, 'sofia-widget-opening-card', title, event => {
+      selectChoice(event, choice.value, title);
+    });
   }
   function clearSelection(){
     if(!pendingChoice)return;
@@ -96,9 +121,15 @@
     if(reply.choices?.length){
       options.classList.toggle('is-start',initial);
       for(const choice of reply.choices){
+        if(initial && openingCards[choice.label]){
+          openingCard(choice, openingCards[choice.label]);
+          continue;
+        }
         control(options,'sofia-widget-choice',choice.label,event=>selectChoice(event,choice.value,choice.label));
       }
     }else options.classList.remove('is-start');
+    panel.scrollTop=0;
+    options.scrollTop=0;
     requestAnimationFrame(()=>{log.scrollTop=initial?0:log.scrollHeight});
   }
   async function load(){

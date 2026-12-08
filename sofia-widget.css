@@ -156,4 +156,70 @@
 }
 @media(max-height:500px) and (hover:none){.sofia-widget-choice,.sofia-widget-utility-button,.sofia-widget-link{min-height:44px}}
 @media(max-height:500px) and (min-width:651px){.sofia-widget-panel{width:min(560px,calc(100vw - 40px))}}
+.sofia-widget-panel.is-intro {
+  width:min(540px,calc(100vw - 40px));
+  height:auto;
+  overflow:auto;
+  overscroll-behavior:contain;
+}
+.sofia-widget-panel.is-intro .sofia-widget-log{flex:none;overflow:visible}
+.sofia-widget-panel.is-intro .sofia-widget-options.is-start {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  grid-auto-rows:max-content;
+  align-content:start;
+  gap:4px;
+  max-height:var(--sf-suggestion-height,32px);
+  overflow:auto;
+  scrollbar-width:thin;
+  padding:3px 27px;
+}
+.sofia-widget-opening-card {
+  display:flex;
+  align-items:center;
+  min-width:0;
+  min-height:30px;
+  padding:4px 5px;
+  border:1px solid rgba(120,110,100,.12);
+  border-radius:12px;
+  background:#fcfaf6;
+  box-shadow:0 1px 3px rgba(73,59,50,.03);
+  color:var(--sf-accent);
+  text-align:left;
+  cursor:pointer;
+  transition:transform 250ms ease,box-shadow 250ms ease,background-color 250ms ease,border-color 250ms ease;
+}
+.sofia-widget-opening-card > span:first-child {
+  font:500 13px/1.2 'DM Sans',sans-serif;
+  overflow-wrap:anywhere;
+}
+@media(hover:hover) {
+  .sofia-widget-opening-card:hover {
+    transform:translateY(-2px);
+    background:#fbf8f2;
+    box-shadow:0 4px 10px rgba(73,59,50,.06);
+  }
+}
+.sofia-widget-opening-card[data-selected="true"] {
+  transform:none;
+  background:var(--sf-chip-selected);
+  border-color:var(--sf-chip-selected-border);
+  color:var(--sf-chip-selected-ink);
+  transition:none;
+}
+@media(max-width:650px), (max-height:500px) and (hover:none) and (pointer:coarse) {
+  .sofia-widget-panel.is-intro{width:min(540px,calc(100vw - 24px))}
+  .sofia-widget-panel.is-intro .sofia-widget-options.is-start {
+    padding:3px 18px;
+  }
+}
+@media(max-width:290px){
+  .sofia-widget-panel.is-intro .sofia-widget-options.is-start{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:291px) and (max-width:350px){
+  .sofia-widget-opening-card:nth-child(-n+2){padding:0 4px}
+  .sofia-widget-opening-card:nth-child(-n+2) > span:first-child{line-height:1.05}
+}
 @media(prefers-reduced-motion:reduce){.sofia-widget *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){.sofia-widget-opening-card:hover{transform:none}}

@@ -6,7 +6,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const root=path.resolve(__dirname,'..');
-const startLabels=['Website','Branding','Groei','Portfolio','Tarieven','Kennismaken'];
+const startLabels=['Website ontwikkelen','Branding & identiteit','Groei & strategie','Portfolio bekijken','Tarieven','Kennismaken'];
 const utilityLabels=['Nog een vraag stellen','Portfolio bekijken','Tarieven bekijken','Nieuw gesprek'];
 const rgb=css=>css.match(/[\d.]+/g).slice(0,3).map(Number);
 const luminance=channels=>channels.map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4}).reduce((sum,x,i)=>sum+x*[.2126,.7152,.0722][i],0);
@@ -33,8 +33,9 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
    });
    await page.goto('https://sofia.test/');
    await activate(page.getByRole('button',{name:'Open Sofia, digitale gids'}),{timeout:15000});
-   await page.getByRole('button',{name:'Website',exact:true}).waitFor();
-   const start=page.locator('.sofia-widget-options button');
+   const start=page.locator('.sofia-widget-opening-card');
+   await start.first().waitFor();
+   assert.deepEqual(await start.locator('span:first-child').allTextContents(),startLabels);
    assert.deepEqual(await start.allTextContents(),startLabels);
    assert.equal(await page.locator('.sofia-widget svg').count(),0);
    assert.equal(await page.locator('.sofia-widget-launch img, .sofia-widget-panel header img').count(),0);
@@ -49,12 +50,14 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
    assert.equal(await page.locator('.sofia-widget-log .sofia-widget-message p').count(),2);
    const bounds=await page.locator('.sofia-widget-panel').evaluate(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,right:r.right,bottom:r.bottom}});
    assert(bounds.x>=0&&bounds.y>=0&&bounds.right<=viewport.width+1&&bounds.bottom<=viewport.height+1,'panel fits viewport');
-   const chipSizes=await start.evaluateAll(els=>els.map(e=>{const r=e.getBoundingClientRect(),span=e.querySelector('span'),pill=span.getBoundingClientRect(),s=getComputedStyle(span);return {height:r.height,pillHeight:pill.height,width:r.width,scroll:e.scrollWidth,client:e.clientWidth,font:parseFloat(s.fontSize),weight:Number(s.fontWeight),radius:parseFloat(s.borderRadius)}}));
-   assert(chipSizes.every(x=>x.height>=(mobile?44:28)&&x.pillHeight>=18&&x.pillHeight<=21&&x.scroll<=x.client+1),'low-profile visible chips and accessible touch targets');
-   assert(chipSizes.every(x=>x.font>=14&&x.font<=15&&[400,500].includes(x.weight)&&x.radius<=4),'subtle regular-weight typography and compact radius');
-   assert(new Set(chipSizes.map(x=>Math.round(x.width))).size>2,'typographic labels have natural, varying widths');
-   const hierarchy=await page.locator('.sofia-widget-panel').evaluate(el=>({name:parseFloat(getComputedStyle(el.querySelector('header strong')).fontSize),title:parseFloat(getComputedStyle(el.querySelector('.sofia-widget-intro-title')).fontSize),welcome:parseFloat(getComputedStyle(el.querySelector('.sofia-widget-intro-welcome')).fontSize),chip:parseFloat(getComputedStyle(el.querySelector('.sofia-widget-choice')).fontSize),input:parseFloat(getComputedStyle(el.querySelector('input')).fontSize),formTop:el.querySelector('form').getBoundingClientRect().top,chipTop:el.querySelector('.sofia-widget-options').getBoundingClientRect().top}));
-   assert(hierarchy.name>hierarchy.welcome&&hierarchy.welcome<=20&&hierarchy.title<=16&&hierarchy.title>hierarchy.chip&&hierarchy.input>hierarchy.chip&&hierarchy.formTop<hierarchy.chipTop,'compact welcome and body typography preserve the brand and composer hierarchy');
+   const cards=await start.evaluateAll(els=>els.map(e=>({x:e.offsetLeft,height:e.offsetHeight,radius:getComputedStyle(e).borderRadius,border:getComputedStyle(e).borderTopWidth,font:getComputedStyle(e.firstElementChild).fontSize,weight:getComputedStyle(e.firstElementChild).fontWeight})));
+   assert(cards.every(card=>card.height===30&&card.radius==='12px'&&card.border==='1px'&&card.font==='13px'&&card.weight==='500'),JSON.stringify(cards));
+   assert.equal(new Set(cards.map(card=>card.x)).size,2);
+   const suggestions = page.locator('.sofia-widget-options.is-start');
+   assert.equal(await suggestions.evaluate(e=>getComputedStyle(e).gap),'4px');
+   assert(await suggestions.evaluate(e=>e.offsetHeight<=e.parentElement.clientHeight*.12 && e.scrollHeight>e.clientHeight));
+   const hierarchy=await page.locator('.sofia-widget-panel').evaluate(el=>({formTop:el.querySelector('form').getBoundingClientRect().top,cardTop:el.querySelector('.sofia-widget-options').getBoundingClientRect().top}));
+   assert(hierarchy.formTop<hierarchy.cardTop);
    assert.match(await page.locator('.sofia-widget-intro-title').evaluate(e=>getComputedStyle(e).fontFamily),/DM Sans/);
    const introBounds=await page.locator('.sofia-widget-log').evaluate(el=>({top:el.getBoundingClientRect().top,bottom:el.getBoundingClientRect().bottom,welcome:el.querySelector('.sofia-widget-intro-welcome').getBoundingClientRect().top,title:el.querySelector('.sofia-widget-intro-title').getBoundingClientRect().top,titleBottom:el.querySelector('.sofia-widget-intro-title').getBoundingClientRect().bottom}));
    assert(introBounds.welcome-introBounds.top>=(viewport.height<500?10:17)&&introBounds.titleBottom<=introBounds.bottom+1,'welcome and question have breathing room without clipped text');
@@ -63,7 +66,7 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
    assert.equal((await page.locator('.sofia-widget-note').innerText()).trim(),'Privacy & gegevens');
    assert.equal(await page.getByRole('link',{name:'Privacy & gegevens',exact:true}).count(),1);
    const colors=await page.locator('.sofia-widget-panel').evaluate(el=>{
-    const header=getComputedStyle(el.querySelector('header small')),welcome=getComputedStyle(el.querySelector('.sofia-widget-intro-welcome')),chip=getComputedStyle(el.querySelector('.sofia-widget-choice span')),form=getComputedStyle(el.querySelector('form'));
+    const header=getComputedStyle(el.querySelector('header small')),welcome=getComputedStyle(el.querySelector('.sofia-widget-intro-welcome')),chip=getComputedStyle(el.querySelector('.sofia-widget-opening-card')),form=getComputedStyle(el.querySelector('form'));
     return {bg:getComputedStyle(el).backgroundColor,header:header.color,opacity:Number(header.opacity),welcome:welcome.color,chip:chip.color,formBg:form.backgroundColor,formBorder:form.borderTopColor};
    });
    const bg=rgb(colors.bg);
@@ -87,7 +90,7 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
    assert(await page.locator('.sofia-widget-panel form button').evaluate(e=>e===document.activeElement));
    await page.keyboard.press('Tab');
    assert(await start.first().evaluate(e=>e===document.activeElement));
-   const chipFocus=await start.first().locator('span').evaluate(e=>{const s=getComputedStyle(e);return {color:s.outlineColor,width:parseFloat(s.outlineWidth),style:s.outlineStyle}});
+   const chipFocus=await start.first().evaluate(e=>{const s=getComputedStyle(e);return {color:s.outlineColor,width:parseFloat(s.outlineWidth),style:s.outlineStyle}});
    assert(chipFocus.width>=2&&chipFocus.style==='solid'&&contrast(rgb(chipFocus.color),bg)>=3,'visible contrasting keyboard focus for chips');
    await page.evaluate(()=>{
     window.__sofiaSelectionAudit=[];
@@ -96,18 +99,18 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
       for(const record of records){
         if(record.type==='attributes'&&record.target.dataset.selected==='true'){
           const button=record.target;
-          const style=getComputedStyle(button.querySelector('span'));
-          const entry={label:button.innerText,busy:button.getAttribute('aria-busy'),messages:log.querySelectorAll('.sofia-widget-message').length,background:style.backgroundColor,border:style.borderTopColor,color:style.color,transition:style.transitionDuration,transform:style.transform};
+          const style=getComputedStyle(button.classList.contains('sofia-widget-opening-card')?button:button.querySelector('span'));
+          const entry={label:button.getAttribute('aria-label')||button.innerText,busy:button.getAttribute('aria-busy'),messages:log.querySelectorAll('.sofia-widget-message').length,background:style.backgroundColor,border:style.borderTopColor,color:style.color,transition:style.transitionDuration,transform:style.transform};
           window.__sofiaSelectionAudit.push(entry);
         }
       }
     });
     observer.observe(root,{subtree:true,attributes:true,attributeFilter:['data-selected']});
    });
-   await activate(page.getByRole('button',{name:'Website',exact:true}));
+   await activate(start.first());
    await page.getByRole('button',{name:'Nieuwe onderneming',exact:true}).waitFor();
    const firstSelection=await page.evaluate(()=>window.__sofiaSelectionAudit[0]);
-   assert.equal(firstSelection.label,'Website');
+   assert.equal(firstSelection.label,'Website ontwikkelen');
    assert.equal(firstSelection.busy,'true');
    assert.equal(firstSelection.messages,1,'chip acknowledges selection while the old conversation is still visible');
    assert.deepEqual(rgb(firstSelection.background),[243,231,216],'selected chip receives the requested soft beige');
@@ -150,7 +153,7 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
    const auditedLabels=await page.evaluate(()=>window.__sofiaSelectionAudit.map(entry=>entry.label));
    assert(auditedLabels.includes('Portfolio bekijken')&&auditedLabels.includes('Tarieven bekijken'),'follow-up chips use the same pending selection feedback');
    await activate(page.locator('.sofia-widget-utility').getByRole('button',{name:'Nieuw gesprek',exact:true}));
-   assert.deepEqual(await start.allTextContents(),startLabels);
+   assert.deepEqual(await start.locator('span:first-child').allTextContents(),startLabels);
    assert.equal(await page.locator('.sofia-widget-log .sofia-widget-message').count(),1);
    await activate(page.getByRole('button',{name:'Nieuw gesprek',exact:true}));
    assert.equal(await page.locator('.sofia-widget-log .sofia-widget-message').count(),1);
@@ -163,7 +166,9 @@ const fixture='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="
    assert.equal(await page.locator('.sofia-widget-log .sofia-widget-message').count(),1,'reset cancels a pending selected response');
    assert.equal(await page.locator('.sofia-widget [data-selected="true"]').count(),0);
    assert.deepEqual(errors,[]);
-   console.log('PASS browser',viewport.width+'×'+viewport.height,mobile?'touch/mobile':'mouse/desktop','welcome, chip and subtitle contrast',subtitleContrast.toFixed(2),chipContrast.toFixed(2),'keyboard, focus, end advice, four actions and footer');
+   await activate(start.last());
+   await page.locator('.sofia-widget-log a[href$="#contact"]').waitFor();
+   console.log('PASS browser',viewport.width+'×'+viewport.height,mobile?'touch/mobile':'mouse/desktop','six cards, keyboard focus, selection and conversation flow');
    await page.close();
   }
  }finally{await browser.close()}
