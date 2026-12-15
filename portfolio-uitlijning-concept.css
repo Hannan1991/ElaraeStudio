@@ -1,0 +1,29 @@
+/* Geselecteerd werk op de homepage; niet de afzonderlijke portfoliopagina. */
+#portfolio.uh-selected .uh-project-grid > .uh-project-card,
+#portfolio.uh-selected .uh-project-grid > #elyra-shop.uh-project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 0;
+}
+#portfolio.uh-selected .uh-project-grid > .uh-project-card > img {
+  flex: none;
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  margin: 0;
+  object-fit: cover;
+  object-position: center top;
+}
+#portfolio.uh-selected .uh-selected-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+#portfolio.uh-selected .uh-selected-head > .uh-all-link {
+  justify-self: end;
+  align-self: end;
+  margin-bottom: 2px;
+}
