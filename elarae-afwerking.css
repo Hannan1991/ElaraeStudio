@@ -1,0 +1,142 @@
+/* Redactionele afwerking: vijf onderdelen van de homepage. */
+#faq.v51-faq .faq > div:first-child {
+  min-width: 0;
+  padding: clamp(20px, 2.5vw, 35px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--cream);
+}
+#faq.v51-faq .faq > div:first-child > p {
+  margin-bottom: 15px;
+}
+#faq.v51-faq .faq > div:first-child > a,
+#diensten.v51-services .service > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  align-self: flex-start;
+  gap: 12px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--taupe);
+  border-radius: 999px;
+  color: var(--espresso);
+  background: var(--paper);
+  text-decoration: none;
+  transition: background-color .18s ease, border-color .18s ease;
+}
+#faq.v51-faq .faq > div:first-child > a::after,
+#diensten.v51-services .service > a::after {
+  content: "";
+  flex: 0 0 6px;
+  height: 6px;
+  border-right: 1px solid currentColor;
+  border-top: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+#faq.v51-faq .faq > div:first-child > a:hover,
+#diensten.v51-services .service > a:hover {
+  border-color: var(--espresso);
+  background: var(--sand);
+}
+#faq.v51-faq .faq > div:first-child > a:focus-visible,
+#diensten.v51-services .service > a:focus-visible {
+  outline: 2px solid var(--espresso);
+  outline-offset: 3px;
+  text-decoration: none;
+}
+#diensten.v51-services .service > a {
+  margin-top: auto;
+  overflow-wrap: anywhere;
+}
+#werkwijze.care-process { padding-block: clamp(23px, 3.1vw, 43px) clamp(12px, 2vw, 26px); }
+#werkwijze.care-process > .eyebrow { margin: 0 0 12px; }
+#werkwijze.care-process .clarity-process {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(12px, 3vw, 40px);
+  padding-block: 14px;
+}
+#werkwijze.care-process .clarity-process p { max-width: 56ch; }
+#care.v51-care-section .care {
+  max-width: 910px;
+  margin-inline: auto;
+  row-gap: 16px;
+}
+#care.v51-care-section .price { justify-self: center; }
+#contact.contact { padding-top: clamp(29px, 3.2vw, 43px); }
+#contact.contact > .section-kicker { top: 57px; }
+#contact.contact .contact-grid {
+  align-items: start;
+  column-gap: clamp(28px, 6vw, 90px);
+}
+#contact.contact .contact-intro > h2 { margin-block: 12px 19px; }
+#contact.contact .contact-intro .trust-a-final {
+  background: transparent;
+  padding: 0;
+  margin: 18px 0 12px;
+}
+#contact.contact .trust-a-final-inner {
+  display: block;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--cream);
+}
+#contact.contact .trust-a-final-inner > .eyebrow { margin-bottom: 5px; }
+@media (min-width: 701px) {
+  #care.v51-care-section .care {
+    grid-template-columns: minmax(0, 395px) minmax(0, 326px);
+    justify-content: center;
+    column-gap: clamp(18px, 3.2vw, 43px);
+  }
+  #care.v51-care-section .price { justify-self: end; }
+}
+@media (max-width: 980px) {
+  #faq.v51-faq .faq > div:first-child {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    padding: 0;
+  }
+}
+@media (max-width: 650px) {
+  #werkwijze.care-process .clarity-process {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+  #faq.v51-faq .faq > div:first-child > p { margin-bottom: 11px; }
+  #contact.contact .contact-grid { row-gap: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #faq.v51-faq .faq > div:first-child > a,
+  #diensten.v51-services .service > a { transition: none; }
+}
+
+/* Laatste spacingpass: Werkwijze, Diensten-intro en Contactintro. */
+#werkwijze.care-process { padding-block: clamp(15px, 2.2vw, 29px) clamp(8px, 1.4vw, 19px); }
+#werkwijze.care-process > .eyebrow { margin-bottom: 8px; }
+#werkwijze.care-process .clarity-process { padding-block: 10px; }
+#diensten.v51-services { padding-top: clamp(36px, 4.5vw, 64px); }
+#diensten.v51-services > .wrap > .eyebrow { margin-bottom: 8px; }
+#diensten.v51-services > .wrap > h2 {
+  max-width: 28ch;
+  margin-block: 7px 10px;
+}
+#diensten.v51-services > .wrap > p { margin-block: 0 19px; }
+#contact.contact .contact-form-panel { min-width: 0; }
+#contact.contact .contact-form-panel > .trust-a-final {
+  background: transparent;
+  padding: 0;
+  margin: 0 0 8px;
+}
+#contact.contact .contact-form-panel .trust-a-final-inner {
+  padding: 9px 13px;
+}
+#contact.contact .contact-form-panel .trust-a-final-inner > .eyebrow { margin-bottom: 3px; }
+#contact.contact .contact-form-panel > form { padding-top: 3px; }
+@media (max-width: 650px) {
+  #werkwijze.care-process .clarity-process { gap: 6px; }
+  #contact.contact .contact-grid { row-gap: 13px; }
+}
