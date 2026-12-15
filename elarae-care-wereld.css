@@ -1,0 +1,240 @@
+#care.v51-care-section,
+#wereld.v51-world { margin: 0; width: 100%; position: relative; }
+#care.v51-care-section .wrap,
+#wereld.v51-world .wrap { max-width: 1440px; margin-inline: auto; padding-inline: clamp(22px, 6.6vw, 95px); }
+#care.v51-care-section h2,
+#wereld.v51-world h2 { font-family: 'Playfair Display', Georgia, serif; font-weight: 400; letter-spacing: -.035em; line-height: 1.08; }
+#care.v51-care-section p,
+#wereld.v51-world p { color: #746a61; }
+#care.v51-care-section .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 12px 19px; border: 1px solid #493b32; border-radius: 3px; background: #493b32; color: #f6f2eb; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; transition: background .22s, color .22s, transform .22s; }
+#care.v51-care-section .btn:hover { background: transparent; color: #302a26; transform: translateY(-1px); }
+#care.v51-care-section { background: #f6f2eb; padding-inline: 0; padding-block: clamp(62px, 7vw, 96px); }
+#care.v51-care-section .care { display: grid; grid-template-columns: minmax(0,1fr) minmax(300px,.82fr); align-items: center; gap: clamp(32px, 5vw, 70px); padding: clamp(30px, 4.2vw, 58px); border: 1px solid #d9d0c5; border-radius: 28px; background: #fbf9f5; }
+#care.v51-care-section .care h2 { margin: 10px 0 14px; font-size: clamp(38px, 4.7vw, 60px); }
+#care.v51-care-section .care h3 { margin: 0 0 16px; font: 400 clamp(21px, 2.1vw, 27px)/1.25 'Playfair Display', Georgia, serif; }
+#care.v51-care-section .care .caption { margin-top: 14px; font-size: 12px; color: #81766b; }
+#care.v51-care-section .price { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 316px; padding: clamp(34px, 4vw, 54px); border: 1px solid #ded3c7; border-radius: 28px; background: #f4eee5; box-shadow: 0 8px 24px rgba(48, 42, 38, .055); text-align: center; }
+#care.v51-care-section .price-label { margin: 0 0 25px; color: #81766b; font-size: 12px; line-height: 1.45; letter-spacing: .045em; }
+#care.v51-care-section .price-amount { display: flex; flex-direction: column; align-items: center; gap: 15px; margin: 0 0 30px; }
+#care.v51-care-section .price strong { display: block; color: #302a26; font: 400 clamp(68px, 5.5vw, 82px)/1 'Playfair Display', Georgia, serif; letter-spacing: -.045em; }
+#care.v51-care-section .price-period { display: block; color: #81766b; font-size: 13px; line-height: 1.4; letter-spacing: .08em; }
+#care.v51-care-section .price .btn { margin: 0; }
+#wereld.v51-world { background: #e9e1d6; padding-inline: 0; padding-block: clamp(68px, 8vw, 108px); }
+#wereld.v51-world .world-layout { display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); align-items: center; gap: clamp(34px, 6vw, 88px); }
+#wereld.v51-world .world-layout > * { min-width: 0; }
+#wereld.v51-world .world-copy p { max-width: 52ch; }
+#wereld.v51-world .world-visual img { width: 85%; max-width: 100%; height: auto; margin: 0 auto; object-fit: contain; }
+#wereld.v51-world .world-visual .caption { width: 85%; margin: 12px auto 0; color: #746a61; font-size: 12px; }
+#wereld.v51-world a { text-underline-offset: 5px; }
+@media (max-width: 980px) {
+#care.v51-care-section .care,
+#wereld.v51-world .world-layout { grid-template-columns: minmax(0,1fr); }
+#care.v51-care-section .price { min-height: 290px; }
+#wereld.v51-world .world-visual img,
+#wereld.v51-world .world-visual .caption { width: 90%; }
+}
+@media (max-width: 650px) {
+#care.v51-care-section,
+#wereld.v51-world { padding-block: 64px; }
+#care.v51-care-section .wrap,
+#wereld.v51-world .wrap { padding-inline: 6vw; }
+#care.v51-care-section .care { padding: 25px 20px; gap: 26px; }
+#care.v51-care-section .price { min-height: 0; padding: 34px 24px; }
+#care.v51-care-section .price-label { margin-bottom: 22px; }
+#care.v51-care-section .price-amount { gap: 13px; margin-bottom: 26px; }
+#wereld.v51-world .world-visual img,
+#wereld.v51-world .world-visual .caption { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+#care.v51-care-section .btn { transition: none; }
+}
+#care.v51-care-section .price {
+  min-height: 340px;
+  padding: clamp(40px, 4.3vw, 58px);
+  justify-content: center;
+}
+#care.v51-care-section .price-label {
+  margin: 0 0 31px;
+  color: #8a8076;
+  font-size: 11.5px;
+  line-height: 1.55;
+  letter-spacing: .06em;
+}
+#care.v51-care-section .price-amount {
+  gap: 19px;
+  margin: 0 0 33px;
+}
+#care.v51-care-section .price-period {
+  color: #8a8076;
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: .1em;
+}
+#care.v51-care-section .price .btn {
+  align-self: center;
+  margin: 0 auto;
+}
+@media (max-width: 980px) {
+#care.v51-care-section .price {
+    width: min(100%, 520px);
+    min-height: 328px;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 700px) {
+#care.v51-care-section .price {
+    width: 100%;
+    min-height: 0;
+    padding: 36px 24px;
+  }
+#care.v51-care-section .price-label {
+    margin-bottom: 26px;
+  }
+#care.v51-care-section .price-amount {
+    gap: 17px;
+    margin-bottom: 29px;
+  }
+}
+#care.v51-care-section .price-label {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(14px, 1.2vw, 16px);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: .01em;
+  color: #81766b;
+}
+#care.v51-care-section .price-period {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: .015em;
+  color: #81766b;
+}
+@media (max-width: 650px) {
+#care.v51-care-section .price-label {
+    font-size: 14px;
+  }
+#care.v51-care-section .price-period {
+    font-size: 15px;
+  }
+}
+#care.v51-care-section .care > div:first-child {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: 178px;
+}
+@media (max-width: 980px) {
+#care.v51-care-section .care > div:first-child {
+    padding-bottom: 174px;
+  }
+#care.v51-care-section .care > div:first-child::after {
+    width: min(100%, 380px);
+    height: 154px;
+  }
+}
+@media (max-width: 650px) {
+#care.v51-care-section .care > div:first-child {
+    padding-bottom: 148px;
+  }
+#care.v51-care-section .care > div:first-child::after {
+    width: 100%;
+    max-width: 380px;
+    height: 132px;
+    border-radius: 14px;
+  }
+}
+#care.v51-care-section .care-included {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  width: min(100%, 238px);
+  margin: 0 0 27px;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+  color: #746a61;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 11.5px;
+  line-height: 1.4;
+  letter-spacing: .01em;
+}
+#care.v51-care-section .care-included li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+#care.v51-care-section .care-included li::before {
+  content: "✓";
+  flex: 0 0 auto;
+  color: #9a8170;
+  font-size: 11px;
+  line-height: 1;
+}
+#care.v51-care-section .price {
+  min-height: 0;
+}
+@media (max-width: 650px) {
+#care.v51-care-section .care-included {
+    width: min(100%, 250px);
+    gap: 7px;
+    margin-bottom: 24px;
+  }
+}
+#care.v51-care-section .care > div:first-child {
+  padding-bottom: 0 !important;
+}
+#care.v51-care-section .care > div:first-child::after {
+  content: none !important;
+  display: none !important;
+}
+#care.v51-care-section .care .caption {
+  margin-top: 26px !important;
+  margin-bottom: 0 !important;
+  max-width: 48ch;
+  color: #968a7e !important;
+  font-size: 11px !important;
+  font-weight: 300 !important;
+  line-height: 1.7 !important;
+  letter-spacing: .012em !important;
+}
+#care.v51-care-section .care .care-preview-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center;
+  margin-top: 24px;
+  border: 1px solid rgba(217, 208, 197, .82);
+  border-radius: 18px;
+  box-shadow: 0 10px 24px rgba(48, 42, 38, .065);
+}
+#care.v51-care-section .care-included {
+  gap: 13px !important;
+  margin-bottom: 38px !important;
+  font-size: 11.5px !important;
+  line-height: 1.5 !important;
+}
+#care.v51-care-section .care-included li {
+  gap: 11px !important;
+}
+#care.v51-care-section .care-included li::before {
+  font-size: 9px !important;
+  line-height: 1 !important;
+  color: #a18d7d !important;
+}
+@media (max-width: 650px) {
+#care.v51-care-section .care .caption {
+    margin-top: 22px !important;
+    font-size: 10.5px !important;
+  }
+#care.v51-care-section .care .care-preview-image {
+    margin-top: 20px;
+    border-radius: 14px;
+  }
+#care.v51-care-section .care-included {
+    gap: 11px !important;
+    margin-bottom: 32px !important;
+  }
+}
