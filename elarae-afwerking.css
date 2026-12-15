@@ -140,3 +140,24 @@
   #werkwijze.care-process .clarity-process { gap: 6px; }
   #contact.contact .contact-grid { row-gap: 13px; }
 }
+
+/* Laatste verfijning: compacte links en subtiele verticale ritmewijziging. */
+#diensten.v51-services .service > a,
+#faq.v51-faq .faq > div:first-child > a {
+  justify-content: flex-start;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  gap: 8px;
+  padding-inline: 10px;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+#werkwijze.care-process {
+  padding-block: clamp(12px, 1.8vw, 24px) clamp(6px, 1.1vw, 15px);
+}
+#werkwijze.care-process > .eyebrow { margin-bottom: 7px; }
+#werkwijze.care-process .clarity-process { padding-block: 8px; }
+#diensten.v51-services > .wrap > p { margin-bottom: 13px; }
+@media (max-width: 650px) {
+  #werkwijze.care-process .clarity-process { gap: 5px; }
+}
