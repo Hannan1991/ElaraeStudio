@@ -1,0 +1,29 @@
+/* Alleen de labels van Diensten / FAQ en de uitlijning van de homepagekaarten. */
+#diensten.v51-services .service > a,
+#faq.v51-faq .faq > div:first-child > a {
+  justify-content: center;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  gap: 5px;
+  position: relative;
+  min-height: 40px;
+  padding: 6px;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+/* De zichtbare contour is 40 px; het aanklikbare gebied blijft 44 px. */
+#diensten.v51-services .service > a::before,
+#faq.v51-faq .faq > div:first-child > a::before {
+  content: "";
+  position: absolute;
+  inset: -2px 0;
+  border-radius: inherit;
+}
+@media (min-width: 981px) {
+  #portfolio.uh-selected .uh-project-card > .uh-project-copy {
+    align-items: flex-start;
+  }
+  #portfolio.uh-selected .uh-project-card .uh-project-mark {
+    margin-top: 8px;
+  }
+}
